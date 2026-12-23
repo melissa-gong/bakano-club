@@ -485,7 +485,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<div class="nombre">' + esc(s.n) + '</div>' +
         '<span class="estado' + (socio ? '' : ' baja') + '">' + (socio ? (black ? 'SOCIO BLACK' : 'SOCIO GREEN') : 'FUERA DEL CLUB') + '</span>' +
         '<div class="estrellas" aria-label="' + n + ' de ' + meta + ' estrellas">' + est + '</div>' +
-        '<div class="vence">' + (socio ? 'Saldo <b class="sdo">' + plata(s.sd) + '</b> · 🪙 <b class="sdo">' + (+s.bk || 0) + '</b> · ' + (black && s.bh ? 'Black hasta el ' + fecha(s.bh) : 'estrellas hasta el ' + fecha(s.hasta)) : (s.baja ? 'Salió del club el ' + fecha(s.baja) : '')) + '</div>' +
+        '<div class="vence">' + (socio ? 'Ahorrado <b class="sdo">' + plata(+s['as'] || 0) + '</b> · ' + (black && s.bh ? 'Black hasta el ' + fecha(s.bh) : 'estrellas hasta el ' + fecha(s.hasta)) : (s.baja ? 'Salió del club el ' + fecha(s.baja) : '')) + '</div>' +
       '</div>' +
       '<div class="der"><div class="qr">' + qrSvg(linkQR) + '</div><div class="qr-txt">Mostralo al pagar</div></div>';
 
@@ -502,7 +502,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (socio) {
       var rk = (data.ranking && data.ranking.pos && data.ranking.pos[hk]) || null, xpH = rk ? rk[1] : 0, nvH = 0;
       for (var q = 0; q < NIVELES.length; q++) if (xpH >= NIVELES[q][0]) nvH = q;
-      html += '<p style="text-align:center;margin:12px 0 0"><button type="button" class="cta" data-p="rk">🏆 Ver el ranking del mes</button></p><div class="hud"><div><small>Estrellas</small><b>' + n + '/' + meta + '</b></div><div><small>XP mes</small><b>' + xpH + '</b></div>' +
+      html += '<div class="hud"><div><small>Estrellas</small><b>' + n + '/' + meta + '</b></div><div><small>XP mes</small><b>' + xpH + '</b></div>' +
               '<div><small>Nivel</small><span class="ico">' + NIVELES[nvH][1] + '</span></div><div><small>Puesto</small><b>' + (rk ? '#' + rk[0] : '—') + '</b></div></div>';
       try {
         var kn = 'bakano_nivel_' + (s.desde || ''), previo = localStorage.getItem(kn);
@@ -518,6 +518,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               '<p class="mini">Cada compra te devuelve el <b>' + esc(black ? (R.reintegro_black || 12) : (R.reintegro || 8)) + '%</b> en saldo. ' +
               'Para usarlo, avisale al cajero cuando pagás.</p></section>';
     }
+    if (socio) {
+      var ps = R.precio_socio || {}, ahs = +s['as'] || 0;
+      html += '<section class="caja"><h2>💰 Llevás ahorrado</h2><div class="ahorro"><div class="grande">' + plata(ahs) + '</div>' +
+              '<span>con tu precio de socio</span></div>' +
+              '<p class="mini">' + (ps.activo ? (ahs > 0 ? 'Cada compra con tu tarjeta suma a tu ahorro. ¡Seguí así! 🔥' : 'Tu primer ahorro llega con tu próxima compra: mostrá la tarjeta al pagar.')
+                                    : 'Cuando arranquen los precios de socio, acá vas a ver cuánto ahorrás en cada compra.') + '</p></section>';
+    }
     if (black) {
       html += '<section class="caja"><h2>🖤 Tu ahorro con la Black</h2>' + (+s.ah > 0 ? '<div class="ahorro"><div class="grande">' + plata(s.ah) + '</div>' +
               '<span>de reintegro ganado con la Black</span></div>' : '') +
@@ -531,23 +538,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               '<p class="mini" style="margin:0">Llevás <b>' + plata(s.g) + '</b> en compras este mes. ' +
               (+s.g >= umbral ? '<b>¡Pasaste a la Black!</b>' : 'Te faltan <b>' + plata(umbral - s.g) + '</b> para pasar a la tarjeta Black.') + '</p>' +
               '<div class="barra"><i id="barra2"></i></div>' +
-              '<p class="mini">Con la Black: <b>' + esc((R.precio_socio && R.precio_socio.black) || 15) + '% de descuento</b> en todo el catálogo y regalo de cumple de pizza con gaseosa.</p></section>';
+              '<p class="mini">Con la Black: <b>' + esc((R.precio_socio && R.precio_socio.black) || 15) + '% de descuento</b> en todo el catálogo y regalo de cumple.</p></section>';
       setTimeout(function(){ var b2 = document.getElementById('barra2'); if (b2) b2.style.width = pg + '%'; }, 60);
     }
-    if (socio && (+s.bk > 0 || (R.canjes || []).length)) {
-      var bk = +s.bk || 0, canjes = Array.isArray(R.canjes) ? R.canjes : [];
-      html += '<section class="caja"><h2>🪙 Tus Bakanos</h2><div class="ahorro"><div class="grande">' + bk + '</div>' +
-              '<span>Bakanos para canjear</span></div>' +
-              '<p class="mini">Ganás <b>' + esc(black ? (R.bakanos_semana_black || 100) : (R.bakanos_semana || 10)) + ' Bakanos</b> con tu primera compra de cada semana. ' +
-              'Los podés usar o juntar: no se pierden si pasás de Black a Green.</p>' +
-              (canjes.length ? '<ul class="canjes">' + canjes.map(function(x){
-                var ok = bk >= +x[0];
-                return '<li class="' + (ok ? 'ok' : '') + '"><span>' + (ok ? '✅' : '🔒') + '</span><span><b>' + esc(x[1]) + '</b> · ' + esc(x[0]) + ' Bakanos' +
-                       (ok ? '' : ' <small>(te faltan ' + (+x[0] - bk) + ')</small>') + '</span></li>';
-              }).join('') + '</ul><p class="mini">Para canjear, pedíselo al cajero cuando escanea tu tarjeta.</p>' : '') +
-              '</section>';
-    }
-    var rkHtml = socio ? ranking(data.ranking || {}, s, hk) : '';
     html += '<section class="caja"><h2>Beneficios de tu tarjeta ' + (black ? 'Black' : 'Green') + '</h2><ul>' +
       beneficios(R, black).map(function(b){ return '<li><span class="pt">' + STAR + '</span><span>' + esc(cap(b)) + '</span></li>'; }).join('') + '</ul>' +
       '</section>' +
@@ -559,7 +552,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '</ul></section>';
     if (verificar) extra.innerHTML = '';
     else if (rkHtml) {
-      extra.innerHTML = '<div class="nav" style="margin:14px 0 0"><button type="button" class="on" data-p="tar">💳 Mi tarjeta</button><button type="button" data-p="rk">🏆 Ranking</button><button type="button" data-p="cat">🛍️ Catálogo</button></div>' +
+      extra.innerHTML = '<div class="nav" style="margin:14px 0 0"><button type="button" class="on" data-p="tar">💳 Tarjeta</button><button type="button" data-p="rk">🏆 Ranking</button><button type="button" data-p="cat">🛍️ Catálogo</button></div>' +
         '<div id="p-tar">' + html + '</div><div id="p-rk" hidden>' + rkHtml + '</div><div id="p-cat" hidden></div>';
       var cambiar = function(p){
         document.getElementById('p-tar').hidden = p !== 'tar'; document.getElementById('p-rk').hidden = p !== 'rk'; document.getElementById('p-cat').hidden = p !== 'cat'; if (p === 'cat') marcoCatalogo(document.getElementById('p-cat'));
