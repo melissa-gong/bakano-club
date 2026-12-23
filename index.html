@@ -169,6 +169,9 @@
   .ahorro .grande{font-family:var(--mono); text-shadow:0 0 12px rgba(155,214,85,.7)}
   .mensaje{font-family:var(--mono); font-size:15px}
   .nav{display:flex; gap:6px; margin:0 0 14px}
+  .nav button,.cta{flex:1; cursor:pointer; font:800 13px var(--mono); letter-spacing:.04em; text-transform:uppercase; color:var(--neon); padding:10px 6px; border:2px solid var(--acento); border-radius:6px; background:rgba(10,14,6,.85); box-shadow:2px 2px 0 rgba(118,184,42,.35)}
+  .nav button.on,.cta{background:var(--acento); color:#0f1f05}
+  .cta{flex:none; padding:12px 18px}
   .nav a{flex:1; text-align:center; font:800 12px var(--mono); letter-spacing:.04em; text-transform:uppercase; text-decoration:none; color:var(--neon); padding:9px 4px; border:2px solid var(--acento); border-radius:6px; background:rgba(10,14,6,.85); box-shadow:2px 2px 0 rgba(118,184,42,.35)}
   .nav a.on{background:var(--acento); color:#0f1f05}
   .hud{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:16px 0 4px}
@@ -265,6 +268,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     b.addEventListener('click', function(ev){ ev.stopPropagation(); mudo = !mudo; try { localStorage.setItem('bakano_mudo', mudo ? '1' : '0'); } catch (e) {} pinta(); if (!mudo) { var a = ctx(); if (a) SND.moneda(a); } });
     pinta(); document.body.appendChild(b);
   })();
+  var CATALOGO = 'https://bakano.lejitaagr.workers.dev/catalogo';
+  function marcoCatalogo(cont){ if (cont.getAttribute('data-ok')) return; cont.setAttribute('data-ok', '1');
+    cont.innerHTML = '<iframe title="Catálogo Bakano" src="' + CATALOGO + '" loading="lazy" style="width:100%;height:calc(100vh - 150px);min-height:480px;border:2px solid var(--acento);border-radius:6px;background:#fff"></iframe>' +
+      '<p class="mini" style="text-align:center"><a href="' + CATALOGO + '" target="_blank" rel="noopener" style="color:var(--neon)">Abrir el catálogo en pantalla completa ↗</a></p>'; }
   var app = document.getElementById('app'), extra = document.getElementById('extra'), act = document.getElementById('act'), verifBox = document.getElementById('verif');
   function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function cap(t){ t = String(t || ''); return t.charAt(0).toUpperCase() + t.slice(1); }
@@ -282,19 +289,38 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // #TOKEN → tarjeta del cliente · #TOKEN/v → verificación (lo abre el cajero al escanear el QR)
   var crudo = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
   var verificar = /\/v$/i.test(crudo);
-  function menu(on){
-    var t = leerToken(), nv = document.getElementById('nav'); if (!nv || verificar) return;
-    nv.innerHTML = '<a href="' + (t ? '#' + esc(t) : '#entrar') + '" class="' + (on === 'tarjeta' ? 'on' : '') + '">💳 Mi tarjeta</a>' +
-      '<a href="#ranking" class="' + (on === 'ranking' ? 'on' : '') + '">🏆 Ranking</a>' +
-      '<a href="#sumarme" class="' + (on === 'alta' ? 'on' : '') + '">➕ Sumarme</a>';
-  }
+  var abrirRk = /^ranking$/i.test(crudo);
+  if (abrirRk) crudo = '';
   window.addEventListener('hashchange', function(){ location.reload(); });
-  if (/^ranking$/i.test(crudo)) { menu('ranking'); rankingPublico(); return; }
-  menu(/^(sumarme|alta|nueva)$/i.test(crudo) ? 'alta' : /^(entrar|ingresar)$/i.test(crudo) ? 'entrar' : 'tarjeta');
-  if (/^(sumarme|alta|nueva)$/i.test(crudo)) { formulario(); return; }
-  if (/^(entrar|ingresar)$/i.test(crudo)) { entrar(); return; }
+  // sin tarjeta (alta / entrar / ranking): dos pestañas en la misma página, sin cambiar de dirección
+  function pestanasSinTarjeta(inicial){
+    var nv = document.getElementById('nav'); if (!nv || verificar) return;
+    var rk = document.createElement('div'); rk.id = 'rkpub'; rk.hidden = true; extra.parentNode.insertBefore(rk, extra.nextSibling);
+    var cat = document.createElement('div'); cat.hidden = true; extra.parentNode.insertBefore(cat, rk.nextSibling);
+    var cargado = false;
+    function ver(v){
+      var esRk = v === 'rk', esCat = v === 'cat';
+      app.hidden = esRk || esCat; extra.hidden = esRk || esCat; rk.hidden = !esRk; cat.hidden = !esCat;
+      if (esCat) marcoCatalogo(cat);
+      [].forEach.call(nv.querySelectorAll('button'), function(b){ b.className = b.getAttribute('data-v') === v ? 'on' : ''; });
+      if (esRk && !cargado) {
+        cargado = true; rk.innerHTML = '<p class="mini" style="text-align:center">Cargando…</p>';
+        fetch('tarjetas.json?v=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+          terminos(d.reglas || {});
+          rk.innerHTML = ranking(d.ranking || {}, null, null, true) +
+            '<p style="text-align:center;margin:14px 0 0"><button type="button" class="cta" data-v="form">▶ Sumarme al club</button></p>';
+          [].forEach.call(rk.querySelectorAll('[data-v]'), function(b){ b.addEventListener('click', function(){ ver('form'); }); });
+        }).catch(function(){ cargado = false; rk.innerHTML = '<p class="mini" style="text-align:center">No pude cargar el ranking. Probá de nuevo en un ratito.</p>'; });
+      }
+    }
+    nv.innerHTML = '<button type="button" data-v="form">➕ Sumarme</button><button type="button" data-v="rk">🏆 Ranking</button><button type="button" data-v="cat">🛍️ Catálogo</button>';
+    [].forEach.call(nv.querySelectorAll('button'), function(b){ b.addEventListener('click', function(){ ver(b.getAttribute('data-v')); }); });
+    ver(inicial);
+  }
+  if (/^(sumarme|alta|nueva)$/i.test(crudo)) { formulario(); pestanasSinTarjeta('form'); return; }
+  if (/^(entrar|ingresar)$/i.test(crudo)) { entrar(); pestanasSinTarjeta('form'); return; }
   var token = crudo.replace(/\/v$/i, '') || (verificar ? '' : leerToken());
-  if (!token) { formulario(); return; }
+  if (!token) { formulario(); pestanasSinTarjeta(abrirRk ? 'rk' : 'form'); return; }
   if (!verificar && crudo !== token) { try { history.replaceState(null, '', '#' + token); } catch (e) {} }
   if (!(window.crypto && crypto.subtle)) { aviso('Club Bakano', 'Tu navegador es muy viejo para mostrar la tarjeta. Probá abrir el link en Chrome.'); return; }
 
@@ -476,7 +502,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (socio) {
       var rk = (data.ranking && data.ranking.pos && data.ranking.pos[hk]) || null, xpH = rk ? rk[1] : 0, nvH = 0;
       for (var q = 0; q < NIVELES.length; q++) if (xpH >= NIVELES[q][0]) nvH = q;
-      html += '<p style="text-align:center;margin:12px 0 0"><a href="#ranking" style="color:var(--neon);font:800 13px var(--mono);letter-spacing:.06em">🏆 VER EL RANKING DEL MES</a></p><div class="hud"><div><small>Estrellas</small><b>' + n + '/' + meta + '</b></div><div><small>XP mes</small><b>' + xpH + '</b></div>' +
+      html += '<p style="text-align:center;margin:12px 0 0"><button type="button" class="cta" data-p="rk">🏆 Ver el ranking del mes</button></p><div class="hud"><div><small>Estrellas</small><b>' + n + '/' + meta + '</b></div><div><small>XP mes</small><b>' + xpH + '</b></div>' +
               '<div><small>Nivel</small><span class="ico">' + NIVELES[nvH][1] + '</span></div><div><small>Puesto</small><b>' + (rk ? '#' + rk[0] : '—') + '</b></div></div>';
       try {
         var kn = 'bakano_nivel_' + (s.desde || ''), previo = localStorage.getItem(kn);
@@ -521,7 +547,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               }).join('') + '</ul><p class="mini">Para canjear, pedíselo al cajero cuando escanea tu tarjeta.</p>' : '') +
               '</section>';
     }
-    if (socio) html += ranking(data.ranking || {}, s, hk);
+    var rkHtml = socio ? ranking(data.ranking || {}, s, hk) : '';
     html += '<section class="caja"><h2>Beneficios de tu tarjeta ' + (black ? 'Black' : 'Green') + '</h2><ul>' +
       beneficios(R, black).map(function(b){ return '<li><span class="pt">' + STAR + '</span><span>' + esc(cap(b)) + '</span></li>'; }).join('') + '</ul>' +
       '</section>' +
@@ -531,20 +557,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<li><span>📅</span><span>Juntá <b>' + meta + ' estrellas en ' + (R.dias || 30) + ' días</b> y seguís en el club otro mes.</span></li>' +
       '<li><span>📲</span><span>Guardá esta página en tu inicio para tenerla a mano.</span></li>' +
       '</ul></section>';
-    extra.innerHTML = verificar ? '' : html;
+    if (verificar) extra.innerHTML = '';
+    else if (rkHtml) {
+      extra.innerHTML = '<div class="nav" style="margin:14px 0 0"><button type="button" class="on" data-p="tar">💳 Mi tarjeta</button><button type="button" data-p="rk">🏆 Ranking</button><button type="button" data-p="cat">🛍️ Catálogo</button></div>' +
+        '<div id="p-tar">' + html + '</div><div id="p-rk" hidden>' + rkHtml + '</div><div id="p-cat" hidden></div>';
+      var cambiar = function(p){
+        document.getElementById('p-tar').hidden = p !== 'tar'; document.getElementById('p-rk').hidden = p !== 'rk'; document.getElementById('p-cat').hidden = p !== 'cat'; if (p === 'cat') marcoCatalogo(document.getElementById('p-cat'));
+        [].forEach.call(extra.querySelectorAll('[data-p]'), function(b){ if (b.tagName === 'BUTTON') b.className = b.getAttribute('data-p') === p ? 'on' : ''; });
+        window.scrollTo(0, 0);
+      };
+      extra.addEventListener('click', function(ev){ var b = ev.target.closest && ev.target.closest('[data-p]'); if (b) cambiar(b.getAttribute('data-p')); });
+      if (abrirRk) cambiar('rk');
+    } else extra.innerHTML = html;
     if (socio) setTimeout(function(){ var b = document.getElementById('barra'); if (b) b.style.width = pct + '%'; }, 60);
   }
 
-  function rankingPublico(){
-    app.className = ''; extra.innerHTML = '';
-    app.innerHTML = '<div class="titulo-juego">🏆 Ranking del mes</div><p class="start">Cada $ 100 que comprás = 1 XP</p>';
-    fetch('tarjetas.json?v=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(d){
-      terminos(d.reglas || {});
-      if (d.actualizado) act.textContent = 'Datos actualizados el ' + fecha(d.actualizado.slice(0, 10)) + ' a las ' + d.actualizado.slice(11, 16);
-      extra.innerHTML = ranking(d.ranking || {}, null, null, true) +
-        '<section class="caja"><h2>¿Cómo entro?</h2><p class="mini" style="margin:0">Sumate al club, mostrá tu tarjeta al pagar y cada compra suma XP. ¡Subí de nivel y peleá el podio!</p><p style="text-align:center;margin:12px 0 0"><a class="otra" style="display:inline-block;padding:10px 16px;border:2px solid var(--neon);border-radius:6px;color:var(--neon);font-weight:800" href="#sumarme">▶ Sumarme al club</a></p></section>';
-    }).catch(function(e){ console.error(e); aviso('Ranking', 'No pude cargar el ranking. Probá de nuevo en un ratito.'); });
-  }
   function ranking(K, s, hk, publico){
     var top = K.top || [], pos = (K.pos && K.pos[hk]) || null, xp = pos ? pos[1] : 0, premios = K.premios || [];
     var MEDALLAS = ['🥇', '🥈', '🥉'];
