@@ -402,7 +402,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   })();
   document.addEventListener('click', function(ev){ var b = ev.target.closest && ev.target.closest('#jg-btn'); if (b) jugar(); });
   // fechas especiales: 4 cartas dadas vuelta, el socio elige una (las 4 valen parecido)
-  function premioTxt(o){ return o.g ? 'Regalo: ' + o.i[0] + ' gratis' : o.m ? '$' + o.m.toLocaleString('es-AR') + ' de descuento en tu próxima compra' + (o.mn ? ' (compra mínima $' + o.mn.toLocaleString('es-AR') + ')' : '') : o.p + '% de descuento en ' + o.i[0]; }
+  function premioTxt(o){ return o.g ? 'Regalo: ' + o.i[0] + ' gratis' : o.m ? '$' + o.m.toLocaleString('es-AR') + ' de descuento en tu próxima compra' : o.p + '% de descuento en ' + o.i[0]; }
   function txtRegalo(g){   // qué ganó, con nombre y apellido
     if (g.s) return 'Tenés 9 cartas sorpresa: elegí una y ahí ves tu premio';
     if (g.g) return '<b>' + esc(g.i[0]) + ' GRATIS</b> (1 unidad)';
