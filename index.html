@@ -205,7 +205,36 @@
     background:#0a0f05; border:3px solid var(--neon); box-shadow:0 0 30px rgba(182,255,74,.7),6px 6px 0 #2f6a12; animation:sube 4.2s ease-out forwards; pointer-events:none}
   .nivelup .t{font-size:12px; letter-spacing:.2em; color:#fff} .nivelup .g{font-size:26px; font-weight:900; color:var(--neon); text-shadow:0 0 14px var(--neon); margin-top:6px}
   @keyframes sube{0%{opacity:0; transform:translate(-50%,30px) scale(.6)}12%{opacity:1; transform:translate(-50%,0) scale(1.08)}20%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0; transform:translate(-50%,-30px)}}
-  @media (prefers-reduced-motion:reduce){.tarjeta::after,.estrellas .nueva{animation:none}.barra i{transition:none}.parpadea,.alta button,.rk-pod .p1 .med,.nivelup{animation:none}}
+
+  /* ---------- regalitos y temas ---------- */
+  body.tema-navidad{--acento:#c9302c; --acento2:#ff6b5e; --neon:#ffe27a}
+  body.tema-halloween{--acento:#ff7a18; --acento2:#ffa24d; --neon:#ffb15e}
+  body.tema-reyes{--acento:#d4a017; --acento2:#f3cc5c; --neon:#ffe27a}
+  body.tema-navidad .tarjeta.green{background:linear-gradient(135deg,#c9302c 0%,#8e1f1c 48%,#3c0b0a 100%); border-color:rgba(255,226,122,.8)}
+  body.tema-halloween .tarjeta.green{background:linear-gradient(135deg,#ff7a18 0%,#6a2c91 55%,#1d0b2b 100%); border-color:rgba(255,177,94,.8)}
+  body.tema-reyes .tarjeta.green{background:linear-gradient(135deg,#d4a017 0%,#6b3fa0 55%,#24103b 100%); border-color:rgba(255,226,122,.85)}
+  body[class*="tema-"] .barra i{background:repeating-linear-gradient(90deg,var(--acento) 0 9px,#070a04 9px 11px)}
+  body[class*="tema-"] .caja,body[class*="tema-"] .hud>div,body[class*="tema-"] .nav button,body[class*="tema-"] .como>div{border-color:var(--acento)}
+  .fx{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:2}
+  .fx span{position:absolute; top:-10%; font-size:18px; opacity:.85; animation:cae linear infinite}
+  @keyframes cae{to{transform:translateY(115vh) rotate(360deg)}}
+  .pasa{position:fixed; left:0; top:16%; z-index:40; font-size:46px; white-space:nowrap; pointer-events:none; animation:cruza 7s linear forwards}
+  .pasa.abajo{top:auto; bottom:12%}
+  @keyframes cruza{from{transform:translateX(110vw)}to{transform:translateX(-60vw)}}
+  .cae-regalo{position:fixed; z-index:41; font-size:34px; pointer-events:none; animation:soltar 1.4s ease-in forwards}
+  @keyframes soltar{0%{transform:translateY(0) scale(.6); opacity:1}85%{opacity:1}100%{transform:translateY(var(--dy,260px)) scale(1.1); opacity:0}}
+  .regalo-fila{display:flex; align-items:center; gap:14px; margin:14px 0 4px; padding:12px; border:2px solid var(--acento); border-radius:6px; background:rgba(10,14,6,.85); box-shadow:4px 4px 0 rgba(118,184,42,.3)}
+  .moneda{position:relative; width:68px; height:68px; flex:none; perspective:300px}
+  .moneda .giro{position:absolute; inset:0; transform-style:preserve-3d; animation:giro 2.6s linear infinite}
+  .moneda.vacia .giro{animation-duration:9s; filter:grayscale(.8) brightness(.8)}
+  .moneda .cara{position:absolute; inset:0; border-radius:50%; display:grid; place-items:center; backface-visibility:hidden; border:4px solid #f3cc5c; box-shadow:0 0 14px rgba(243,204,92,.7), inset 0 0 0 3px #b98a0c;
+    background:radial-gradient(circle at 35% 30%,#fff3b0,#f3cc5c 55%,#c99a12); color:#5a3d00; font:900 30px var(--mono)}
+  .moneda .atras{transform:rotateY(180deg); font-size:30px}
+  @keyframes giro{to{transform:rotateY(360deg)}}
+  .regalo-fila .t{font-size:14px; line-height:1.4} .regalo-fila .t b{color:var(--neon)}
+  .reg{margin-top:10px; padding:10px 12px; border:2px dashed var(--neon); border-radius:6px; background:rgba(255,255,255,.04); font-size:14px; line-height:1.45}
+  .reg .v{font:800 12px var(--mono); color:var(--neon); margin-top:4px}
+  @media (prefers-reduced-motion:reduce){.tarjeta::after,.estrellas .nueva{animation:none}.barra i{transition:none}.parpadea,.alta button,.rk-pod .p1 .med,.nivelup,.fx span,.pasa,.moneda .giro{animation:none}.fx,.pasa{display:none}}
 </style>
 </head>
 <body>
@@ -249,6 +278,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       nota(a, 1319, 0.7, 0.14, 'square', 0.1); nota(a, 1760, 0.82, 0.3, 'square', 0.1);
     },
     nivel: function(a){ [392, 523, 659, 784, 1047, 784, 1047, 1319].forEach(function(f, i){ nota(a, f, i * 0.09, 0.16, 'square', 0.1); }); },
+    regalo: function(a){ [784, 988, 1175, 1568, 1175, 1568, 1976].forEach(function(f, i){ nota(a, f, i * 0.11, 0.2, 'triangle', 0.14); }); },
     error: function(a){ nota(a, 220, 0, 0.12, 'sawtooth'); nota(a, 165, 0.12, 0.2, 'sawtooth'); }
   };
   function sonido(n){
@@ -272,6 +302,32 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function marcoCatalogo(cont){ if (cont.getAttribute('data-ok')) return; cont.setAttribute('data-ok', '1');
     cont.innerHTML = '<iframe title="Catálogo Bakano" src="' + CATALOGO + '" loading="lazy" style="width:100%;height:calc(100vh - 150px);min-height:480px;border:2px solid var(--acento);border-radius:6px;background:#fff"></iframe>' +
       '<p class="mini" style="text-align:center"><a href="' + CATALOGO + '" target="_blank" rel="noopener" style="color:var(--neon)">Abrir el catálogo en pantalla completa ↗</a></p>'; }
+
+  // ---------- temas (Navidad, Reyes, Halloween) y regalitos ----------
+  var TEMAS = {navidad: {pj: '🎅', carro: '🎅🛷', caen: ['❄️', '❄️', '⭐'], nom: 'Papá Noel', msg: '¡Pasó Papá Noel y te dejó un regalito!', abajo: false},
+               reyes: {pj: '👑', carro: '👑🐫 👑🐫 👑🐫', caen: ['✨', '⭐', '✨'], nom: 'los Reyes Magos', msg: '¡Pasaron los Reyes Magos y te dejaron un regalito!', abajo: false},
+               halloween: {pj: '🧟', carro: '🧟‍♂️', caen: ['🦇', '🎃', '🦇'], nom: 'la momia', msg: '¡La momia pasó y te dejó un regalito!', abajo: true}};
+  function aplicarTema(data){
+    var id = data && data.tema && data.tema.id, T = TEMAS[id]; if (!T || document.body.getAttribute('data-tema')) return;
+    document.body.setAttribute('data-tema', id); document.body.classList.add('tema-' + id);
+    var fx = document.createElement('div'); fx.className = 'fx';
+    for (var i = 0; i < 14; i++) { var sp = document.createElement('span'); sp.textContent = T.caen[i % T.caen.length]; sp.style.left = (i * 7.3 + 2) + '%'; sp.style.animationDuration = (7 + (i % 5) * 2) + 's'; sp.style.animationDelay = (-i * 1.3) + 's'; sp.style.fontSize = (12 + (i % 4) * 5) + 'px'; fx.appendChild(sp); }
+    document.body.appendChild(fx);
+  }
+  function pasaElPersonaje(id, hayRegalo){
+    var T = TEMAS[id]; if (!T) return;
+    var p = document.createElement('div'); p.className = 'pasa' + (T.abajo ? ' abajo' : ''); p.textContent = T.carro; document.body.appendChild(p);
+    setTimeout(function(){ p.remove(); }, 7200);
+    if (!hayRegalo) return;
+    setTimeout(function(){   // a mitad de camino suelta el regalito sobre la moneda
+      var r = p.getBoundingClientRect(), m = document.getElementById('moneda'), g = document.createElement('div'); g.className = 'cae-regalo'; g.textContent = '🎁';
+      g.style.left = (r.left + 20) + 'px'; g.style.top = r.top + 40 + 'px';
+      var my = m ? m.getBoundingClientRect() : null; g.style.setProperty('--dy', (my ? Math.max(60, my.top - r.top - 20) : 260) + 'px');
+      document.body.appendChild(g); setTimeout(function(){ g.remove(); }, 1500); sonido('regalo');
+    }, 3300);
+  }
+  function restan(v){ var ms = new Date(v).getTime() - Date.now(); if (ms <= 0) return 'venció'; var h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000);
+    return h >= 24 ? 'vence en ' + Math.floor(h / 24) + ' día' + (h >= 48 ? 's' : '') + ' ' + (h % 24) + ' h' : 'vence en ' + h + ' h ' + m + ' min'; }
   var app = document.getElementById('app'), extra = document.getElementById('extra'), act = document.getElementById('act'), verifBox = document.getElementById('verif');
   function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function cap(t){ t = String(t || ''); return t.charAt(0).toUpperCase() + t.slice(1); }
@@ -306,7 +362,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (esRk && !cargado) {
         cargado = true; rk.innerHTML = '<p class="mini" style="text-align:center">Cargando…</p>';
         fetch('tarjetas.json?v=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(d){
-          terminos(d.reglas || {});
+          aplicarTema(d); terminos(d.reglas || {});
           rk.innerHTML = ranking(d.ranking || {}, null, null, true) +
             '<p style="text-align:center;margin:14px 0 0"><button type="button" class="cta" data-v="form">▶ Sumarme al club</button></p>';
           [].forEach.call(rk.querySelectorAll('[data-v]'), function(b){ b.addEventListener('click', function(){ ver('form'); }); });
@@ -328,7 +384,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var h = Array.prototype.map.call(new Uint8Array(buf), function(x){ return ('0' + x.toString(16)).slice(-2); }).join('').slice(0, 20);
     return fetch('tarjetas.json?v=' + Date.now(), {cache: 'no-store'}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(data){ mostrar(data, data.t && data.t[h], h); });
-  }).catch(function(){ aviso('Club Bakano', 'No pude cargar la tarjeta. Revisá tu conexión y volvé a intentar en un ratito.'); });
+  }).catch(function(e){ console.error(e); aviso('Club Bakano', 'No pude cargar la tarjeta. Revisá tu conexión y volvé a intentar en un ratito.'); });
 
   function leerAlta(){ try { return JSON.parse(localStorage.getItem('bakano_alta') || 'null'); } catch (e) { return null; } }
   function linkBot(p){ return 'https://t.me/' + BOT + '?start=' + p; }
@@ -460,6 +516,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var R = data.reglas || {}, meta = +R.estrellas || 5, cada = +R.premio_cada || 0;
     terminos(R);
     if (data.actualizado) act.textContent = 'Datos actualizados el ' + fecha(data.actualizado.slice(0, 10)) + ' a las ' + data.actualizado.slice(11, 16);
+    aplicarTema(data);
     var socio = !!s && s.ok === 'socio', n = s ? (+s.e || 0) : 0, hoy = hoyAR();
 
     if (verificar) { mostrarVerificacion(R, s, socio, n, meta); }
@@ -499,6 +556,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     var pct = socio && s.desde && s.hasta ? Math.min(100, Math.max(0, 100 * dias(s.desde, hoy) / Math.max(1, dias(s.desde, s.hasta)))) : 0;
     var html = '<p class="mensaje">' + msg + '</p>';
+    if (socio) {
+      var rg = s.rg || [], TM = TEMAS[(data.tema && data.tema.id) || ''] || {pj: '🎁', nom: 'el club', msg: '¡Tenés un regalito del club!'};
+      html += '<div class="regalo-fila"><div class="moneda' + (rg.length ? '' : ' vacia') + '" id="moneda"><div class="giro"><div class="cara">' + rg.length + '</div><div class="cara atras">🎁</div></div></div>' +
+              '<div class="t">' + (rg.length ? '<b>' + (rg.length === 1 ? 'Tenés 1 regalito' : 'Tenés ' + rg.length + ' regalitos') + '</b> para canjear.<br>' + esc(TM.msg)
+                                             : '<b>Sin regalitos por ahora.</b><br>Cada estrella nueva trae un regalito: ' + (TM.nom !== 'el club' ? 'pasa ' + TM.nom + ' a dejártelo. ' : '') + 'Dura 2 días.') + '</div></div>';
+      rg.forEach(function(g){
+        html += g.g ? '<div class="reg">🎁 <b>Regalo: ' + esc(g.i[0]) + ' gratis</b><div class="v">⏳ ' + esc(restan(g.v)) + ' · pedilo en caja mostrando tu tarjeta</div></div>'
+                    : '<div class="reg">🎁 <b>+' + esc(g.p) + '% extra</b> en: ' + g.i.map(esc).join(', ') + '<div class="v">⏳ ' + esc(restan(g.v)) + ' · mostrá tu tarjeta al pagar</div></div>';
+      });
+      try {
+        var vk = 'bakano_regalos_vistos', vistos = JSON.parse(localStorage.getItem(vk) || '[]'), nuevos = rg.filter(function(g){ return vistos.indexOf(g.id) < 0; });
+        if (!verificar) { setTimeout(function(){ pasaElPersonaje((data.tema && data.tema.id) || '', nuevos.length > 0); }, 900); localStorage.setItem(vk, JSON.stringify(rg.map(function(g){ return g.id; }).concat(vistos).slice(0, 30))); }
+      } catch (e) {}
+    }
     if (socio) {
       var rk = (data.ranking && data.ranking.pos && data.ranking.pos[hk]) || null, xpH = rk ? rk[1] : 0, nvH = 0;
       for (var q = 0; q < NIVELES.length; q++) if (xpH >= NIVELES[q][0]) nvH = q;
@@ -541,6 +612,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               '<p class="mini">Con la Black: <b>' + esc((R.precio_socio && R.precio_socio.black) || 15) + '% de descuento</b> en todo el catálogo y regalo de cumple.</p></section>';
       setTimeout(function(){ var b2 = document.getElementById('barra2'); if (b2) b2.style.width = pg + '%'; }, 60);
     }
+    var rkHtml = socio ? ranking(data.ranking || {}, s, hk) : '';
     html += '<section class="caja"><h2>Beneficios de tu tarjeta ' + (black ? 'Black' : 'Green') + '</h2><ul>' +
       beneficios(R, black).map(function(b){ return '<li><span class="pt">' + STAR + '</span><span>' + esc(cap(b)) + '</span></li>'; }).join('') + '</ul>' +
       '</section>' +
