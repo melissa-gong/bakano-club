@@ -131,10 +131,30 @@
   .alta input:focus{outline:2px solid var(--acento); border-color:transparent}
   .alta .fila2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
   .alta button{width:100%; margin-top:18px; font:inherit; font-size:17px; font-weight:800; color:#0f1f05; background:var(--acento); border:0; border-radius:14px; padding:14px; cursor:pointer}
+  .alta .chk{display:flex; gap:8px; align-items:flex-start; font-weight:400; color:#fff; font-size:13px; line-height:1.4}
+  .alta .chk input{width:auto; margin-top:3px}
+  .alta .chk a{color:var(--acento)}
   .alta .err{color:#ff9c95; font-size:13px; min-height:18px; margin-top:8px}
   .alta small{display:block; color:var(--suave); font-size:12px; margin-top:10px; text-align:center}
   .estado.pend{background:#fff; color:#1d1d1b}
   .otra{display:block; text-align:center; margin-top:14px; color:var(--suave); font-size:13px}
+  .rk-cab{display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; opacity:.85; margin-bottom:10px}
+  .rk-nivel{display:flex; align-items:center; gap:12px; margin:6px 0 10px}
+  .rk-nivel .ic{font-size:34px; line-height:1}
+  .rk-nivel b{font-size:17px}
+  .rk-pod{display:flex; align-items:flex-end; justify-content:center; gap:8px; margin:14px 0 6px}
+  .rk-pod>div{flex:1; max-width:112px; text-align:center; font-size:12px}
+  .rk-pod .bloque{margin-top:6px; border-radius:12px 12px 0 0; background:linear-gradient(180deg,var(--acento),var(--acento2)); color:#111; font-weight:900; font-size:22px; display:flex; align-items:flex-start; justify-content:center; padding-top:6px}
+  .rk-pod .p1 .bloque{height:84px} .rk-pod .p2 .bloque{height:58px; opacity:.85} .rk-pod .p3 .bloque{height:40px; opacity:.7}
+  .rk-pod .med{font-size:26px} .rk-pod .nom{font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .rk-pod .xp{opacity:.8; font-size:11px}
+  .rk-lista{list-style:none; margin:8px 0 0; padding:0}
+  .rk-lista li{display:flex; gap:10px; align-items:center; padding:7px 10px; border-radius:10px; font-size:14px}
+  .rk-lista li.yo{background:rgba(255,255,255,.12); font-weight:800}
+  .rk-lista li .n{width:22px; text-align:center; opacity:.8}
+  .rk-lista li .x{margin-left:auto; opacity:.85; font-size:12px}
+  .rk-premios{display:grid; gap:6px; margin-top:10px; font-size:13px}
+  .rk-premios div{display:flex; gap:8px}
   @media (prefers-reduced-motion:reduce){.tarjeta::after,.estrellas .nueva{animation:none}.barra i{transition:none}}
 </style>
 </head>
@@ -174,6 +194,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var crudo = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
   var verificar = /\/v$/i.test(crudo);
   if (/^(sumarme|alta|nueva)$/i.test(crudo)) { formulario(); return; }
+  if (/^(entrar|ingresar)$/i.test(crudo)) { entrar(); return; }
   var token = crudo.replace(/\/v$/i, '') || (verificar ? '' : leerToken());
   if (!token) { formulario(); return; }
   if (!verificar && crudo !== token) { try { history.replaceState(null, '', '#' + token); } catch (e) {} }
@@ -182,7 +203,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)).then(function(buf){
     var h = Array.prototype.map.call(new Uint8Array(buf), function(x){ return ('0' + x.toString(16)).slice(-2); }).join('').slice(0, 20);
     return fetch('tarjetas.json?v=' + Date.now(), {cache: 'no-store'}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(data){ mostrar(data, data.t && data.t[h]); });
+      .then(function(data){ mostrar(data, data.t && data.t[h], h); });
   }).catch(function(){ aviso('Club Bakano', 'No pude cargar la tarjeta. Revisá tu conexión y volvé a intentar en un ratito.'); });
 
   function leerAlta(){ try { return JSON.parse(localStorage.getItem('bakano_alta') || 'null'); } catch (e) { return null; } }
@@ -204,6 +225,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     return 'a_' + tok + b64url(nom.slice(0, 10) + '||');
   }
+  // el código de la tarjeta sale de usuario + contraseña: con los mismos datos se recupera la tarjeta en cualquier celular
+  function derivar(ig, pass){
+    var enc = new TextEncoder(), abc = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+    return crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']).then(function(key){
+      return crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', iterations: 150000, salt: enc.encode('bakano-club:' + ig.toLowerCase())}, key, 96);
+    }).then(function(bits){ var b = new Uint8Array(bits), s = ''; for (var i = 0; i < 12; i++) s += abc[b[i] % abc.length]; return s; });
+  }
+  function limpiarIg(v){ return (v || '').trim().replace(/^@/, '').replace(/[^\w.]/g, ''); }
+  function entrar(){
+    app.className = ''; extra.innerHTML = '';
+    app.innerHTML = '<form class="alta" id="f" novalidate><img alt="Bakano Minimarket" src="' + LOGO + '"><h1>Entrar a mi tarjeta</h1>' +
+      '<p class="intro">Ingresá con tu usuario de Instagram y la contraseña que creaste.</p>' +
+      '<label for="i">Usuario de Instagram</label><input id="i" autocapitalize="none" autocomplete="username" maxlength="30" placeholder="@usuario">' +
+      '<label for="p">Contraseña</label><input id="p" type="password" autocomplete="current-password" maxlength="64">' +
+      '<div class="err" id="err"></div><button type="submit">Entrar</button></form><a class="otra" href="#sumarme">¿No tenés cuenta? Sumate al club →</a>';
+    document.getElementById('f').addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var ig = limpiarIg(document.getElementById('i').value), p = document.getElementById('p').value, err = document.getElementById('err');
+      if (!ig || !p) { err.textContent = 'Completá usuario y contraseña.'; return; }
+      err.textContent = 'Entrando…';
+      derivar(ig, p).then(function(tok){ try { localStorage.setItem('bakano_tarjeta', tok); } catch (e) {} location.hash = tok; location.reload(); });
+    });
+  }
   function nuevoToken(){
     var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789', r = new Uint8Array(8), s = '';
     crypto.getRandomValues(r); for (var i = 0; i < 8; i++) s += abc[r[i] % abc.length]; return s;
@@ -216,29 +260,37 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     app.innerHTML = '<form class="alta" id="f" novalidate>' +
       '<img alt="Bakano Minimarket" src="' + LOGO + '">' +
       '<h1>Sumate al Club Bakano ⭐</h1>' +
-      '<p class="intro">Reintegro en saldo en cada compra, promos exclusivas y regalo de cumple. Completá tus datos y listo: tu tarjeta queda en tu celular.</p>' +
+      '<p class="intro">Descuento de socio en tus compras, ranking mensual con premios, promos exclusivas y regalo de cumple. Completá tus datos y listo: tu tarjeta queda en tu celular.</p>' +
       '<label for="n">Nombre y apellido</label><input id="n" autocomplete="name" maxlength="40" placeholder="Ej: Juan Pérez" required>' +
       '<div class="fila2"><div><label for="c">Cumple (día/mes)</label><input id="c" inputmode="numeric" maxlength="5" placeholder="12/05"></div>' +
-      '<div><label for="i">Instagram</label><input id="i" autocapitalize="none" maxlength="30" placeholder="@usuario"></div></div>' +
+      '<div><label for="i">Usuario de Instagram</label><input id="i" autocapitalize="none" autocomplete="username" maxlength="30" placeholder="@usuario" required></div></div>' +
+      '<label for="p">Creá tu contraseña</label><input id="p" type="password" autocomplete="new-password" minlength="6" maxlength="64" placeholder="Mínimo 6 caracteres" required>' +
+      '<label class="chk"><input id="tc" type="checkbox"> <span>Acepto los <a href="#tyc" id="vertyc">términos y condiciones</a> del Club Bakano y que mi usuario de Instagram aparezca en el ranking mensual.</span></label>' +
       '<div class="err" id="err"></div>' +
       '<button type="submit">Crear mi tarjeta</button>' +
-      '<small>Tu Instagram es para sumarte a «Mejores amigos» y ver las promos exclusivas.</small>' +
-      '</form>' + (previo ? '<a class="otra" href="#' + esc(previo) + '">← Volver a mi tarjeta</a>' : '');
+      '<small>Tu Instagram es tu usuario, sirve para sumarte a «Mejores amigos» y se muestra en el ranking. Con usuario y contraseña recuperás tu tarjeta en cualquier celular.</small>' +
+      '</form><a class="otra" href="#entrar">¿Ya tenés cuenta? Entrá →</a>' + (previo ? '<a class="otra" href="#' + esc(previo) + '">← Volver a mi tarjeta</a>' : '');
+    document.getElementById('vertyc').addEventListener('click', function(ev){ ev.preventDefault(); var d = document.querySelector('details.tyc'); d.open = true; d.scrollIntoView({behavior: 'smooth'}); });
     var c = document.getElementById('c');
     c.addEventListener('input', function(){ var d = c.value.replace(/\D/g, '').slice(0, 4); c.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d; });
     document.getElementById('f').addEventListener('submit', function(ev){
       ev.preventDefault();
       var n = document.getElementById('n').value.replace(/[|]/g, ' ').replace(/\s+/g, ' ').trim();
-      var cd = c.value.replace(/\D/g, ''), ig = document.getElementById('i').value.trim().replace(/^@/, '').replace(/[^\w.]/g, '');
+      var cd = c.value.replace(/\D/g, ''), ig = limpiarIg(document.getElementById('i').value), pw = document.getElementById('p').value;
       var err = document.getElementById('err');
       if (n.split(' ').length < 2 || n.length < 4) { err.textContent = 'Poné tu nombre y apellido.'; return; }
       if (cd && (cd.length !== 4 || +cd.slice(0, 2) < 1 || +cd.slice(0, 2) > 31 || +cd.slice(2) < 1 || +cd.slice(2) > 12)) { err.textContent = 'El cumple va como día/mes, por ejemplo 12/05.'; return; }
-      var tok = nuevoToken();
-      try {
-        localStorage.setItem('bakano_alta', JSON.stringify({t: tok, n: n, c: cd, ig: ig}));
-        localStorage.setItem('bakano_tarjeta', tok);
-      } catch (e) {}
-      location.hash = tok; location.reload();
+      if (ig.length < 2) { err.textContent = 'Poné tu usuario de Instagram.'; return; }
+      if (pw.length < 6) { err.textContent = 'La contraseña tiene que tener al menos 6 caracteres.'; return; }
+      if (!document.getElementById('tc').checked) { err.textContent = 'Para crear la cuenta tenés que aceptar los términos y condiciones.'; return; }
+      err.textContent = 'Creando tu tarjeta…';
+      derivar(ig, pw).then(function(tok){
+        try {
+          localStorage.setItem('bakano_alta', JSON.stringify({t: tok, n: n, c: cd, ig: ig, tyc: new Date().toISOString().slice(0, 10)}));
+          localStorage.setItem('bakano_tarjeta', tok);
+        } catch (e) {}
+        location.hash = tok; location.reload();
+      });
     });
   }
 
@@ -260,11 +312,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var p = function(x){ return plata(x); };
     var L = [
       'El Club Bakano es un programa de beneficios gratuito de Bakano Minimarket (Belgrano 1264, Apóstoles). Para participar hay que anotarse en esta página y activar la tarjeta en una compra en el local.',
-      'Reintegro: se acredita como saldo a favor un ' + (R.reintegro || 8) + '% (tarjeta Green) o un ' + (R.reintegro_black || 12) + '% (tarjeta Black) de lo efectivamente pagado, sin contar cigarrillos y tabaco, productos importados ni bebidas alcohólicas de precio igual o mayor a ' + p(R.alcohol_caro || 20000) + '. El saldo se usa solo en compras en Bakano, no se canjea por dinero ni se transfiere.',
+      'Precio Socio: los socios Green tienen un ' + ((R.precio_socio && R.precio_socio.green) || 10) + '% y los Black un ' + ((R.precio_socio && R.precio_socio.black) || 15) + '% de descuento sobre el precio de lista, que se aplica en la caja al mostrar la tarjeta, redondeado a múltiplos de $ 100 ($ 500 en precios altos). No aplica a cigarrillos y tabaco. Los precios del catálogo pueden cambiar.',
       'Para que una compra cuente hay que mostrar la tarjeta (código QR) al pagar. Las compras no registradas en el momento no se cargan después.',
       'Estrellas: se suma 1 estrella por día con compras desde ' + p(R.minimo_estrella || 10000) + '. Para seguir en el club hay que juntar ' + (R.estrellas || 5) + ' estrellas en cada período de ' + (R.dias || 30) + ' días desde el alta; quien no las junta sale del club y puede volver a anotarse. Los socios Black siguen en el club aunque no junten las estrellas.',
       'Tarjeta Black: se obtiene con compras por más de ' + p(R.umbral_black || 300000) + ' dentro del período de ' + (R.dias || 30) + ' días, y dura ese período y el siguiente. Si en el siguiente vuelve a superar ese monto, se renueva; si no, la tarjeta vuelve a Green.',
-      'Bakanos: se acreditan ' + (R.bakanos_semana || 10) + ' (Green) o ' + (R.bakanos_semana_black || 100) + ' (Black) con la primera compra de cada semana. Se canjean por los premios vigentes según disponibilidad, no tienen valor en dinero y se conservan mientras se sea socio, también al pasar de Black a Green.',
+      'Ranking mensual: cada $ 100 en compras pagadas con la tarjeta suman 1 XP durante el mes calendario. Los 3 socios con más XP al cierre del mes reciben el premio publicado en la tarjeta, que se retira presentándola dentro de los 7 días siguientes. No cuentan compras anuladas, devueltas ni fiadas. En el ranking se muestra solo tu usuario de Instagram, que aceptás al crear la cuenta. En caso de empate, gana quien llegó primero a esos XP.',
       'Regalo de cumpleaños: se entrega presentando la tarjeta el día del cumpleaños o dentro de los 7 días siguientes, según disponibilidad.',
       'Los beneficios no son acumulables con otras promociones salvo indicación en contrario. Bakano Minimarket puede modificar o dar por terminado el programa, sus beneficios y estas condiciones, publicándolo en esta página.',
       'Los datos que cargás (nombre, cumpleaños e Instagram) se usan solo para el club y no se comparten con terceros.'
@@ -272,7 +324,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     el.innerHTML = '<ol>' + L.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
   }
 
-  function mostrar(data, s){
+  function mostrar(data, s, hk){
     var R = data.reglas || {}, meta = +R.estrellas || 5, cada = +R.premio_cada || 0;
     terminos(R);
     if (data.actualizado) act.textContent = 'Datos actualizados el ' + fecha(data.actualizado.slice(0, 10)) + ' a las ' + data.actualizado.slice(11, 16);
@@ -316,15 +368,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var html = '<p class="mensaje">' + msg + '</p>';
     if (socio && s.desde) html += '<div class="barra"><i id="barra"></i></div><div class="plazo"><span>Empezó el ' + fecha(s.desde) + '</span><span>Cierra el ' + fecha(s.hasta) + '</span></div>';
     var umbral = +R.umbral_black || 0;
-    if (socio) {
+    if (socio && (+s.sd > 0 || +R.reintegro > 0)) {
       html += '<section class="caja"><h2>💳 Tu saldo a favor</h2><div class="ahorro"><div class="grande">' + plata(s.sd) + '</div>' +
               '<span>para usar en tu próxima compra</span></div>' +
               '<p class="mini">Cada compra te devuelve el <b>' + esc(black ? (R.reintegro_black || 12) : (R.reintegro || 8)) + '%</b> en saldo. ' +
               'Para usarlo, avisale al cajero cuando pagás.</p></section>';
     }
     if (black) {
-      html += '<section class="caja"><h2>🖤 Tu ahorro con la Black</h2><div class="ahorro"><div class="grande">' + plata(s.ah) + '</div>' +
-              '<span>de reintegro ganado con la Black</span></div>' +
+      html += '<section class="caja"><h2>🖤 Tu ahorro con la Black</h2>' + (+s.ah > 0 ? '<div class="ahorro"><div class="grande">' + plata(s.ah) + '</div>' +
+              '<span>de reintegro ganado con la Black</span></div>' : '') +
               '<p class="mini">Este mes: <b>' + plata(s.ahm) + '</b> · llevás <b>' + plata(s.g) + '</b> en compras</p>' +
               (umbral ? '<p class="mini">' + (+s.g >= umbral ? '✅ Ya superaste ' + plata(umbral) + ': <b>seguís en Black el mes que viene</b>.'
                        : 'Superá <b>' + plata(umbral) + '</b> este mes (te faltan ' + plata(umbral - s.g) + ') para seguir en Black.') + '</p>' : '') +
@@ -335,10 +387,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               '<p class="mini" style="margin:0">Llevás <b>' + plata(s.g) + '</b> en compras este mes. ' +
               (+s.g >= umbral ? '<b>¡Pasaste a la Black!</b>' : 'Te faltan <b>' + plata(umbral - s.g) + '</b> para pasar a la tarjeta Black.') + '</p>' +
               '<div class="barra"><i id="barra2"></i></div>' +
-              '<p class="mini">Con la Black: <b>' + esc(R.reintegro_black || 12) + '% de reintegro</b>, ' + esc(R.bakanos_semana_black || 100) + ' Bakanos por semana y súper regalo de cumple.</p></section>';
+              '<p class="mini">Con la Black: <b>' + esc((R.precio_socio && R.precio_socio.black) || 15) + '% de descuento</b> en todo el catálogo y regalo de cumple de pizza con gaseosa.</p></section>';
       setTimeout(function(){ var b2 = document.getElementById('barra2'); if (b2) b2.style.width = pg + '%'; }, 60);
     }
-    if (socio) {
+    if (socio && (+s.bk > 0 || (R.canjes || []).length)) {
       var bk = +s.bk || 0, canjes = Array.isArray(R.canjes) ? R.canjes : [];
       html += '<section class="caja"><h2>🪙 Tus Bakanos</h2><div class="ahorro"><div class="grande">' + bk + '</div>' +
               '<span>Bakanos para canjear</span></div>' +
@@ -351,9 +403,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               }).join('') + '</ul><p class="mini">Para canjear, pedíselo al cajero cuando escanea tu tarjeta.</p>' : '') +
               '</section>';
     }
+    if (socio) html += ranking(data.ranking || {}, s, hk);
     html += '<section class="caja"><h2>Beneficios de tu tarjeta ' + (black ? 'Black' : 'Green') + '</h2><ul>' +
       beneficios(R, black).map(function(b){ return '<li><span class="pt">' + STAR + '</span><span>' + esc(cap(b)) + '</span></li>'; }).join('') + '</ul>' +
-      '<p class="mini">El reintegro no incluye cigarrillos, importados ni alcohol caro.</p></section>' +
+      '</section>' +
       '<section class="caja"><h2>¿Cómo sumo estrellas?</h2><ul>' +
       '<li><span>📷</span><span>Al pagar, <b>mostrá el QR</b> de tu tarjeta: el cajero lo escanea y anota la compra con tu código.</span></li>' +
       '<li><span class="pt">' + STAR + '</span><span>Cada día que comprás' + (R.minimo_estrella ? ' desde <b>' + plata(R.minimo_estrella) + '</b>' : '') + ' sumás <b>1 estrella</b>.</span></li>' +
@@ -362,6 +415,39 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '</ul></section>';
     extra.innerHTML = verificar ? '' : html;
     if (socio) setTimeout(function(){ var b = document.getElementById('barra'); if (b) b.style.width = pct + '%'; }, 60);
+  }
+
+  var NIVELES = [[0, '🌱', 'Novato'], [100, '🥉', 'Bronce'], [500, '🥈', 'Plata'], [1000, '🥇', 'Oro'], [2000, '👑', 'Leyenda']];
+  function ranking(K, s, hk){
+    var top = K.top || [], pos = (K.pos && K.pos[hk]) || null, xp = pos ? pos[1] : 0, premios = K.premios || [];
+    var MEDALLAS = ['🥇', '🥈', '🥉'];
+    var mi = 0; for (var i = 0; i < NIVELES.length; i++) if (xp >= NIVELES[i][0]) mi = i;
+    var sig = NIVELES[mi + 1], h = '<section class="caja"><h2>🏆 Ranking del mes</h2>';
+    h += '<div class="rk-cab"><span>1 XP cada $ 100 que comprás</span><span>' + (K.cierra ? 'Cierra el ' + fecha(K.cierra) : '') + '</span></div>';
+    h += '<div class="rk-nivel"><span class="ic">' + NIVELES[mi][1] + '</span><div><b>Nivel ' + NIVELES[mi][2] + '</b><br><span class="mini" style="margin:0">' + xp + ' XP este mes' + (pos ? ' · puesto <b>#' + pos[0] + '</b>' : '') + '</span></div></div>';
+    if (sig) h += '<div class="barra"><i id="barra3"></i></div><p class="mini">Te faltan <b>' + (sig[0] - xp) + ' XP</b> para el nivel ' + sig[1] + ' ' + sig[2] + '.</p>';
+    else h += '<p class="mini">👑 ¡Nivel máximo este mes!</p>';
+    if (sig) setTimeout(function(){ var b = document.getElementById('barra3'); if (b) b.style.width = Math.min(100, 100 * (xp - NIVELES[mi][0]) / (sig[0] - NIVELES[mi][0])) + '%'; }, 80);
+    if (top.length) {
+      var o = [top[1], top[0], top[2]], cl = ['p2', 'p1', 'p3'], ix = [1, 0, 2];
+      h += '<div class="rk-pod">' + o.map(function(t, j){
+        if (!t) return '<div></div>';
+        return '<div class="' + cl[j] + '"><div class="med">' + MEDALLAS[ix[j]] + '</div><div class="nom">' + esc(t.n) + '</div><div class="xp">' + t.xp + ' XP</div><div class="bloque">' + (ix[j] + 1) + '</div></div>';
+      }).join('') + '</div>';
+      if (top.length > 3) h += '<ul class="rk-lista">' + top.slice(3).map(function(t, j){
+        return '<li><span class="n">' + (j + 4) + '</span><span>' + esc(t.n) + '</span><span class="x">' + t.xp + ' XP</span></li>';
+      }).join('') + '</ul>';
+      if (pos && pos[0] > 10) h += '<ul class="rk-lista"><li class="yo"><span class="n">' + pos[0] + '</span><span>Vos</span><span class="x">' + xp + ' XP</span></li></ul>';
+      if (pos && pos[0] > 1) {
+        var arriba = top[Math.min(pos[0], top.length) - 2];
+        if (pos[0] <= 10 && arriba) h += '<p class="mini">Estás a <b>' + Math.max(1, arriba.xp - xp + 1) + ' XP</b> de pasar a ' + esc(arriba.n) + ' 🔥</p>';
+      }
+    } else h += '<p class="mini">Todavía nadie sumó XP este mes. ¡Sé el primero en el podio!</p>';
+    if (premios.length) h += '<div class="rk-premios">' + premios.map(function(p, j){ return '<div><span>' + MEDALLAS[j] + '</span><span><b>' + (j + 1) + '.º</b> ' + esc(p) + '</span></div>'; }).join('') + '</div>' +
+      '<p class="mini">Premio para los 3 primeros al cierre del mes. Cuentan solo compras pagadas con tu tarjeta; no las anuladas ni las devoluciones.</p>';
+    var pv = K.prev && K.prev.top || [];
+    if (pv.length) h += '<p class="mini">Mes pasado: ' + pv.map(function(t, j){ return MEDALLAS[j] + ' <b>' + esc(t.n) + '</b>'; }).join(' · ') + '</p>';
+    return h + '</section>';
   }
 
   function pendiente(R, meta, a){
