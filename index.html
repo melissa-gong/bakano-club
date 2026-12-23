@@ -320,9 +320,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   document.addEventListener('click', function(ev){ var b = ev.target.closest && ev.target.closest('#jg-btn'); if (b) jugar(); });
   // fechas especiales: 4 cartas dadas vuelta, el socio elige una (las 4 valen parecido)
   function premioTxt(o){ return o.g ? 'Regalo: ' + o.i[0] + ' gratis' : o.m ? '$' + o.m.toLocaleString('es-AR') + ' de descuento en ' + o.i[0] : o.p + '% de descuento en ' + o.i[0]; }
+  function txtRegalo(g){   // qué ganó, con nombre y apellido
+    if (g.s) return 'Tenés 9 cartas sorpresa: elegí una y ahí ves tu premio';
+    if (g.g) return '<b>' + esc(g.i[0]) + ' GRATIS</b> (1 unidad)';
+    return '<b>' + esc(g.p) + '% de descuento</b> en ' + g.i.map(esc).join(', ') + ' (1 unidad)';
+  }
   function cartas(g){
     var sel = null; try { var v = localStorage.getItem('bakano_carta_' + g.id); if (v !== null) sel = +v; } catch (e) {}
-    var h = '<div class="reg" data-carta-g="' + esc(g.id) + '"><b>🎁 Elegí una carta</b><div class="mini" style="margin:2px 0 0">' + (sel === null ? 'Tocá una: adentro hay un premio. ¡Solo podés elegir una!' : 'Mostrale tu carta al cajero para canjearla.') + '</div><div class="cartas">';
+    var h = '<div class="reg" data-carta-g="' + esc(g.id) + '"><b>🎁 Elegí una carta</b><div class="mini" style="margin:2px 0 0">' + (sel === null ? 'Tocá una: adentro hay un premio. ¡Solo podés elegir una!' : 'Elegiste: <b>' + esc(premioTxt(g.o[sel])) + '</b>. Mostrale tu carta al cajero para canjearla.') + '</div><div class="cartas">';
     g.o.forEach(function(o, ix){
       h += '<button type="button" class="carta' + (sel === ix ? ' abierta' : sel !== null ? ' otra' : '') + '" data-carta="' + ix + '" data-id="' + esc(g.id) + '"><div class="in"><div class="f">❓</div><div class="b"><span style="font-size:20px">' + (o.g ? '🎁' : o.m ? '💵' : '🏷️') + '</span>' + esc(premioTxt(o)) + '</div></div></button>';
     });
@@ -334,6 +339,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     try { if (!DEMO && localStorage.getItem('bakano_carta_' + id) !== null) return; if (!DEMO) localStorage.setItem('bakano_carta_' + id, ix); } catch (e) {}
     [].forEach.call(c.parentNode.children, function(o){ if (o !== c) o.classList.add('otra'); });
     c.classList.add('abierta'); sonido('regalo');
+    try { var gg = c.closest('.reg'), mm = gg && gg.querySelector('.mini'); if (mm) mm.innerHTML = 'Elegiste: <b>' + c.querySelector('.b').lastChild.textContent + '</b>. Mostrale tu carta al cajero para canjearla.'; } catch (e) {}
     var r = c.getBoundingClientRect(); setTimeout(function(){ fuegos(r.left + r.width / 2, r.top + r.height / 2); }, 450);
   });
   // tocar una estrella de la tarjeta: suena y explotan fuegos artificiales
@@ -456,8 +462,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var hoy = hoyAR(), d0 = new Date(Date.now() - 3 * 3600 * 1000 - 29 * 86400000).toISOString().slice(0, 10), d1 = new Date(Date.now() - 3 * 3600 * 1000 + 1 * 86400000).toISOString().slice(0, 10);
       var s = {ok: 'socio', n: 'Melissa Gongora', tipo: 'green', e: 5, desde: d0, hasta: d1, g: 195000, 'as': 19500, ahm: 19500,
                rg: [{id: 'demo1', s: 1, p: 0, i: [], v: new Date(Date.now() + 23 * 3600000).toISOString(), o: [
-                 {g: 0, p: 20, m: 0, i: ['Galletitas Oreo']}, {g: 1, p: 0, m: 0, i: ['Gaseosa 1,5 L']}, {g: 0, p: 0, m: 2000, i: ['Papas fritas']}, {g: 0, p: 20, m: 0, i: ['Chocolate Cofler']},
-                 {g: 1, p: 0, m: 0, i: ['Alfajor triple']}, {g: 0, p: 20, m: 0, i: ['Yerba 500 g']}, {g: 0, p: 0, m: 1500, i: ['Fideos 500 g']}, {g: 0, p: 20, m: 0, i: ['Jugo en polvo']}, {g: 0, p: 20, m: 0, i: ['Caramelos surtidos']}]}]};
+                 {g: 0, p: 20, m: 0, i: ['Galletitas Oreo 118 g']}, {g: 1, p: 0, m: 0, i: ['Coca-Cola 1,5 L']}, {g: 0, p: 0, m: 2000, i: ['Papas Lays clásicas 134 g']}, {g: 0, p: 20, m: 0, i: ['Chocolate Cofler Block 38 g']},
+                 {g: 1, p: 0, m: 0, i: ['Turrón Arcor 25 g']}, {g: 0, p: 20, m: 0, i: ['Yerba Playadito 500 g']}, {g: 0, p: 0, m: 1500, i: ['Fideos Matarazzo spaghetti 500 g']}, {g: 0, p: 20, m: 0, i: ['Jugo Tang naranja']}, {g: 0, p: 20, m: 0, i: ['Caramelos Arcor surtidos 150 g']}]}]};
       mostrar(d, s, 'demo');
       var b = document.createElement('div'); b.className = 'mensaje'; b.style.cssText = 'text-align:center;color:#ffe27a'; b.textContent = '👀 MUESTRA: así se ve con $195.000 comprados en el mes. Los datos no son reales.'; app.parentNode.insertBefore(b, app);
     });
@@ -569,7 +575,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function beneficios(R, black){
     var L = black ? R.beneficios_black : R.beneficios;
     if (Array.isArray(L) && L.length) {   // por si el bot todavía publica textos viejos: sin Bakanos y el regalo de cumple sin detalle
-      L = L.filter(function(x){ return !/bakanos?\b/i.test(x); }).map(function(x){ return /^regalo de cumple/i.test(x) ? 'Regalo de cumple' : x; });
+      L = L.filter(function(x){ return !/bakanos?\b/i.test(x) && !/alfajor/i.test(x); }).map(function(x){ return /^regalo de cumple/i.test(x) ? 'Regalo de cumple' : x; });
       if (L.length) return L;
     }
     var b = [];
@@ -648,14 +654,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (socio) {
       var rg = s.rg || [], TM = TEMAS[(data.tema && data.tema.id) || ''] || {pj: '🎁', nom: 'el club', msg: '¡Tenés un regalito del club!'};
       html += '<div class="regalo-fila"><div class="moneda' + (rg.length ? '' : ' vacia') + '" id="moneda"><div class="giro"><div class="cara">' + rg.length + '</div><div class="cara atras">🎁</div></div></div>' +
-              '<div class="t">' + (rg.length ? '<b>' + (rg.length === 1 ? 'Tenés 1 regalito' : 'Tenés ' + rg.length + ' regalitos') + '</b> para canjear.<br>' + esc(TM.msg)
+              '<div class="t">' + (rg.length ? '<b>' + (rg.length === 1 ? 'Tenés 1 regalito' : 'Tenés ' + rg.length + ' regalitos') + '</b> para canjear:<br>' + rg.map(function(g){ return '• ' + txtRegalo(g); }).join('<br>') + '<br>' + esc(TM.msg)
                                              : '<b>Sin regalitos por ahora.</b><br>Cuando cumplís un mes en el club (con tus estrellas), te llega un regalito: cuanto más comprás, más lindo. ' + (TM.nom !== 'el club' ? 'pasa ' + TM.nom + ' a dejártelo. ' : '') + 'Dura 24 horas.') + '</div></div>';
       var cerrados = [];
       rg.forEach(function(g){
         var cerr = !abierto(g.id); if (cerr) cerrados.push(g.id);
         var cont = g.s ? cartas(g)
-          : g.g ? '<div class="reg">🎁 <b>Regalo: ' + esc(g.i[0]) + ' gratis</b><div class="v">⏳ ' + esc(restan(g.v)) + ' · pedilo en caja mostrando tu tarjeta</div></div>'
-                : '<div class="reg">🎁 <b>' + esc(g.p) + '% de descuento</b> en: ' + g.i.map(esc).join(', ') + '<div class="v">⏳ ' + esc(restan(g.v)) + ' · mostrá tu tarjeta al pagar · no se suma a otras promos</div></div>';
+          : g.g ? '<div class="reg">🎁 <b>Regalo: ' + esc(g.i[0]) + ' gratis</b> (1 unidad)<div class="v">⏳ ' + esc(restan(g.v)) + ' · pedilo en caja mostrando tu tarjeta</div></div>'
+                : '<div class="reg">🎁 <b>' + esc(g.p) + '% de descuento</b> en: ' + g.i.map(esc).join(', ') + ' <span class="v">(1 unidad de cada uno)</span><div class="v">⏳ ' + esc(restan(g.v)) + ' · mostrá tu tarjeta al pagar · no se suma a otras promos</div></div>';
         html += '<div class="rgw" data-gid="' + esc(g.id) + '"' + (cerr ? ' hidden' : '') + '>' + cont + '</div>';
       });
       try {
