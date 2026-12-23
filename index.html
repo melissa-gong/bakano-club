@@ -217,6 +217,15 @@
   @keyframes cruza{from{transform:translateX(110vw)}to{transform:translateX(-60vw)}}
   .cae-regalo{position:fixed; z-index:41; font-size:34px; pointer-events:none; animation:soltar 1.4s ease-in forwards}
   @keyframes soltar{0%{transform:translateY(0) scale(.6); opacity:1}85%{opacity:1}100%{transform:translateY(var(--dy,260px)) scale(1.1); opacity:0}}
+  .caido{position:fixed; z-index:80; transform:translate(-50%,0); background:none; border:0; cursor:pointer; text-align:center; color:var(--neon); font-family:monospace; font-weight:700; transition:left 1.1s ease-in, top 1.1s cubic-bezier(.5,0,.9,.6)}
+  .caido .cj{display:block; font-size:78px; filter:drop-shadow(0 0 14px var(--neon)); transform-origin:50% 100%}
+  .caido .tx{display:block; font-size:13px; background:#0a0f05; border:2px solid var(--neon); border-radius:6px; padding:3px 8px; margin-top:4px}
+  .caido.posado .cj{animation:rebota 1.1s ease-in-out 1.1s infinite}
+  .caido.abre .cj{animation:abrir .65s ease-in forwards}
+  @keyframes rebota{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(4deg)}}
+  @keyframes abrir{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.5) rotate(-12deg)}100%{transform:scale(3); opacity:0}}
+  .rgw.aparece{animation:aparece .7s ease-out}
+  @keyframes aparece{from{opacity:0; transform:scale(.85)}to{opacity:1; transform:scale(1)}}
   .cartas{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin:10px 0}
   .carta{perspective:600px; height:104px; cursor:pointer; background:none; border:0; padding:0; font:inherit; color:inherit}
   .carta .in{position:relative; width:100%; height:100%; transition:transform .7s; transform-style:preserve-3d}
@@ -358,17 +367,33 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     for (var i = 0; i < 14; i++) { var sp = document.createElement('span'); sp.textContent = T.caen[i % T.caen.length]; sp.style.left = (i * 7.3 + 2) + '%'; sp.style.animationDuration = (7 + (i % 5) * 2) + 's'; sp.style.animationDelay = (-i * 1.3) + 's'; sp.style.fontSize = (12 + (i % 4) * 5) + 'px'; fx.appendChild(sp); }
     document.body.appendChild(fx);
   }
-  function pasaElPersonaje(id, hayRegalo){
-    var T = TEMAS[id]; if (!T) return;
+  function abierto(id){ if (DEMO) return false; try { return localStorage.getItem('bakano_abierto_' + id) === '1'; } catch (e) { return false; } }
+  function pasaElPersonaje(id, hayRegalo, ids){
+    var T = TEMAS[id];
+    if (!T) { if (hayRegalo && ids && ids.length) soltarRegalo(ids, null); return; }
     var p = document.createElement('div'); p.className = 'pasa' + (T.abajo ? ' abajo' : ''); p.textContent = T.carro; document.body.appendChild(p);
     setTimeout(function(){ p.remove(); }, 7200);
-    if (!hayRegalo) return;
-    setTimeout(function(){   // a mitad de camino suelta el regalito sobre la moneda
-      var r = p.getBoundingClientRect(), m = document.getElementById('moneda'), g = document.createElement('div'); g.className = 'cae-regalo'; g.textContent = '🎁';
-      g.style.left = (r.left + 20) + 'px'; g.style.top = r.top + 40 + 'px';
-      var my = m ? m.getBoundingClientRect() : null; g.style.setProperty('--dy', (my ? Math.max(60, my.top - r.top - 20) : 260) + 'px');
-      document.body.appendChild(g); setTimeout(function(){ g.remove(); }, 1500); sonido('regalo');
-    }, 3300);
+    if (!hayRegalo || !ids || !ids.length) return;
+    setTimeout(function(){ soltarRegalo(ids, p.getBoundingClientRect()); }, 3300);   // a mitad de camino se le cae el regalo
+  }
+  // el regalo cae de Papá Noel (o de quien pase), queda rebotando y al tocarlo se abre
+  function soltarRegalo(ids, r){
+    if (document.getElementById('caido')) return;
+    var g = document.createElement('button'); g.type = 'button'; g.id = 'caido'; g.className = 'caido';
+    g.innerHTML = '<span class="cj">🎁</span><span class="tx">¡Tocá para abrir!</span>';
+    g.style.left = r ? (r.left + 20) + 'px' : '50%'; g.style.top = r ? (r.top + 30) + 'px' : '-80px';
+    document.body.appendChild(g); sonido('regalo');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ g.style.left = '50%'; g.style.top = '58%'; g.classList.add('posado'); }); });
+    g.addEventListener('click', function(){
+      var rc = g.getBoundingClientRect(); g.classList.add('abre');
+      sonido('regalo'); fuegos(rc.left + rc.width / 2, rc.top + rc.height / 2);
+      setTimeout(function(){ g.remove();
+        ids.forEach(function(id){ try { if (!DEMO) localStorage.setItem('bakano_abierto_' + id, '1'); } catch (e) {} });
+        var primero = null;
+        [].forEach.call(document.querySelectorAll('.rgw[hidden]'), function(w){ if (ids.indexOf(w.getAttribute('data-gid')) >= 0) { w.hidden = false; w.classList.add('aparece'); primero = primero || w; } });
+        if (primero) primero.scrollIntoView({behavior: 'smooth', block: 'center'});
+      }, 650);
+    });
   }
   function restan(v){ var ms = new Date(v).getTime() - Date.now(); if (ms <= 0) return 'venció'; var h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000);
     return h >= 24 ? 'vence en ' + Math.floor(h / 24) + ' día' + (h >= 48 ? 's' : '') + ' ' + (h % 24) + ' h' : 'vence en ' + h + ' h ' + m + ' min'; }
@@ -625,14 +650,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       html += '<div class="regalo-fila"><div class="moneda' + (rg.length ? '' : ' vacia') + '" id="moneda"><div class="giro"><div class="cara">' + rg.length + '</div><div class="cara atras">🎁</div></div></div>' +
               '<div class="t">' + (rg.length ? '<b>' + (rg.length === 1 ? 'Tenés 1 regalito' : 'Tenés ' + rg.length + ' regalitos') + '</b> para canjear.<br>' + esc(TM.msg)
                                              : '<b>Sin regalitos por ahora.</b><br>Cuando cumplís un mes en el club (con tus estrellas), te llega un regalito: cuanto más comprás, más lindo. ' + (TM.nom !== 'el club' ? 'pasa ' + TM.nom + ' a dejártelo. ' : '') + 'Dura 24 horas.') + '</div></div>';
+      var cerrados = [];
       rg.forEach(function(g){
-        if (g.s) { html += cartas(g); return; }
-        html += g.g ? '<div class="reg">🎁 <b>Regalo: ' + esc(g.i[0]) + ' gratis</b><div class="v">⏳ ' + esc(restan(g.v)) + ' · pedilo en caja mostrando tu tarjeta</div></div>'
-                    : '<div class="reg">🎁 <b>' + esc(g.p) + '% de descuento</b> en: ' + g.i.map(esc).join(', ') + '<div class="v">⏳ ' + esc(restan(g.v)) + ' · mostrá tu tarjeta al pagar · no se suma a otras promos</div></div>';
+        var cerr = !abierto(g.id); if (cerr) cerrados.push(g.id);
+        var cont = g.s ? cartas(g)
+          : g.g ? '<div class="reg">🎁 <b>Regalo: ' + esc(g.i[0]) + ' gratis</b><div class="v">⏳ ' + esc(restan(g.v)) + ' · pedilo en caja mostrando tu tarjeta</div></div>'
+                : '<div class="reg">🎁 <b>' + esc(g.p) + '% de descuento</b> en: ' + g.i.map(esc).join(', ') + '<div class="v">⏳ ' + esc(restan(g.v)) + ' · mostrá tu tarjeta al pagar · no se suma a otras promos</div></div>';
+        html += '<div class="rgw" data-gid="' + esc(g.id) + '"' + (cerr ? ' hidden' : '') + '>' + cont + '</div>';
       });
       try {
         var vk = 'bakano_regalos_vistos', vistos = JSON.parse(localStorage.getItem(vk) || '[]'), nuevos = rg.filter(function(g){ return DEMO || vistos.indexOf(g.id) < 0; });
-        if (!verificar) { setTimeout(function(){ pasaElPersonaje((data.tema && data.tema.id) || '', nuevos.length > 0); }, 900); if (!DEMO) localStorage.setItem(vk, JSON.stringify(rg.map(function(g){ return g.id; }).concat(vistos).slice(0, 30))); }
+        if (!verificar) { setTimeout(function(){ pasaElPersonaje((data.tema && data.tema.id) || '', nuevos.length > 0 || cerrados.length > 0, cerrados); }, 900); if (!DEMO) localStorage.setItem(vk, JSON.stringify(rg.map(function(g){ return g.id; }).concat(vistos).slice(0, 30))); }
       } catch (e) {}
     }
     if (socio) {
