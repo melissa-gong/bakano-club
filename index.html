@@ -155,7 +155,51 @@
   .rk-lista li .x{margin-left:auto; opacity:.85; font-size:12px}
   .rk-premios{display:grid; gap:6px; margin-top:10px; font-size:13px}
   .rk-premios div{display:flex; gap:8px}
-  @media (prefers-reduced-motion:reduce){.tarjeta::after,.estrellas .nueva{animation:none}.barra i{transition:none}}
+
+  /* ---------- modo arcade ---------- */
+  :root{--mono:ui-monospace,"SFMono-Regular","Cascadia Mono",Menlo,Consolas,"Courier New",monospace; --neon:#b6ff4a}
+  body::before{content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px)}
+  main{position:relative; z-index:1}
+  .marca{font-family:var(--mono); letter-spacing:.18em; text-shadow:0 0 10px rgba(118,184,42,.8)}
+  .caja{border-radius:6px; border:2px solid var(--acento); background:rgba(10,14,6,.82); box-shadow:4px 4px 0 rgba(118,184,42,.35)}
+  .caja h2{font-family:var(--mono); text-transform:uppercase; letter-spacing:.08em; font-size:14px; color:var(--neon); text-shadow:0 0 8px rgba(182,255,74,.55)}
+  .barra{height:16px; border-radius:3px; border:2px solid rgba(255,255,255,.25); background:#070a04; padding:2px}
+  .barra i{border-radius:1px; background:repeating-linear-gradient(90deg,var(--acento) 0 9px,#070a04 9px 11px); box-shadow:0 0 10px rgba(118,184,42,.7)}
+  .ahorro .grande{font-family:var(--mono); text-shadow:0 0 12px rgba(155,214,85,.7)}
+  .mensaje{font-family:var(--mono); font-size:15px}
+  .hud{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:16px 0 4px}
+  .hud>div{border:2px solid var(--acento); border-radius:6px; background:rgba(10,14,6,.85); box-shadow:3px 3px 0 rgba(118,184,42,.35); text-align:center; padding:8px 2px 7px}
+  .hud small{display:block; font:700 10px/1 var(--mono); letter-spacing:.12em; color:var(--suave); text-transform:uppercase}
+  .hud b{display:block; margin-top:6px; font:900 20px/1 var(--mono); color:var(--neon); text-shadow:0 0 10px rgba(182,255,74,.7)}
+  .hud .ico{font-size:20px; margin-top:4px; display:block}
+  .rk-nivel{border:2px dashed rgba(182,255,74,.5); border-radius:6px; padding:10px 12px; background:rgba(118,184,42,.08)}
+  .rk-nivel b{font-family:var(--mono); text-transform:uppercase; letter-spacing:.06em; text-shadow:0 0 8px rgba(182,255,74,.5)}
+  .rk-pod .bloque{border-radius:4px 4px 0 0; font-family:var(--mono); box-shadow:0 0 14px rgba(118,184,42,.55); border:2px solid rgba(255,255,255,.35); border-bottom:0}
+  .rk-pod .p1 .med{animation:flota 1.6s ease-in-out infinite}
+  @keyframes flota{50%{transform:translateY(-5px)}}
+  .rk-pod .nom{font-family:var(--mono)}
+  .rk-lista li.yo{border:2px solid var(--neon)}
+  .parpadea{animation:parp 1.1s steps(2,start) infinite}
+  @keyframes parp{to{visibility:hidden}}
+  .alta{border-radius:6px; border:2px solid var(--acento); box-shadow:6px 6px 0 rgba(118,184,42,.35)}
+  .alta input{border-radius:4px}
+  .alta button{border-radius:4px; font-family:var(--mono); letter-spacing:.08em; text-transform:uppercase; box-shadow:0 5px 0 #3f6d12; transition:transform .1s, box-shadow .1s; animation:late 1.6s ease-in-out infinite}
+  .alta button:active{transform:translateY(4px); box-shadow:0 1px 0 #3f6d12}
+  @keyframes late{50%{filter:brightness(1.18)}}
+  .titulo-juego{font-family:var(--mono); text-align:center; text-transform:uppercase; font-size:22px; letter-spacing:.06em; color:var(--neon); text-shadow:0 0 14px rgba(182,255,74,.8),3px 3px 0 #2f6a12; margin:6px 0 2px}
+  .start{font-family:var(--mono); text-align:center; font-size:12px; letter-spacing:.2em; color:#fff; margin:0 0 12px}
+  .como{display:grid; gap:8px; margin:6px 0 14px}
+  .como>div{display:flex; gap:12px; align-items:center; border:2px solid rgba(118,184,42,.6); border-radius:6px; padding:9px 12px; background:rgba(118,184,42,.07); font-size:14px; line-height:1.35}
+  .como .n{font:900 18px var(--mono); color:#0f1f05; background:var(--acento); border-radius:4px; width:30px; height:30px; flex:none; display:grid; place-items:center}
+  .como b{color:var(--neon)}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:0 0 14px}
+  .chips span{font:700 11px var(--mono); letter-spacing:.04em; padding:5px 9px; border-radius:99px; border:1px solid var(--neon); color:var(--neon); text-transform:uppercase}
+  .nivelup{position:fixed; left:50%; top:22%; transform:translate(-50%,0); z-index:50; text-align:center; font-family:var(--mono); padding:18px 22px; border-radius:8px;
+    background:#0a0f05; border:3px solid var(--neon); box-shadow:0 0 30px rgba(182,255,74,.7),6px 6px 0 #2f6a12; animation:sube 4.2s ease-out forwards; pointer-events:none}
+  .nivelup .t{font-size:12px; letter-spacing:.2em; color:#fff} .nivelup .g{font-size:26px; font-weight:900; color:var(--neon); text-shadow:0 0 14px var(--neon); margin-top:6px}
+  @keyframes sube{0%{opacity:0; transform:translate(-50%,30px) scale(.6)}12%{opacity:1; transform:translate(-50%,0) scale(1.08)}20%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0; transform:translate(-50%,-30px)}}
+  @media (prefers-reduced-motion:reduce){.tarjeta::after,.estrellas .nueva{animation:none}.barra i{transition:none}.parpadea,.alta button,.rk-pod .p1 .med,.nivelup{animation:none}}
 </style>
 </head>
 <body>
@@ -259,16 +303,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var previo = leerToken();
     app.innerHTML = '<form class="alta" id="f" novalidate>' +
       '<img alt="Bakano Minimarket" src="' + LOGO + '">' +
-      '<h1>Sumate al Club Bakano ⭐</h1>' +
-      '<p class="intro">Descuento de socio en tus compras, ranking mensual con premios, promos exclusivas y regalo de cumple. Completá tus datos y listo: tu tarjeta queda en tu celular.</p>' +
+      '<div class="titulo-juego">Club Bakano ⭐</div><p class="start parpadea">▶ PRESS START</p>' +
+      '<div class="chips"><span>💚 10% off</span><span>🏆 Ranking mensual</span><span>🎂 Regalo de cumple</span><span>⭐ Premios</span></div>' +
+      '<div class="como"><div><span class="n">1</span><span><b>Creá tu cuenta</b> acá abajo: te toma 1 minuto y tu tarjeta queda en el celu.</span></div>' +
+      '<div><span class="n">2</span><span><b>Mostrá el QR</b> al pagar. Desde $ 5.000 por día sumás ⭐ y 1 XP cada $ 100.</span></div>' +
+      '<div><span class="n">3</span><span><b>Subí de nivel</b>, juntá 5 estrellas al mes y peleá el podio: ¡hay premios!</span></div></div>' +
       '<label for="n">Nombre y apellido</label><input id="n" autocomplete="name" maxlength="40" placeholder="Ej: Juan Pérez" required>' +
       '<div class="fila2"><div><label for="c">Cumple (día/mes)</label><input id="c" inputmode="numeric" maxlength="5" placeholder="12/05" required></div>' +
       '<div><label for="i">Usuario de Instagram</label><input id="i" autocapitalize="none" autocomplete="username" maxlength="23" placeholder="@usuario" required></div></div>' +
       '<label for="w">Celular (WhatsApp)</label><input id="w" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="Ej: 3758 123456 (sin 0 ni 15)" required>' +
       '<label for="p">Creá tu contraseña</label><input id="p" type="password" autocomplete="new-password" minlength="6" maxlength="64" placeholder="Mínimo 6 caracteres" required>' +
-      '<label class="chk"><input id="tc" type="checkbox"> <span>Acepto los <a href="#tyc" id="vertyc">términos y condiciones</a> del Club Bakano que mi usuario de Instagram aparezca en el ranking mensual y recibir avisos del club por WhatsApp.</span></label>' +
+      '<label class="chk"><input id="tc" type="checkbox"> <span>Acepto los <a href="#tyc" id="vertyc">términos y condiciones</a> del Club Bakano, que mi usuario de Instagram aparezca en el ranking mensual y recibir avisos del club por WhatsApp.</span></label>' +
       '<div class="err" id="err"></div>' +
-      '<button type="submit">Crear mi tarjeta</button>' +
+      '<button type="submit">▶ Crear mi tarjeta</button>' +
       '<small>Tu Instagram es tu usuario, sirve para sumarte a «Mejores amigos» y se muestra en el ranking. Con usuario y contraseña recuperás tu tarjeta en cualquier celular.</small>' +
       '</form><a class="otra" href="#entrar">¿Ya tenés cuenta? Entrá →</a>' + (previo ? '<a class="otra" href="#' + esc(previo) + '">← Volver a mi tarjeta</a>' : '');
     document.getElementById('vertyc').addEventListener('click', function(ev){ ev.preventDefault(); var d = document.querySelector('details.tyc'); d.open = true; d.scrollIntoView({behavior: 'smooth'}); });
@@ -321,7 +368,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       'Tarjeta Black: se obtiene con compras por más de ' + p(R.umbral_black || 300000) + ' dentro del período de ' + (R.dias || 30) + ' días, y dura ese período y el siguiente. Si en el siguiente vuelve a superar ese monto, se renueva; si no, la tarjeta vuelve a Green.',
       'Ranking mensual: cada $ 100 en compras pagadas con la tarjeta suman 1 XP durante el mes calendario. Los 3 socios con más XP al cierre del mes reciben el premio publicado en la tarjeta, que se retira presentándola dentro de los 7 días siguientes y se consume en el local. Para ganar hay que llegar al mínimo de XP publicado en la tarjeta; si nadie llega, el premio queda vacante. Los premios con alcohol son solo para mayores de 18 años y se entregan con DNI: si el ganador es menor, lo retira un adulto. No cuentan compras anuladas, devueltas ni fiadas. En el ranking se muestra solo tu usuario de Instagram, que aceptás al crear la cuenta. En caso de empate, gana quien llegó primero a esos XP.',
       'Premios y beneficios: no son canjeables por dinero, no se pueden transferir ni cambiar por otros productos, y solo se usan en Bakano Minimarket, según disponibilidad. Cada socio tiene una sola cuenta personal; la tarjeta se accede con usuario y contraseña, y cada socio es responsable de cuidarla. Bakano puede dar de baja cuentas con uso indebido o datos falsos y anular los beneficios obtenidos de forma irregular.',
-      'Avisos por WhatsApp: al registrarte aceptás que Bakano te escriba al celular que cargaste solo para temas del club (ranking, premios, cumpleaños). Podés pedir que dejemos de escribirte en el local o respondiendo el mensaje.',
+      'Avisos por WhatsApp: al registrarte aceptás que Bakano te escriba al celular que cargaste solo para temas del club: como máximo un mensaje por mes, si ganás un premio del ranking. Podés pedir que dejemos de escribirte en el local.',
       'Regalo de cumpleaños: se entrega presentando la tarjeta el día del cumpleaños o dentro de los 7 días siguientes, según disponibilidad.',
       'Los beneficios no son acumulables con otras promociones salvo indicación en contrario. Bakano Minimarket puede modificar o dar por terminado el programa, sus beneficios y estas condiciones, publicándolo en esta página.',
       'Los datos que cargás (nombre, cumpleaños, celular e Instagram) se usan solo para el club y no se comparten con terceros.'
@@ -371,6 +418,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     var pct = socio && s.desde && s.hasta ? Math.min(100, Math.max(0, 100 * dias(s.desde, hoy) / Math.max(1, dias(s.desde, s.hasta)))) : 0;
     var html = '<p class="mensaje">' + msg + '</p>';
+    if (socio) {
+      var rk = (data.ranking && data.ranking.pos && data.ranking.pos[hk]) || null, xpH = rk ? rk[1] : 0, nvH = 0;
+      for (var q = 0; q < NIVELES.length; q++) if (xpH >= NIVELES[q][0]) nvH = q;
+      html += '<div class="hud"><div><small>Estrellas</small><b>' + n + '/' + meta + '</b></div><div><small>XP mes</small><b>' + xpH + '</b></div>' +
+              '<div><small>Nivel</small><span class="ico">' + NIVELES[nvH][1] + '</span></div><div><small>Puesto</small><b>' + (rk ? '#' + rk[0] : '—') + '</b></div></div>';
+      try {
+        var kn = 'bakano_nivel_' + (s.desde || ''), previo = localStorage.getItem(kn);
+        if (previo !== null && +previo < nvH && !verificar) nivelUp(NIVELES[nvH]);
+        localStorage.setItem(kn, nvH);
+      } catch (e) {}
+    }
     if (socio && s.desde) html += '<div class="barra"><i id="barra"></i></div><div class="plazo"><span>Empezó el ' + fecha(s.desde) + '</span><span>Cierra el ' + fecha(s.hasta) + '</span></div>';
     var umbral = +R.umbral_black || 0;
     if (socio && (+s.sd > 0 || +R.reintegro > 0)) {
@@ -428,7 +486,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var MEDALLAS = ['🥇', '🥈', '🥉'];
     var mi = 0; for (var i = 0; i < NIVELES.length; i++) if (xp >= NIVELES[i][0]) mi = i;
     var sig = NIVELES[mi + 1], h = '<section class="caja"><h2>🏆 Ranking del mes</h2>';
-    h += '<div class="rk-cab"><span>1 XP cada $ 100 que comprás</span><span>' + (K.cierra ? 'Cierra el ' + fecha(K.cierra) : '') + '</span></div>';
+    h += '<div class="rk-cab"><span>1 XP = cada $ 100 que comprás</span><span>' + (K.cierra ? 'Cierra el ' + fecha(K.cierra) : '') + '</span></div>';
     h += '<div class="rk-nivel"><span class="ic">' + NIVELES[mi][1] + '</span><div><b>Nivel ' + NIVELES[mi][2] + '</b><br><span class="mini" style="margin:0">' + xp + ' XP este mes' + (pos ? ' · puesto <b>#' + pos[0] + '</b>' : '') + '</span></div></div>';
     if (sig) h += '<div class="barra"><i id="barra3"></i></div><p class="mini">Te faltan <b>' + (sig[0] - xp) + ' XP</b> para el nivel ' + sig[1] + ' ' + sig[2] + '.</p>';
     else h += '<p class="mini">👑 ¡Nivel máximo este mes!</p>';
@@ -442,10 +500,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (top.length > 3) h += '<ul class="rk-lista">' + top.slice(3).map(function(t, j){
         return '<li><span class="n">' + (j + 4) + '</span><span>' + esc(t.n) + '</span><span class="x">' + t.xp + ' XP</span></li>';
       }).join('') + '</ul>';
-      if (pos && pos[0] > 10) h += '<ul class="rk-lista"><li class="yo"><span class="n">' + pos[0] + '</span><span>Vos</span><span class="x">' + xp + ' XP</span></li></ul>';
+      if (pos && pos[0] > 3) h += '<ul class="rk-lista"><li class="yo"><span class="n">' + pos[0] + '</span><span>Vos</span><span class="x">' + xp + ' XP</span></li></ul>';
       if (pos && pos[0] > 1) {
-        var arriba = top[Math.min(pos[0], top.length) - 2];
-        if (pos[0] <= 10 && arriba) h += '<p class="mini">Estás a <b>' + Math.max(1, arriba.xp - xp + 1) + ' XP</b> de pasar a ' + esc(arriba.n) + ' 🔥</p>';
+        var arriba = top[pos[0] - 2];
+        if (arriba) h += '<p class="mini parpadea" style="animation-duration:1.8s">🔥 Estás a <b>' + Math.max(1, arriba.xp - xp + 1) + ' XP</b> de pasar a ' + esc(arriba.n) + '</p>';
       }
     } else h += '<p class="mini">Todavía nadie sumó XP este mes. ¡Sé el primero en el podio!</p>';
     if (premios.length) h += '<div class="rk-premios">' + premios.map(function(p, j){ return '<div><span>' + MEDALLAS[j] + '</span><span><b>' + (j + 1) + '.º</b> ' + esc(p) + '</span></div>'; }).join('') + '</div>' +
@@ -453,6 +511,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var pv = K.prev && K.prev.top || [];
     if (pv.length) h += '<p class="mini">Mes pasado: ' + pv.map(function(t, j){ return MEDALLAS[j] + ' <b>' + esc(t.n) + '</b>'; }).join(' · ') + '</p>';
     return h + '</section>';
+  }
+
+  function nivelUp(nv){
+    var d = document.createElement('div'); d.className = 'nivelup';
+    d.innerHTML = '<div class="t">★ NIVEL UP ★</div><div class="g">' + nv[1] + ' ' + nv[2].toUpperCase() + '</div>';
+    document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 4300);
   }
 
   function pendiente(R, meta, a){
