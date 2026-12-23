@@ -483,7 +483,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function plata(x){ return '$ ' + Math.round(+x || 0).toLocaleString('es-AR'); }
   function beneficios(R, black){
     var L = black ? R.beneficios_black : R.beneficios;
-    if (Array.isArray(L) && L.length) return L;
+    if (Array.isArray(L) && L.length) {   // por si el bot todavía publica textos viejos: sin Bakanos y el regalo de cumple sin detalle
+      L = L.filter(function(x){ return !/bakanos?\b/i.test(x); }).map(function(x){ return /^regalo de cumple/i.test(x) ? 'Regalo de cumple' : x; });
+      if (L.length) return L;
+    }
     var b = [];
     if (R.reintegro) b.push(R.reintegro + '% de reintegro en saldo para tus próximas compras');
     b.push('Promos exclusivas en la historia de Mejores amigos');
@@ -522,7 +525,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     if (verificar) { mostrarVerificacion(R, s, socio, n, meta); }
     var alta = leerAlta();
-    if (!s && !verificar && alta && alta.t === token) { pendiente(R, meta, alta); return; }
+    if (!s && !verificar && alta && alta.t === token) { pendiente(R, meta, alta, data); return; }
     if (!s) { aviso('Tarjeta no encontrada', 'Si recién te sumaste, puede tardar unos minutos en aparecer. Si no, pedinos el link de nuevo.'); return; }
     if (!verificar) guardarToken(token);
 
@@ -613,7 +616,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               '<p class="mini">Con la Black: <b>' + esc((R.precio_socio && R.precio_socio.black) || 15) + '% de descuento</b> en todo el catálogo y regalo de cumple.</p></section>';
       setTimeout(function(){ var b2 = document.getElementById('barra2'); if (b2) b2.style.width = pg + '%'; }, 60);
     }
-    var rkHtml = socio ? ranking(data.ranking || {}, s, hk) : '';
+    var rkHtml = socio ? ranking(data.ranking || {}, s, hk) : ranking(data.ranking || {}, null, null, true);
     html += '<section class="caja"><h2>Beneficios de tu tarjeta ' + (black ? 'Black' : 'Green') + '</h2><ul>' +
       beneficios(R, black).map(function(b){ return '<li><span class="pt">' + STAR + '</span><span>' + esc(cap(b)) + '</span></li>'; }).join('') + '</ul>' +
       '</section>' +
@@ -624,17 +627,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<li><span>📲</span><span>Guardá esta página en tu inicio para tenerla a mano.</span></li>' +
       '</ul></section>';
     if (verificar) extra.innerHTML = '';
-    else if (rkHtml) {
-      extra.innerHTML = '<div class="nav" style="margin:14px 0 0"><button type="button" class="on" data-p="tar">💳 Tarjeta</button><button type="button" data-p="rk">🏆 Ranking</button><button type="button" data-p="cat">🛍️ Catálogo</button></div>' +
-        '<div id="p-tar">' + html + '</div><div id="p-rk" hidden>' + rkHtml + '</div><div id="p-cat" hidden></div>';
-      var cambiar = function(p){
-        document.getElementById('p-tar').hidden = p !== 'tar'; document.getElementById('p-rk').hidden = p !== 'rk'; document.getElementById('p-cat').hidden = p !== 'cat'; if (p === 'cat') marcoCatalogo(document.getElementById('p-cat'));
-        [].forEach.call(extra.querySelectorAll('[data-p]'), function(b){ if (b.tagName === 'BUTTON') b.className = b.getAttribute('data-p') === p ? 'on' : ''; });
-        window.scrollTo(0, 0);
-      };
-      extra.addEventListener('click', function(ev){ var b = ev.target.closest && ev.target.closest('[data-p]'); if (b) cambiar(b.getAttribute('data-p')); });
-      if (abrirRk) cambiar('rk');
-    } else extra.innerHTML = html;
+    else montarPestanas(html, rkHtml);
     if (socio) setTimeout(function(){ var b = document.getElementById('barra'); if (b) b.style.width = pct + '%'; }, 60);
   }
 
@@ -677,7 +670,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 4300);
   }
 
-  function pendiente(R, meta, a){
+  function montarPestanas(html, rkHtml){
+      extra.innerHTML = '<div class="nav" style="margin:14px 0 0"><button type="button" class="on" data-p="tar">💳 Tarjeta</button><button type="button" data-p="rk">🏆 Ranking</button><button type="button" data-p="cat">🛍️ Catálogo</button></div>' +
+        '<div id="p-tar">' + html + '</div><div id="p-rk" hidden>' + rkHtml + '</div><div id="p-cat" hidden></div>';
+      var cambiar = function(p){
+        document.getElementById('p-tar').hidden = p !== 'tar'; document.getElementById('p-rk').hidden = p !== 'rk'; document.getElementById('p-cat').hidden = p !== 'cat'; if (p === 'cat') marcoCatalogo(document.getElementById('p-cat'));
+        [].forEach.call(extra.querySelectorAll('[data-p]'), function(b){ if (b.tagName === 'BUTTON') b.className = b.getAttribute('data-p') === p ? 'on' : ''; });
+        window.scrollTo(0, 0);
+      };
+      extra.addEventListener('click', function(ev){ var b = ev.target.closest && ev.target.closest('[data-p]'); if (b) cambiar(b.getAttribute('data-p')); });
+      if (abrirRk) cambiar('rk');
+  }
+
+  function pendiente(R, meta, a, data){
     app.className = 'tarjeta green';
     var est = '';
     for (var i = 0; i < meta; i++) est += '<span class="vacia">' + STAR + '</span>';
@@ -691,14 +696,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<div class="vence">Tu primera estrella llega cuando la activen</div>' +
       '</div>' +
       '<div class="der"><div class="qr">' + qrSvg(linkBot(payloadAlta(a.t, a))) + '</div><div class="qr-txt">Mostralo al pagar</div></div>';
-    extra.innerHTML = '<p class="mensaje">¡Listo, <b>' + esc(a.n.split(' ')[0]) + '</b>! 🎉 Tu tarjeta ya está en este celular.</p>' +
+    var hp = '<p class="mensaje">¡Listo, <b>' + esc(a.n.split(' ')[0]) + '</b>! 🎉 Tu tarjeta ya está en este celular.</p>' +
       '<section class="caja"><h2>¿Cómo la activo?</h2><ul>' +
       '<li><span>📷</span><span>En tu próxima compra en Bakano, <b>mostrá este QR</b> al pagar. El cajero lo escanea y quedás adentro del club con tu primera estrella.</span></li>' +
       '<li><span>📲</span><span><b>Guardá esta página</b> en tu inicio (menú del navegador → «Agregar a pantalla de inicio») para tenerla a mano.</span></li>' +
       '</ul></section>' +
+      '<section class="caja"><h2>💰 Llevás ahorrado</h2><div class="ahorro"><div class="grande">' + plata(0) + '</div><span>con tu precio de socio</span></div>' +
+      '<p class="mini">Arranca a sumar desde tu primera compra con la tarjeta activada.</p></section>' +
       '<section class="caja"><h2>Beneficios del club</h2><ul>' +
       beneficios(R).map(function(b){ return '<li><span class="pt">' + STAR + '</span><span>' + esc(cap(b)) + '</span></li>'; }).join('') + '</ul></section>' +
       '<a class="otra" href="#sumarme">¿Datos mal? Volver a anotarme</a>';
+    montarPestanas(hp, ranking((data && data.ranking) || {}, null, null, true));
   }
 
   function mostrarVerificacion(R, s, socio, n, meta){
