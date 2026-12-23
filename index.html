@@ -273,6 +273,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     },
     nivel: function(a){ [392, 523, 659, 784, 1047, 784, 1047, 1319].forEach(function(f, i){ nota(a, f, i * 0.09, 0.16, 'square', 0.1); }); },
     regalo: function(a){ [784, 988, 1175, 1568, 1175, 1568, 1976].forEach(function(f, i){ nota(a, f, i * 0.11, 0.2, 'triangle', 0.14); }); },
+    fuego: function(a){   // silbido que sube y estallido
+      var o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(400, a.currentTime); o.frequency.exponentialRampToValueAtTime(1500, a.currentTime + 0.22);
+      g.gain.setValueAtTime(0.12, a.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + 0.24); o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + 0.26);
+      var n = a.createBufferSource(), b = a.createBuffer(1, a.sampleRate * 0.35, a.sampleRate), d = b.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+      n.buffer = b; var g2 = a.createGain(); g2.gain.setValueAtTime(0.35, a.currentTime + 0.24); n.connect(g2); g2.connect(a.destination); n.start(a.currentTime + 0.24);
+      [1568, 1976, 2349].forEach(function(f, i){ nota(a, f, 0.27 + i * 0.05, 0.12, 'triangle', 0.08); });
+    },
     error: function(a){ nota(a, 220, 0, 0.12, 'sawtooth'); nota(a, 165, 0.12, 0.2, 'sawtooth'); }
   };
   function sonido(n){
@@ -292,6 +299,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     b.addEventListener('click', function(ev){ ev.stopPropagation(); mudo = !mudo; try { localStorage.setItem('bakano_mudo', mudo ? '1' : '0'); } catch (e) {} pinta(); if (!mudo) { var a = ctx(); if (a) SND.moneda(a); } });
     pinta(); document.body.appendChild(b);
   })();
+  document.addEventListener('click', function(ev){ var b = ev.target.closest && ev.target.closest('#jg-btn'); if (b) jugar(); });
+  // tocar una estrella de la tarjeta: suena y explotan fuegos artificiales
+  var COLORES = ['#ffe27a', '#ff6b5e', '#b6ff4a', '#7ad7ff', '#ff9cf0', '#ffffff'];
+  function fuegos(x, y){
+    sonido('fuego');
+    for (var i = 0; i < 26; i++) {
+      var p = document.createElement('i'), ang = Math.PI * 2 * i / 26 + Math.random() * 0.3, d = 50 + Math.random() * 70, col = COLORES[i % COLORES.length];
+      p.style.cssText = 'position:fixed;z-index:70;pointer-events:none;width:6px;height:6px;border-radius:50%;left:' + x + 'px;top:' + y + 'px;background:' + col + ';box-shadow:0 0 8px ' + col + ';transition:transform .9s cubic-bezier(.1,.7,.3,1),opacity .9s ease-in;opacity:1';
+      document.body.appendChild(p);
+      (function(p, dx, dy){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ p.style.transform = 'translate(' + dx + 'px,' + (dy + 40) + 'px) scale(.3)'; p.style.opacity = '0'; }); }); setTimeout(function(){ p.remove(); }, 1000); })(p, Math.cos(ang) * d, Math.sin(ang) * d);
+    }
+  }
+  document.addEventListener('click', function(ev){
+    var e = ev.target.closest && ev.target.closest('.estrellas span'); if (!e) return;
+    var r = e.getBoundingClientRect(); fuegos(r.left + r.width / 2, r.top + r.height / 2);
+  });
   var CATALOGO = 'https://bakano.lejitaagr.workers.dev/catalogo';
   function marcoCatalogo(cont){ if (cont.getAttribute('data-ok')) return; cont.setAttribute('data-ok', '1');
     cont.innerHTML = '<iframe title="Catálogo Bakano" src="' + CATALOGO + '" loading="lazy" style="width:100%;height:calc(100vh - 150px);min-height:480px;border:2px solid var(--acento);border-radius:6px;background:#fff"></iframe>' +
@@ -624,6 +647,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               '<p class="mini">Con la Black: <b>' + esc((R.precio_socio && R.precio_socio.black) || 15) + '% de descuento</b> en todo el catálogo y regalo de cumple.</p></section>';
       setTimeout(function(){ var b2 = document.getElementById('barra2'); if (b2) b2.style.width = pg + '%'; }, 60);
     }
+    html += juegoHtml();
     var rkHtml = socio ? ranking(data.ranking || {}, s, hk) : ranking(data.ranking || {}, null, null, true);
     html += '<section class="caja"><h2>Beneficios de tu tarjeta ' + (black ? 'Black' : 'Green') + '</h2><ul>' +
       beneficios(R, black).map(function(b){ return '<li><span class="pt">' + STAR + '</span><span>' + esc(cap(b)) + '</span></li>'; }).join('') + '</ul>' +
@@ -678,6 +702,47 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 4300);
   }
 
+  // ---------- minijuego: atrapá los regalitos (solo diversión, no da premios) ----------
+  function juegoHtml(){
+    var rec = 0; try { rec = +(localStorage.getItem('bakano_record') || 0); } catch (e) {}
+    return '<section class="caja" id="juego"><h2>🎮 Minijuego</h2>' +
+      '<p class="mini" style="margin-top:0">Atrapá los regalos 🎁 y las estrellas ⭐. ¡Esquivá las bombas 💣! Movelo con el dedo. <b>Récord: <span id="jg-rec">' + rec + '</span></b></p>' +
+      '<div id="jg-caja"><button type="button" class="cta" id="jg-btn">▶ JUGAR</button></div></section>';
+  }
+  function jugar(){
+    var caja = document.getElementById('jg-caja'); if (!caja) return;
+    var id = (document.body.getAttribute('data-tema') || ''), T = TEMAS[id] || {pj: '🎅'}, pj = id ? T.pj : '🛒';
+    caja.innerHTML = '<div style="display:flex;justify-content:space-between;font-family:monospace;color:var(--neon);margin-bottom:6px"><span id="jg-pt">PUNTOS 0</span><span id="jg-vi">❤️❤️❤️</span></div>' +
+      '<canvas id="jg-cv" style="width:100%;border:2px solid var(--acento);border-radius:8px;background:#05080a;touch-action:none;display:block"></canvas>';
+    var cv = document.getElementById('jg-cv'), W = cv.width = 320, H = cv.height = 380, c = cv.getContext('2d');
+    var x = W / 2, pts = 0, vidas = 3, cosas = [], t0 = 0, last = 0, vivo = true, vel = 120;
+    function mover(ev){ var r = cv.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX); x = Math.max(24, Math.min(W - 24, (px - r.left) * W / r.width)); }
+    cv.addEventListener('pointermove', mover); cv.addEventListener('pointerdown', mover); cv.addEventListener('touchmove', function(e){ e.preventDefault(); mover(e); }, {passive: false});
+    function fin(){
+      vivo = false; var rec = 0, nuevo = false; try { rec = +(localStorage.getItem('bakano_record') || 0); if (pts > rec) { rec = pts; nuevo = true; localStorage.setItem('bakano_record', pts); } } catch (e) {}
+      sonido(nuevo ? 'nivel' : 'error');
+      var r = document.getElementById('jg-rec'); if (r) r.textContent = rec;
+      caja.innerHTML = '<div style="text-align:center;padding:14px 0"><div style="font-size:30px">' + (nuevo ? '🏆' : '🎮') + '</div><b style="color:var(--neon);font-family:monospace">' + (nuevo ? '¡NUEVO RÉCORD!' : 'FIN DEL JUEGO') + '</b><div class="mini">Hiciste <b>' + pts + '</b> puntos' + (nuevo ? '' : ' · récord ' + rec) + '</div><button type="button" class="cta" id="jg-btn" style="margin-top:10px">▶ OTRA VEZ</button></div>';
+    }
+    function ciclo(ts){
+      if (!vivo) return; if (!document.getElementById('jg-cv')) { vivo = false; return; }
+      var dt = Math.min(0.05, (ts - (last || ts)) / 1000); last = ts; t0 += dt; vel = 120 + t0 * 4;
+      if (Math.random() < dt * (1.1 + t0 / 40)) { var q = Math.random(); cosas.push({x: 20 + Math.random() * (W - 40), y: -20, t: q < 0.22 ? 'b' : q < 0.34 ? 's' : 'g'}); }
+      c.clearRect(0, 0, W, H); c.font = '28px serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cosas = cosas.filter(function(o){
+        o.y += vel * dt; c.fillText(o.t === 'b' ? '💣' : o.t === 's' ? '⭐' : '🎁', o.x, o.y);
+        if (o.y > H - 56 && o.y < H - 10 && Math.abs(o.x - x) < 34) {
+          if (o.t === 'b') { vidas--; sonido('error'); document.getElementById('jg-vi').textContent = vidas > 0 ? '❤️'.repeat(vidas) : '💔'; if (vidas <= 0) fin(); }
+          else { pts += o.t === 's' ? 5 : 1; sonido('moneda'); document.getElementById('jg-pt').textContent = 'PUNTOS ' + pts; }
+          return false;
+        }
+        return o.y < H + 20;
+      });
+      if (vivo) { c.font = '40px serif'; c.fillText(pj, x, H - 30); requestAnimationFrame(ciclo); }
+    }
+    requestAnimationFrame(ciclo);
+  }
+
   function montarPestanas(html, rkHtml){
       extra.innerHTML = '<div class="nav" style="margin:14px 0 0"><button type="button" class="on" data-p="tar">💳 Tarjeta</button><button type="button" data-p="rk">🏆 Ranking</button><button type="button" data-p="cat">🛍️ Catálogo</button></div>' +
         '<div id="p-tar">' + html + '</div><div id="p-rk" hidden>' + rkHtml + '</div><div id="p-cat" hidden></div>';
@@ -711,6 +776,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '</ul></section>' +
       '<section class="caja"><h2>💰 Llevás ahorrado</h2><div class="ahorro"><div class="grande">' + plata(0) + '</div><span>con tu precio de socio</span></div>' +
       '<p class="mini">Arranca a sumar desde tu primera compra con la tarjeta activada.</p></section>' +
+      juegoHtml() +
       '<section class="caja"><h2>Beneficios del club</h2><ul>' +
       beneficios(R).map(function(b){ return '<li><span class="pt">' + STAR + '</span><span>' + esc(cap(b)) + '</span></li>'; }).join('') + '</ul></section>' +
       '<a class="otra" href="#sumarme">¿Datos mal? Volver a anotarme</a>';
