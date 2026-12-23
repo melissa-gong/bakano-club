@@ -232,17 +232,36 @@ var mx=function(c,k,b){var r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),1
   .pasa svg{display:block;width:min(74vw,330px);height:auto;filter:drop-shadow(0 14px 10px rgba(0,0,0,.5)) drop-shadow(0 0 14px rgba(255,224,138,.35));animation:vuela 1.6s ease-in-out infinite}
   .pasa.abajo svg{width:min(34vw,120px)}
   @keyframes vuela{0%,100%{transform:scaleX(-1) translateY(0) rotate(-1.5deg)}50%{transform:scaleX(-1) translateY(-9px) rotate(1.5deg)}}
-  .caido .cj svg{display:block;width:96px;height:96px;filter:drop-shadow(0 0 16px var(--neon))}
   @keyframes cruza{from{transform:translateX(110vw)}to{transform:translateX(-60vw)}}
   .cae-regalo{position:fixed; z-index:41; font-size:34px; pointer-events:none; animation:soltar 1.4s ease-in forwards}
   @keyframes soltar{0%{transform:translateY(0) scale(.6); opacity:1}85%{opacity:1}100%{transform:translateY(var(--dy,260px)) scale(1.1); opacity:0}}
-  .caido{position:fixed; z-index:80; transform:translate(-50%,0); background:none; border:0; cursor:pointer; text-align:center; color:var(--neon); font-family:monospace; font-weight:700; transition:left 1.1s ease-in, top 1.1s cubic-bezier(.5,0,.9,.6)}
-  .caido .cj{display:block; font-size:78px; filter:drop-shadow(0 0 14px var(--neon)); transform-origin:50% 100%}
-  .caido .tx{display:block; font-size:13px; background:#0a0f05; border:2px solid var(--neon); border-radius:6px; padding:3px 8px; margin-top:4px}
-  .caido.posado .cj{animation:rebota 1.1s ease-in-out 1.1s infinite}
-  .caido.abre .cj{animation:abrir .65s ease-in forwards}
-  @keyframes rebota{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(4deg)}}
-  @keyframes abrir{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.5) rotate(-12deg)}100%{transform:scale(3); opacity:0}}
+  .caido{position:fixed; z-index:80; width:130px; margin-left:-65px; transform:none; background:none; border:0; cursor:pointer; text-align:center; color:var(--neon); font-family:monospace; font-weight:700; padding:0}
+  .caido.baja{transition:left 3s ease-in-out, top 3s cubic-bezier(.25,.1,.5,1)}
+  .caido .cj{display:block; width:104px; height:114px; margin:0 auto; transform-origin:50% 100%; filter:drop-shadow(0 12px 8px rgba(0,0,0,.55))}
+  .caido .cj svg{display:block; width:100%; height:100%; overflow:visible}
+  .caido .paraca{position:absolute; left:50%; bottom:70%; width:170px; margin-left:-85px; transform-origin:50% 100%; pointer-events:none; transition:transform .6s ease-in, opacity .6s}
+  .caido .paraca svg{display:block; width:100%; filter:drop-shadow(0 6px 5px rgba(0,0,0,.4))}
+  .caido.baja .paraca{animation:balanceo 1.3s ease-in-out infinite}
+  .caido.baja .cj{animation:cuelga 1.3s ease-in-out infinite}
+  .caido.posado .paraca{transform:translateY(40px) scale(1.1,.05); opacity:0}
+  .caido .sombra{position:absolute; left:50%; bottom:20px; width:96px; height:16px; margin-left:-48px; border-radius:50%; background:radial-gradient(ellipse,rgba(0,0,0,.6),rgba(0,0,0,0) 70%); transform:scale(.3); opacity:.2; transition:transform 3s ease-in, opacity 3s ease-in}
+  .caido.baja .sombra,.caido.posado .sombra{transform:scale(1); opacity:1}
+  .caido .luz{position:absolute; left:50%; top:30%; width:20px; height:20px; margin:-10px 0 0 -10px; border-radius:50%; background:radial-gradient(circle,#fff6c0,rgba(255,211,74,.6) 40%,rgba(255,176,0,0) 70%); opacity:0; pointer-events:none}
+  .caido .tx{display:block; font-size:13px; background:#0a0f05; border:2px solid var(--neon); border-radius:10px; padding:3px 8px; margin-top:6px; box-shadow:0 3px 0 rgba(0,0,0,.5)}
+  .caido.posado .cj{animation:aterriza 1.1s ease-out 1, respira 2.4s ease-in-out 1.1s infinite}
+  .caido .luzin{opacity:0}
+  .caido.abre .luzin{opacity:1; transition:opacity .3s .15s}
+  .caido.abre .cj{animation:sacude .35s ease-in-out 1}
+  .caido.abre .tapa{animation:tapaVuela 1s ease-out forwards}
+  .caido.abre .luz{animation:destello 1.3s ease-out forwards}
+  .caido.abre .tx,.caido.abre .sombra{opacity:0; transition:opacity .3s}
+  @keyframes balanceo{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+  @keyframes cuelga{0%,100%{transform:rotate(5deg) translateX(-3px)}50%{transform:rotate(-5deg) translateX(3px)}}
+  @keyframes aterriza{0%{transform:translateY(-34px) scale(.96,1.04)}30%{transform:translateY(0) scale(1.18,.78)}50%{transform:translateY(-20px) scale(.97,1.04)}70%{transform:translateY(0) scale(1.08,.9)}85%{transform:translateY(-6px)}100%{transform:translateY(0) scale(1)}}
+  @keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.045) rotate(-1.2deg)}}
+  @keyframes sacude{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px) rotate(-3deg)}40%{transform:translateX(6px) rotate(3deg)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  @keyframes tapaVuela{0%{transform:translateY(0) rotate(0); opacity:1}60%{transform:translateY(-90px) rotate(-18deg); opacity:1}100%{transform:translateY(-150px) translateX(60px) rotate(40deg); opacity:0}}
+  @keyframes destello{0%{opacity:0; transform:scale(1)}25%{opacity:1; transform:scale(9)}100%{opacity:0; transform:scale(16)}}
   .rgw.aparece{animation:aparece .7s ease-out}
   @keyframes aparece{from{opacity:0; transform:scale(.85)}to{opacity:1; transform:scale(1)}}
   .cartas{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin:10px 0}
@@ -383,7 +402,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   })();
   document.addEventListener('click', function(ev){ var b = ev.target.closest && ev.target.closest('#jg-btn'); if (b) jugar(); });
   // fechas especiales: 4 cartas dadas vuelta, el socio elige una (las 4 valen parecido)
-  function premioTxt(o){ return o.g ? 'Regalo: ' + o.i[0] + ' gratis' : o.m ? '$' + o.m.toLocaleString('es-AR') + ' de descuento en ' + o.i[0] : o.p + '% de descuento en ' + o.i[0]; }
+  function premioTxt(o){ return o.g ? 'Regalo: ' + o.i[0] + ' gratis' : o.m ? '$' + o.m.toLocaleString('es-AR') + ' de descuento en tu próxima compra' + (o.mn ? ' (compra mínima $' + o.mn.toLocaleString('es-AR') + ')' : '') : o.p + '% de descuento en ' + o.i[0]; }
   function txtRegalo(g){   // qué ganó, con nombre y apellido
     if (g.s) return 'Tenés 9 cartas sorpresa: elegí una y ahí ves tu premio';
     if (g.g) return '<b>' + esc(g.i[0]) + ' GRATIS</b> (1 unidad)';
@@ -449,6 +468,26 @@ var reyes='<svg viewBox="0 0 330 150" xmlns="http://www.w3.org/2000/svg"><defs><
 var momia='<svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c9484"/><stop offset=".45" stop-color="#f3ecd8"/><stop offset="1" stop-color="#8a8272"/></linearGradient></defs><ellipse cx="60" cy="164" rx="34" ry="5" fill="#000" opacity=".35"/><g fill="url(#vd)" stroke="#6b6354" stroke-width="1"><rect x="38" y="84" width="44" height="64" rx="14"/><rect x="40" y="140" width="16" height="22" rx="6"/><rect x="64" y="140" width="16" height="22" rx="6"/><rect x="20" y="84" width="20" height="14" rx="7" transform="rotate(-8 30 90)"/><rect x="80" y="84" width="20" height="14" rx="7" transform="rotate(8 90 90)"/><circle cx="60" cy="52" r="30"/></g><g stroke="#8a8272" stroke-width="2" opacity=".8" fill="none"><path d="M32 44 L88 36M31 56 L89 50M36 70 L84 66M40 92 L80 88M40 106 L80 102M40 120 L80 116M40 134 L80 130"/></g><rect x="36" y="42" width="48" height="14" rx="6" fill="#1a1308"/><circle cx="48" cy="49" r="5" fill="#fff"/><circle cx="72" cy="49" r="5" fill="#fff"/><circle cx="49" cy="50" r="2.4" fill="#d4141c"/><circle cx="71" cy="50" r="2.4" fill="#d4141c"/></svg>';
 return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#8d1117','gr'),gift:gift}})();
 
+    ART.regaloAbre = function(){
+    var G = function(n, a, b){ return '<linearGradient id="' + n + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>'; };
+    var defs = '<defs>' + G('rl', '#ff6a58', '#b3121a') + G('rr', '#b3121a', '#5b070c') + G('rt', '#ff8a78', '#e0242c') + G('ro', '#fff3b0', '#c98a14') + G('ri', '#2a0a04', '#120300') +
+      '<radialGradient id="rz" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c0"/><stop offset=".5" stop-color="#ffd34a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb000" stop-opacity="0"/></radialGradient></defs>';
+    var base = '<g class="cuerpo"><polygon points="12,50 50,66 50,104 12,88" fill="url(#rl)"/><polygon points="50,66 88,50 88,88 50,104" fill="url(#rr)"/>' +
+      '<polygon points="50,34 88,50 50,66 12,50" fill="url(#ri)"/><ellipse class="luzin" cx="50" cy="50" rx="30" ry="9" fill="url(#rz)"/>' +
+      '<polygon points="27.2,56.4 34.8,59.6 34.8,97.6 27.2,94.4" fill="url(#ro)"/><polygon points="65.2,59.6 72.8,56.4 72.8,94.4 65.2,97.6" fill="url(#ro)" opacity=".85"/>' +
+      '<polyline points="12,50 50,66 88,50" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/></g>';
+    var tapa = '<g class="tapa"><polygon points="10,38 50,54 50,66 10,50" fill="url(#rl)"/><polygon points="50,54 90,38 90,50 50,66" fill="url(#rr)"/><polygon points="50,22 90,38 50,54 10,38" fill="url(#rt)"/>' +
+      '<polygon points="26,44.4 34,47.6 34,59.6 26,56.4" fill="url(#ro)"/><polygon points="66,47.6 74,44.4 74,56.4 66,59.6" fill="url(#ro)" opacity=".85"/>' +
+      '<polygon points="66,28.4 74,31.6 34,47.6 26,44.4" fill="url(#ro)"/><polygon points="34,28.4 26,31.6 66,47.6 74,44.4" fill="url(#ro)" opacity=".92"/>' +
+      '<g transform="translate(50 37)"><ellipse cx="-13" cy="-8" rx="13" ry="7.5" transform="rotate(-28)" fill="url(#ro)" stroke="#9a6a14" stroke-width=".8"/><ellipse cx="13" cy="-8" rx="13" ry="7.5" transform="rotate(28)" fill="url(#ro)" stroke="#9a6a14" stroke-width=".8"/><circle r="5.5" fill="url(#ro)" stroke="#9a6a14" stroke-width=".8"/></g>' +
+      '<polyline points="10,38 50,22 90,38" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/><path d="M22 34q10-8 24-10" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round"/></g>';
+    return '<svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">' + defs + base + tapa + '</svg>';
+  };
+  ART.paraca = '<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a58"/><stop offset="1" stop-color="#b3121a"/></linearGradient></defs>' +
+    '<path d="M6 58C6 22 38 4 80 4s74 18 74 54c-10-9-22-9-33 0-11-9-27-9-41 0-14-9-30-9-41 0-11-9-23-9-33 0z" fill="url(#pc)" stroke="#6b080d" stroke-width="1.5"/>' +
+    '<path d="M42 7C30 24 26 42 30 58M80 4v54M118 7c12 17 16 35 12 51" stroke="#fff" stroke-opacity=".85" stroke-width="7" fill="none"/>' +
+    '<path d="M18 22Q40 8 70 8" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    '<g stroke="#ece2c6" stroke-width="1.4"><path d="M8 58L74 108M34 58L74 108M80 58V108M126 58L86 108M152 58L86 108"/></g></svg>';
   var TEMAS = {navidad: {pj: '🎅', carro: ART.trineo, caen: ['❄️', '❄️', '⭐'], nom: 'Papá Noel', msg: '¡Pasó Papá Noel y te dejó un regalito!', abajo: false},
                reyes: {pj: '👑', carro: ART.reyes, caen: ['✨', '⭐', '✨'], nom: 'los Reyes Magos', msg: '¡Pasaron los Reyes Magos y te dejaron un regalito!', abajo: false},
                halloween: {pj: '🧟', carro: ART.momia, caen: ['🦇', '🎃', '🦇'], nom: 'la momia', msg: '¡La momia pasó y te dejó un regalito!', abajo: true}};
@@ -469,22 +508,35 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
     setTimeout(function(){ soltarRegalo(ids, p.getBoundingClientRect()); }, 3300);   // a mitad de camino se le cae el regalo
   }
   // el regalo cae de Papá Noel (o de quien pase), queda rebotando y al tocarlo se abre
+  function confeti(x, y){
+    var cols = ['#ff4d4d', '#ffd34a', '#5ad0ff', '#7cff4d', '#ff8ad8', '#fff'];
+    for (var i = 0; i < 46; i++) {
+      var c = document.createElement('i'), ang = -Math.PI * (.15 + Math.random() * .7), v = 120 + Math.random() * 240, dx = Math.cos(ang) * v, dy = Math.sin(ang) * v;
+      c.style.cssText = 'position:fixed;z-index:90;pointer-events:none;left:' + x + 'px;top:' + y + 'px;width:' + (5 + Math.random() * 6) + 'px;height:' + (8 + Math.random() * 8) + 'px;background:' + cols[i % cols.length] + ';border-radius:1px;opacity:1;transform:rotate(' + (Math.random() * 360) + 'deg);transition:transform 1.5s cubic-bezier(.15,.7,.35,1),opacity 1.5s ease-in;box-shadow:0 0 6px rgba(255,255,255,.4)';
+      document.body.appendChild(c);
+      (function(c, dx, dy){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ c.style.transform = 'translate(' + dx + 'px,' + (dy + 260) + 'px) rotate(' + (Math.random() * 900 - 450) + 'deg)'; c.style.opacity = '0'; }); }); setTimeout(function(){ c.remove(); }, 1600); })(c, dx, dy);
+    }
+  }
+  // el regalo baja con paracaídas desde donde pasó Papá Noel, aterriza (rebota, el paracaídas se pliega) y al tocarlo se abre la tapa
   function soltarRegalo(ids, r){
     if (document.getElementById('caido')) return;
     var g = document.createElement('button'); g.type = 'button'; g.id = 'caido'; g.className = 'caido';
-    g.innerHTML = '<span class="cj">' + ART.regalo + '</span><span class="tx">¡Tocá para abrir!</span>';
-    g.style.left = r ? (r.left + 20) + 'px' : '50%'; g.style.top = r ? (r.top + 30) + 'px' : '-80px';
+    g.innerHTML = '<span class="sombra"></span><span class="paraca">' + ART.paraca + '</span><span class="luz"></span><span class="cj">' + ART.regaloAbre() + '</span><span class="tx">¡Tocá para abrir!</span>';
+    g.style.left = r ? (r.left + 40) + 'px' : '50%'; g.style.top = r ? (r.top + 30) + 'px' : '-160px';
     document.body.appendChild(g); sonido('regalo');
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){ g.style.left = '50%'; g.style.top = '58%'; g.classList.add('posado'); }); });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ g.style.left = '50%'; g.style.top = '56%'; g.classList.add('baja'); }); });
+    setTimeout(function(){ g.classList.remove('baja'); g.classList.add('posado'); try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} }, 3000);
     g.addEventListener('click', function(){
-      var rc = g.getBoundingClientRect(); g.classList.add('abre');
-      sonido('regalo'); fuegos(rc.left + rc.width / 2, rc.top + rc.height / 2);
+      if (g.classList.contains('abre') || !g.classList.contains('posado')) return;
+      var rc = g.querySelector('.cj').getBoundingClientRect(); g.classList.add('abre');
+      sonido('regalo'); try { navigator.vibrate && navigator.vibrate([30, 40, 60]); } catch (e) {}
+      setTimeout(function(){ confeti(rc.left + rc.width / 2, rc.top + rc.height * .35); fuegos(rc.left + rc.width / 2, rc.top + rc.height / 3); }, 280);
       setTimeout(function(){ g.remove();
         ids.forEach(function(id){ try { if (!DEMO) localStorage.setItem('bakano_abierto_' + id, '1'); } catch (e) {} });
         var primero = null;
         [].forEach.call(document.querySelectorAll('.rgw[hidden]'), function(w){ if (ids.indexOf(w.getAttribute('data-gid')) >= 0) { w.hidden = false; w.classList.add('aparece'); primero = primero || w; } });
         if (primero) primero.scrollIntoView({behavior: 'smooth', block: 'center'});
-      }, 650);
+      }, 1500);
     });
   }
   function restan(v){ var ms = new Date(v).getTime() - Date.now(); if (ms <= 0) return 'venció'; var h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000);
