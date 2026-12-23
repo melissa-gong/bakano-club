@@ -207,12 +207,6 @@
   @keyframes sube{0%{opacity:0; transform:translate(-50%,30px) scale(.6)}12%{opacity:1; transform:translate(-50%,0) scale(1.08)}20%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0; transform:translate(-50%,-30px)}}
 
   /* ---------- regalitos y temas ---------- */
-  body.tema-navidad{--acento:#c9302c; --acento2:#ff6b5e; --neon:#ffe27a}
-  body.tema-halloween{--acento:#ff7a18; --acento2:#ffa24d; --neon:#ffb15e}
-  body.tema-reyes{--acento:#d4a017; --acento2:#f3cc5c; --neon:#ffe27a}
-  body.tema-navidad .tarjeta.green{background:linear-gradient(135deg,#c9302c 0%,#8e1f1c 48%,#3c0b0a 100%); border-color:rgba(255,226,122,.8)}
-  body.tema-halloween .tarjeta.green{background:linear-gradient(135deg,#ff7a18 0%,#6a2c91 55%,#1d0b2b 100%); border-color:rgba(255,177,94,.8)}
-  body.tema-reyes .tarjeta.green{background:linear-gradient(135deg,#d4a017 0%,#6b3fa0 55%,#24103b 100%); border-color:rgba(255,226,122,.85)}
   body[class*="tema-"] .barra i{background:repeating-linear-gradient(90deg,var(--acento) 0 9px,#070a04 9px 11px)}
   body[class*="tema-"] .caja,body[class*="tema-"] .hud>div,body[class*="tema-"] .nav button,body[class*="tema-"] .como>div{border-color:var(--acento)}
   .fx{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:2}
@@ -375,9 +369,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   if (/^(sumarme|alta|nueva)$/i.test(crudo)) { formulario(); pestanasSinTarjeta('form'); return; }
   if (/^(entrar|ingresar)$/i.test(crudo)) { entrar(); pestanasSinTarjeta('form'); return; }
+  var DEMO = false;
   var token = crudo.replace(/\/v$/i, '') || (verificar ? '' : leerToken());
   if (!token) { formulario(); pestanasSinTarjeta(abrirRk ? 'rk' : 'form'); return; }
   if (!verificar && crudo !== token) { try { history.replaceState(null, '', '#' + token); } catch (e) {} }
+  if (/^demo/i.test(crudo)) {   // MUESTRA: tarjeta de ejemplo con $195.000 comprados y un regalito de Navidad (no toca datos reales)
+    token = 'demo'; DEMO = true;
+    fetch('tarjetas.json?v=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.json(); }).catch(function(){ return {}; }).then(function(d){
+      d = d || {}; d.reglas = d.reglas || {}; d.reglas.precio_socio = {activo: true, green: 10, black: 15};
+      d.tema = {id: 'navidad'}; d.ranking = d.ranking || {}; d.ranking.pos = d.ranking.pos || {}; d.ranking.pos.demo = [1, 1950];
+      var hoy = hoyAR(), d0 = new Date(Date.now() - 3 * 3600 * 1000 - 29 * 86400000).toISOString().slice(0, 10), d1 = new Date(Date.now() - 3 * 3600 * 1000 + 1 * 86400000).toISOString().slice(0, 10);
+      var s = {ok: 'socio', n: 'Melissa Gongora', tipo: 'green', e: 5, desde: d0, hasta: d1, g: 195000, 'as': 19500, ahm: 19500,
+               rg: [{id: 'demo1', g: 1, p: 100, i: ['Coca-Cola 1,5 L'], v: new Date(Date.now() + 23 * 3600000).toISOString()}]};
+      mostrar(d, s, 'demo');
+      var b = document.createElement('div'); b.className = 'mensaje'; b.style.cssText = 'text-align:center;color:#ffe27a'; b.textContent = '👀 MUESTRA: así se ve con $195.000 comprados en el mes. Los datos no son reales.'; app.parentNode.insertBefore(b, app);
+    });
+    return;
+  }
   if (!(window.crypto && crypto.subtle)) { aviso('Club Bakano', 'Tu navegador es muy viejo para mostrar la tarjeta. Probá abrir el link en Chrome.'); return; }
 
   crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)).then(function(buf){
@@ -527,7 +535,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var alta = leerAlta();
     if (!s && !verificar && alta && alta.t === token) { pendiente(R, meta, alta, data); return; }
     if (!s) { aviso('Tarjeta no encontrada', 'Si recién te sumaste, puede tardar unos minutos en aparecer. Si no, pedinos el link de nuevo.'); return; }
-    if (!verificar) guardarToken(token);
+    if (!verificar && !DEMO) guardarToken(token);
 
     var quedan = socio && s.hasta ? Math.max(0, dias(hoy, s.hasta)) : 0;
     var vistas = 0;
@@ -570,8 +578,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                     : '<div class="reg">🎁 <b>' + esc(g.p) + '% de descuento</b> en: ' + g.i.map(esc).join(', ') + '<div class="v">⏳ ' + esc(restan(g.v)) + ' · mostrá tu tarjeta al pagar · no se suma a otras promos</div></div>';
       });
       try {
-        var vk = 'bakano_regalos_vistos', vistos = JSON.parse(localStorage.getItem(vk) || '[]'), nuevos = rg.filter(function(g){ return vistos.indexOf(g.id) < 0; });
-        if (!verificar) { setTimeout(function(){ pasaElPersonaje((data.tema && data.tema.id) || '', nuevos.length > 0); }, 900); localStorage.setItem(vk, JSON.stringify(rg.map(function(g){ return g.id; }).concat(vistos).slice(0, 30))); }
+        var vk = 'bakano_regalos_vistos', vistos = JSON.parse(localStorage.getItem(vk) || '[]'), nuevos = rg.filter(function(g){ return DEMO || vistos.indexOf(g.id) < 0; });
+        if (!verificar) { setTimeout(function(){ pasaElPersonaje((data.tema && data.tema.id) || '', nuevos.length > 0); }, 900); if (!DEMO) localStorage.setItem(vk, JSON.stringify(rg.map(function(g){ return g.id; }).concat(vistos).slice(0, 30))); }
       } catch (e) {}
     }
     if (socio) {
