@@ -401,11 +401,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     pinta(); document.body.appendChild(b);
   })();
   document.addEventListener('click', function(ev){ var b = ev.target.closest && ev.target.closest('#jg-btn'); if (b) jugar(); });
+  setInterval(function(){ try { cargarRankJuego(); } catch (e) {} }, 1500);
   // fechas especiales: 4 cartas dadas vuelta, el socio elige una (las 4 valen parecido)
   function premioTxt(o){ return o.g ? 'Regalo: ' + o.i[0] + ' gratis' : o.m ? '$' + o.m.toLocaleString('es-AR') + ' de descuento en tu próxima compra' : o.p + '% de descuento en ' + o.i[0]; }
   function txtRegalo(g){   // qué ganó, con nombre y apellido
     if (g.s) return 'Tenés 9 cartas sorpresa: elegí una y ahí ves tu premio';
     if (g.g) return '<b>' + esc(g.i[0]) + ' GRATIS</b> (1 unidad)';
+    if (g.j) return '🏆 <b>$' + g.m.toLocaleString('es-AR') + ' de descuento en tu próxima compra</b> (premio del minijuego)';
     return '<b>' + esc(g.p) + '% de descuento</b> en ' + g.i.map(esc).join(', ') + ' (1 unidad)';
   }
   function cartas(g){
@@ -905,42 +907,88 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
   }
 
   // ---------- minijuego: atrapá los regalitos (solo diversión, no da premios) ----------
+  var API_JUEGO = 'https://bakano.lejitaagr.workers.dev';
+  function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function juegoHtml(){
     var rec = 0; try { rec = +(localStorage.getItem('bakano_record') || 0); } catch (e) {}
     return '<section class="caja" id="juego"><h2>🎮 Minijuego</h2>' +
-      '<p class="mini" style="margin-top:0">Atrapá los regalos 🎁 y las estrellas ⭐. ¡Esquivá las bombas 💣! Movelo con el dedo. <b>Récord: <span id="jg-rec">' + rec + '</span></b></p>' +
+      '<p class="mini" style="margin-top:0">Atrapá los regalos 🎁 y las estrellas ⭐. ¡Esquivá las bombas 💣! Movelo con el dedo. <b>Tu récord: <span id="jg-rec">' + rec + '</span></b></p>' +
+      '<p class="mini">🏆 <b>El mejor del mes gana un descuento de plata en su próxima compra</b>: el 10 % de lo que gastó ese mes (hasta $ 30.000), para usar en lo que quiera. Hace falta llegar a 20 puntos y haber comprado en el mes.</p>' +
+      '<div id="jg-rank" class="mini"></div>' +
       '<div id="jg-caja"><button type="button" class="cta" id="jg-btn">▶ JUGAR</button></div></section>';
   }
+  function cargarRankJuego(){
+    var el = document.getElementById('jg-rank'); if (!el || el.getAttribute('data-ok')) return; el.setAttribute('data-ok', '1');
+    fetch(API_JUEGO + '/club/juego/ranking').then(function(r){ return r.json(); }).then(function(j){
+      if (!j || !j.top) return;
+      el.innerHTML = j.top.length ? '<b>Mejores del mes:</b> ' + j.top.slice(0, 5).map(function(x, i){ return ['🥇', '🥈', '🥉', '4.º', '5.º'][i] + ' ' + esc(x.n) + ' · ' + x.pts; }).join(' &nbsp; ') : 'Todavía nadie jugó este mes: ¡sé el primero!';
+    }).catch(function(){});
+  }
+  // la partida es determinista (60 pasos por segundo, todo sale de una semilla que da el servidor): el celular manda solo dónde tuvo el dedo y el
+  // servidor repite la partida y cuenta él los puntos. Sin conexión o sin ser socio se juega igual, pero de práctica.
   function jugar(){
     var caja = document.getElementById('jg-caja'); if (!caja) return;
+    caja.innerHTML = '<p class="mini">Preparando tu partida…</p>';
+    var tk = (typeof token === 'string' ? token : '') || '';
+    var pedir = (!DEMO && tk) ? fetch(API_JUEGO + '/club/juego/inicio', {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({t: tk})}).then(function(r){ return r.json(); }).catch(function(){ return null; }) : Promise.resolve(null);
+    pedir.then(function(j){
+      var sid = j && j.ok ? j.sid : null, seed = (j && j.ok ? j.seed : Math.floor(Math.random() * 4294967296)) >>> 0;
+      arrancar(sid, seed, j && !j.ok && j.msg ? j.msg : (!j ? 'Sin conexión: esta partida es de práctica.' : ''));
+    });
+  }
+  function arrancar(sid, seed, aviso){
+    var caja = document.getElementById('jg-caja'); if (!caja) return;
     var id = (document.body.getAttribute('data-tema') || ''), T = TEMAS[id] || {pj: '🎅'}, pj = id ? T.pj : '🛒';
-    caja.innerHTML = '<div style="display:flex;justify-content:space-between;font-family:monospace;color:var(--neon);margin-bottom:6px"><span id="jg-pt">PUNTOS 0</span><span id="jg-vi">❤️❤️❤️</span></div>' +
+    caja.innerHTML = (aviso ? '<p class="mini" style="margin:0 0 6px">' + esc(aviso) + '</p>' : sid ? '<p class="mini" style="margin:0 0 6px">🏆 Esta partida cuenta para el ranking del mes.</p>' : '') +
+      '<div style="display:flex;justify-content:space-between;font-family:monospace;color:var(--neon);margin-bottom:6px"><span id="jg-pt">PUNTOS 0</span><span id="jg-vi">❤️❤️❤️</span></div>' +
       '<canvas id="jg-cv" style="width:100%;border:2px solid var(--acento);border-radius:8px;background:#05080a;touch-action:none;display:block"></canvas>';
     var cv = document.getElementById('jg-cv'), W = cv.width = 320, H = cv.height = 380, c = cv.getContext('2d');
-    var x = W / 2, pts = 0, vidas = 3, cosas = [], t0 = 0, last = 0, vivo = true, vel = 120;
-    function mover(ev){ var r = cv.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX); x = Math.max(24, Math.min(W - 24, (px - r.left) * W / r.width)); }
+    var STEP = 1 / 60, MAXP = 60 * 180, rnd = mulberry32(seed);
+    var xp = W / 2, x = W / 2, pts = 0, vidas = 3, cosas = [], t = 0, paso = 0, acc = 0, last = 0, vivo = true, xs = [];
+    function mover(ev){ var r = cv.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX); xp = Math.max(24, Math.min(W - 24, (px - r.left) * W / r.width)); }
     cv.addEventListener('pointermove', mover); cv.addEventListener('pointerdown', mover); cv.addEventListener('touchmove', function(e){ e.preventDefault(); mover(e); }, {passive: false});
+    function enviar(){
+      var u8 = new Uint8Array(xs.length * 2); xs.forEach(function(v, i){ u8[2 * i] = v & 255; u8[2 * i + 1] = v >> 8; });
+      var bin = ''; for (var i = 0; i < u8.length; i += 4096) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 4096));
+      return fetch(API_JUEGO + '/club/juego/fin', {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({sid: sid, log: btoa(bin)})}).then(function(r){ return r.json(); }).catch(function(){ return null; });
+    }
     function fin(){
       vivo = false; var rec = 0, nuevo = false; try { rec = +(localStorage.getItem('bakano_record') || 0); if (pts > rec) { rec = pts; nuevo = true; localStorage.setItem('bakano_record', pts); } } catch (e) {}
+      window.__ultima = {seed: seed, xs: xs.slice(), pts: pts};
       sonido(nuevo ? 'nivel' : 'error');
       var r = document.getElementById('jg-rec'); if (r) r.textContent = rec;
-      caja.innerHTML = '<div style="text-align:center;padding:14px 0"><div style="font-size:30px">' + (nuevo ? '🏆' : '🎮') + '</div><b style="color:var(--neon);font-family:monospace">' + (nuevo ? '¡NUEVO RÉCORD!' : 'FIN DEL JUEGO') + '</b><div class="mini">Hiciste <b>' + pts + '</b> puntos' + (nuevo ? '' : ' · récord ' + rec) + '</div><button type="button" class="cta" id="jg-btn" style="margin-top:10px">▶ OTRA VEZ</button></div>';
+      var linea = sid ? '<div class="mini" id="jg-res">Contando tu partida…</div>' : '';
+      caja.innerHTML = '<div style="text-align:center;padding:14px 0"><div style="font-size:30px">' + (nuevo ? '🏆' : '🎮') + '</div><b style="color:var(--neon);font-family:monospace">' + (nuevo ? '¡NUEVO RÉCORD!' : 'FIN DEL JUEGO') + '</b><div class="mini">Hiciste <b>' + pts + '</b> puntos' + (nuevo ? '' : ' · récord ' + rec) + '</div>' + linea +
+        '<button type="button" class="cta" id="jg-btn" style="margin-top:10px">▶ OTRA VEZ</button></div>';
+      if (sid) enviar().then(function(j){
+        var el = document.getElementById('jg-res'); if (!el) return;
+        el.innerHTML = j && j.ok ? '🏆 Tu mejor del mes: <b>' + j.mejor + '</b> · vas <b>' + j.puesto + '.º</b> de ' + j.de : esc((j && j.msg) || 'No pude registrar la partida en el ranking.');
+        var rk = document.getElementById('jg-rank'); if (rk) { rk.removeAttribute('data-ok'); cargarRankJuego(); }
+      });
+    }
+    function paso1(){
+      if (paso % 3 === 0) { x = Math.min(Math.max(Math.round(xp), 24), W - 24); xs.push(x); }
+      t += STEP; var vel = 120 + t * 4;
+      if (rnd() < STEP * (1.1 + t / 40)) { var q = rnd(), ox = 20 + rnd() * (W - 40); cosas.push({x: ox, y: -20, t: q < 0.22 ? 'b' : q < 0.34 ? 's' : 'g'}); }
+      var resto = [];
+      cosas.forEach(function(o){
+        o.y += vel * STEP;
+        if (o.y > H - 56 && o.y < H - 10 && Math.abs(o.x - x) < 34) {
+          if (o.t === 'b') { vidas--; sonido('error'); document.getElementById('jg-vi').textContent = vidas > 0 ? '❤️'.repeat(vidas) : '💔'; }
+          else { pts += o.t === 's' ? 5 : 1; sonido('moneda'); document.getElementById('jg-pt').textContent = 'PUNTOS ' + pts; }
+          return;
+        }
+        if (o.y < H + 20) resto.push(o);
+      });
+      cosas = resto; paso++;
     }
     function ciclo(ts){
       if (!vivo) return; if (!document.getElementById('jg-cv')) { vivo = false; return; }
-      var dt = Math.min(0.05, (ts - (last || ts)) / 1000); last = ts; t0 += dt; vel = 120 + t0 * 4;
-      if (Math.random() < dt * (1.1 + t0 / 40)) { var q = Math.random(); cosas.push({x: 20 + Math.random() * (W - 40), y: -20, t: q < 0.22 ? 'b' : q < 0.34 ? 's' : 'g'}); }
+      acc += Math.min(0.1, (ts - (last || ts)) / 1000); last = ts;
+      while (acc >= STEP && vivo) { acc -= STEP; paso1(); if (vidas <= 0 || paso >= MAXP) { fin(); return; } }
       c.clearRect(0, 0, W, H); c.font = '28px serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      cosas = cosas.filter(function(o){
-        o.y += vel * dt; c.fillText(o.t === 'b' ? '💣' : o.t === 's' ? '⭐' : '🎁', o.x, o.y);
-        if (o.y > H - 56 && o.y < H - 10 && Math.abs(o.x - x) < 34) {
-          if (o.t === 'b') { vidas--; sonido('error'); document.getElementById('jg-vi').textContent = vidas > 0 ? '❤️'.repeat(vidas) : '💔'; if (vidas <= 0) fin(); }
-          else { pts += o.t === 's' ? 5 : 1; sonido('moneda'); document.getElementById('jg-pt').textContent = 'PUNTOS ' + pts; }
-          return false;
-        }
-        return o.y < H + 20;
-      });
-      if (vivo) { c.font = '40px serif'; c.fillText(pj, x, H - 30); requestAnimationFrame(ciclo); }
+      cosas.forEach(function(o){ c.fillText(o.t === 'b' ? '💣' : o.t === 's' ? '⭐' : '🎁', o.x, o.y); });
+      c.font = '40px serif'; c.fillText(pj, x, H - 30); requestAnimationFrame(ciclo);
     }
     requestAnimationFrame(ciclo);
   }
