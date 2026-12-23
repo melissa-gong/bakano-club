@@ -8,6 +8,21 @@
 <title>Club Bakano · Mi tarjeta</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d1d1b'/%3E%3Cpath d='M50 14l10.6 21.5 23.7 3.4-17.1 16.7 4 23.6L50 68 28.8 79.2l4-23.6L15.7 38.9l23.7-3.4z' fill='%2376b82a'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231d1d1b'/%3E%3Cpath d='M50 14l10.6 21.5 23.7 3.4-17.1 16.7 4 23.6L50 68 28.8 79.2l4-23.6L15.7 38.9l23.7-3.4z' fill='%2376b82a'/%3E%3C/svg%3E">
+<script>/* Navidad verde: se apaga sola después del 6/1 */(function(){var N=new Date(),H=function(y,m,d){return new Date(y,m-1,d)},ad=function(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)},
+nth=function(y,m,w,n){var d=new Date(y,m-1,1);return new Date(y,m-1,1+(w-d.getDay()+7)%7+7*(n-1))},
+pas=function(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),t=h+l-7*m+114;return new Date(y,Math.floor(t/31)-1,t%31+1)},
+V={navidad:['#2a8a4d','#0f3d24','#06200f','#f5c542','#ffe08a',['\u2744\ufe0f','\u2744\ufe0f','\u2b50']],val:['#c2185b','#6a0f3c','#2b0618','#ff9eb5','#ffd1dc',['\u2764\ufe0f','\ud83d\udc95','\u2728']],
+ar:['#4aa3df','#1c5f99','#0b2f52','#ffd54a','#fff0a0',['\u2600\ufe0f','\ud83c\udde6\ud83c\uddf7','\u2b50']],co:['#2447b8','#12307f','#070f33','#ffd100','#ffe970',['\ud83c\udde8\ud83c\uddf4','\u2b50','\u2615']],
+madre:['#d65a9c','#7b2a6b','#2b0d2a','#ffc2e0','#ffe0f0',['\ud83c\udf38','\ud83d\udc90','\u2728']],padre:['#2f6fb0','#173e66','#0a1c30','#ffd27a','#ffe7b0',['\u2b50','\ud83d\udc54','\u2728']],
+nino:['#ff9f1c','#c2410c','#3a1304','#fff1a8','#ffffff',['\ud83c\udf88','\ud83c\udf89','\u2b50']],hall:['#5b2a86','#2d1248','#120620','#ff8a1f','#ffc27a',['\ud83e\udd87','\ud83c\udf83','\ud83e\udd87']],
+pas:['#3aa88f','#1d6b5a','#0a2d27','#ffe08a','#fff3c4',['\ud83d\udc30','\ud83e\udd5a','\ud83c\udf37']],bf:['#3a3a3a','#161616','#000000','#ffd400','#fff07a',['\ud83c\udff7\ufe0f','\u2b50','\ud83d\udecd\ufe0f']]};
+function ev(y){var s7=function(d){return [ad(d,-7),d]},mad=nth(y,5,0,2),pad=nth(y,6,0,3),nin=nth(y,8,0,3),ami=nth(y,9,6,3),mar=nth(y,10,0,3),bf=ad(nth(y,11,4,4),1),pa=pas(y);
+return [['navidad',H(y,12,1),H(y+1,1,6)],['val',H(y,2,8),H(y,2,14)],['ar',H(y,3,28),H(y,4,2)],['pas',ad(pa,-3),pa],['madre'].concat(s7(mad)),['ar',H(y,5,20),H(y,5,25)],['padre'].concat(s7(pad)),['ar',H(y,6,15),H(y,6,20)],['ar',H(y,7,4),H(y,7,9)],['co',H(y,7,14),H(y,7,20)],['co',H(y,8,2),H(y,8,7)],['nino'].concat(s7(nin)),['val'].concat(s7(ami)),['madre'].concat(s7(mar)),['hall',H(y,10,20),H(y,11,1)],['bf',ad(bf,-3),ad(bf,3)]]}
+var t0=H(N.getFullYear(),N.getMonth()+1,N.getDate()),id=null,y=N.getFullYear();
+[y,y-1].forEach(function(a){if(id)return;ev(a).forEach(function(e){if(!id&&t0>=e[1]&&t0<=e[2])id=e[0]})});
+var q=location.search.match(/[?&]tema=(\w+)/);if(q&&V[q[1]])id=q[1];if(q&&q[1]==='no')id=null;
+if(!id)return;var T=V[id],h=document.documentElement,s=h.style;h.setAttribute('data-nav',id);
+s.setProperty('--n1',T[0]);s.setProperty('--n2',T[1]);s.setProperty('--n3',T[2]);s.setProperty('--na',T[3]);s.setProperty('--na2',T[4]);window.__NAV={id:id,deco:T[5]}})();</script>
 <style>
   :root{
     --negro:#1d1d1b; --acento:#76b82a; --acento2:#9bd655;
@@ -247,6 +262,19 @@
   .reg{margin-top:10px; padding:10px 12px; border:2px dashed var(--neon); border-radius:6px; background:rgba(255,255,255,.04); font-size:14px; line-height:1.45}
   .reg .v{font:800 12px var(--mono); color:var(--neon); margin-top:4px}
   @media (prefers-reduced-motion:reduce){.tarjeta::after,.estrellas .nueva{animation:none}.barra i{transition:none}.parpadea,.alta button,.rk-pod .p1 .med,.nivelup,.fx span,.pasa,.moneda .giro{animation:none}.fx,.pasa{display:none}}
+
+  /* ---------- Navidad verde (hasta el 6/1): degradé verde, tarjetas de vidrio redondeadas y dorado ---------- */
+  html[data-nav] body{background:radial-gradient(130% 62% at 50% 0%,var(--n1) 0%,var(--n2) 46%,var(--n3) 100%) fixed; background-color:var(--n3)}
+  html[data-nav]{--neon:var(--na2); --acento:var(--na); --acento2:var(--na2); --negro:var(--n2); --fondo:var(--n3); --linea:rgba(255,255,255,.2)}
+  html[data-nav] .marca{color:var(--na2)}
+  html[data-nav] .tarjeta{background:linear-gradient(150deg,var(--n1) 0%,var(--n2) 58%,var(--n3) 100%); border:1px solid rgba(245,197,66,.75); border-radius:28px;
+    box-shadow:0 20px 44px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.28)}
+  html[data-nav] .tarjeta::before{background:radial-gradient(circle,rgba(245,197,66,.3),transparent 65%)}
+  html[data-nav] .caja,html[data-nav] .como,html[data-nav] .mensaje,html[data-nav] .rk-pod,html[data-nav] .rk-premios,html[data-nav] .regalo,html[data-nav] .canjes,html[data-nav] .carta{
+    background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05)); border:1px solid rgba(255,255,255,.2); border-radius:22px;
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px)}
+  html[data-nav] .cta,html[data-nav] .start{background:linear-gradient(180deg,var(--na2),var(--na)); color:#1a1200; border-radius:999px; border:0; font-weight:800}
+  html[data-nav] input,html[data-nav] select{border-radius:16px}
 </style>
 </head>
 <body>
