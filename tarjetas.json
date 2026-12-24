@@ -1,12 +1,12 @@
 {
- "actualizado": "2026-12-24T04:33-03:00",
+ "actualizado": "2026-11-21T20:00-03:00",
  "ranking": {
-  "mes": "2026-12",
-  "cierra": "2026-12-31",
+  "mes": "2026-11",
+  "cierra": "2026-11-30",
   "top": [],
   "pos": {},
   "prev": {
-   "mes": "2026-11",
+   "mes": "2026-10",
    "top": []
   },
   "premios": [
@@ -17,10 +17,10 @@
   "min": 300
  },
  "tema": {
-  "id": "navidad",
-  "n": "Navidad",
-  "pj": "🎅",
-  "txt": "¡Pasó Papá Noel y te dejó un regalito!"
+  "id": "general",
+  "n": "Club Bakano",
+  "pj": "🎁",
+  "txt": "¡Tenés un regalito del club!"
  },
  "reglas": {
   "estrellas": 5,
@@ -90,8 +90,8 @@
    "ahm": 0,
    "sd": 5960,
    "bk": 30,
-   "desde": "2026-12-12",
-   "hasta": "2027-01-11"
+   "desde": "2026-11-09",
+   "hasta": "2026-12-09"
   },
   "511e5ba091e5273190b2": {
    "n": "Tarjeta Black de muestra",
@@ -104,9 +104,9 @@
    "ahm": 12480,
    "sd": 12480,
    "bk": 340,
-   "desde": "2026-12-12",
-   "hasta": "2027-01-11",
-   "bh": "2027-02-10"
+   "desde": "2026-11-09",
+   "hasta": "2026-12-09",
+   "bh": "2027-01-08"
   }
  }
 }
