@@ -15,9 +15,10 @@ V={navidad:['#2a8a4d','#0f3d24','#06200f','#f5c542','#ffe08a',['snow','snow','st
 ar:['#4aa3df','#1c5f99','#0b2f52','#ffd54a','#fff0a0',['sun','star','snow']],co:['#2447b8','#12307f','#070f33','#ffd100','#ffe970',['star','flower','star']],
 madre:['#d65a9c','#7b2a6b','#2b0d2a','#ffc2e0','#ffe0f0',['flower','heart','flower']],padre:['#2f6fb0','#173e66','#0a1c30','#ffd27a','#ffe7b0',['star','tag','star']],
 nino:['#ff9f1c','#c2410c','#3a1304','#fff1a8','#ffffff',['balloon','confetti','star']],hall:['#5b2a86','#2d1248','#120620','#ff8a1f','#ffc27a',['bat','pumpkin','bat']],
+anio:['#d4af37','#6b5a14','#1a1505','#fff1a8','#ffffff',['star','confetti','balloon']],reyes:['#7a3fb5','#3d1b66','#160a2b','#ffd54a','#fff0a0',['star','sun','star']],mundial:['#4aa3df','#1c5f99','#0b2f52','#ffd54a','#ffffff',['ball','star','ball']],
 pas:['#3aa88f','#1d6b5a','#0a2d27','#ffe08a','#fff3c4',['egg','flower','egg']],bf:['#3a3a3a','#161616','#000000','#ffd400','#fff07a',['tag','star','tag']]};
 function ev(y){var s7=function(d){return [ad(d,-7),d]},mad=nth(y,5,0,2),pad=nth(y,6,0,3),nin=nth(y,8,0,3),ami=nth(y,9,6,3),mar=nth(y,10,0,3),bf=ad(nth(y,11,4,4),1),pa=pas(y);
-return [['navidad',H(y,12,1),H(y+1,1,6)],['val',H(y,2,8),H(y,2,14)],['ar',H(y,3,28),H(y,4,2)],['pas',ad(pa,-3),pa],['madre'].concat(s7(mad)),['ar',H(y,5,20),H(y,5,25)],['padre'].concat(s7(pad)),['ar',H(y,6,15),H(y,6,20)],['ar',H(y,7,4),H(y,7,9)],['co',H(y,7,14),H(y,7,20)],['co',H(y,8,2),H(y,8,7)],['nino'].concat(s7(nin)),['val'].concat(s7(ami)),['madre'].concat(s7(mar)),['hall',H(y,10,20),H(y,11,1)],['bf',ad(bf,-3),ad(bf,3)]]}
+return (y==2026?[['mundial',H(2026,6,11),H(2026,7,19)]]:[]).concat([['navidad',H(y,12,1),H(y,12,25)],['anio',H(y,12,26),H(y+1,1,1)],['reyes',H(y+1,1,2),H(y+1,1,6)],['val',H(y,2,8),H(y,2,14)],['ar',H(y,3,28),H(y,4,2)],['pas',ad(pa,-3),pa],['madre'].concat(s7(mad)),['ar',H(y,5,20),H(y,5,25)],['padre'].concat(s7(pad)),['ar',H(y,6,15),H(y,6,20)],['ar',H(y,7,4),H(y,7,9)],['co',H(y,7,14),H(y,7,20)],['co',H(y,8,2),H(y,8,7)],['nino'].concat(s7(nin)),['val'].concat(s7(ami)),['madre'].concat(s7(mar)),['hall',H(y,10,20),H(y,11,1)],['bf',ad(bf,-3),ad(bf,3)]])}
 var t0=H(N.getFullYear(),N.getMonth()+1,N.getDate()),id=null,y=N.getFullYear();
 [y,y-1].forEach(function(a){if(id)return;ev(a).forEach(function(e){if(!id&&t0>=e[1]&&t0<=e[2])id=e[0]})});
 var q=location.search.match(/[?&]tema=(\w+)/);if(q&&V[q[1]])id=q[1];if(q&&q[1]==='no')id=null;
@@ -334,6 +335,30 @@ var mx=function(c,k,b){var r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),1
   @media (prefers-reduced-motion:reduce){html[data-nav] .tarjeta{animation:none}}
 #nvx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}#nvx i{position:absolute;top:-34px;font-style:normal;line-height:0;animation:nvc linear infinite;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}@keyframes nvc{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(55vh) translateX(14px) rotate(180deg)}100%{transform:translateY(112vh) translateX(-8px) rotate(360deg)}}
 #guir{position:fixed;left:0;top:0;right:0;height:46px;pointer-events:none;z-index:3;overflow:hidden}#guir svg{display:block}.lz{animation:lzp 2.4s ease-in-out infinite;transform-box:fill-box}@keyframes lzp{0%,100%{opacity:1;filter:drop-shadow(0 0 4px currentColor)}50%{opacity:.55}}
+
+  .serp{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:75}
+  .serp svg{position:absolute; top:-210px; width:18px; height:200px; overflow:visible; filter:drop-shadow(0 2px 2px rgba(0,0,0,.4)); animation:serpCae var(--d) ease-in var(--r) both}
+  .serp path{stroke-dasharray:440; stroke-dashoffset:440; animation:serpDes .9s ease-out var(--r) forwards}
+  @keyframes serpCae{from{transform:translateY(0) rotate(0)}to{transform:translateY(125vh) rotate(var(--rot))}}
+  @keyframes serpDes{to{stroke-dashoffset:0}}
+  .casa{position:fixed; left:50%; bottom:0; width:min(68vw,260px); margin-left:calc(min(68vw,260px) / -2); z-index:60; pointer-events:none; transform:translateY(105%); transition:transform 1s cubic-bezier(.2,1.25,.4,1)}
+  .casa.sube{transform:none} .casa.baja{transform:translateY(105%); transition:transform .9s ease-in}
+  .casa svg{display:block; width:100%; overflow:visible; filter:drop-shadow(0 -4px 18px rgba(140,80,220,.45))}
+  .casa .pto{transform-box:fill-box; transform-origin:0 50%; transition:transform 1.1s ease-in-out}
+  .casa.abre .pto{transform:scaleX(.1)} .casa .dentro{opacity:.15; transition:opacity .6s} .casa.abre .dentro{opacity:1}
+  .casa.abre svg{filter:drop-shadow(0 0 26px rgba(120,255,60,.65))}
+  .casa .vnt{animation:vnt 1.7s ease-in-out infinite alternate} @keyframes vnt{from{opacity:.65}to{opacity:1}}
+  .murci{position:fixed; z-index:78; font-size:26px; pointer-events:none; transform:translate(-50%,0); animation:murci 2.4s ease-out forwards}
+  @keyframes murci{0%{opacity:0; transform:translate(-50%,0) scale(.4)}15%{opacity:1}100%{opacity:0; transform:translate(calc(-50% + var(--dx)),-60vh) scale(1.3) rotate(25deg)}}
+  .gol{position:fixed; left:50%; bottom:80px; width:min(72vw,260px); margin-left:calc(min(72vw,260px) / -2); z-index:60; pointer-events:none; opacity:0; transition:opacity .4s}
+  .gol.on{opacity:1} .gol svg{display:block; width:100%; overflow:visible; filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+  .gol .red{transform-box:fill-box; transform-origin:50% 0} .gol.golazo .red{animation:redBulto .7s ease-out}
+  @keyframes redBulto{0%{transform:scale(1)}30%{transform:scale(1.07,1.2)}60%{transform:scale(.98,.95)}100%{transform:scale(1)}}
+  .pelota{position:fixed; left:-70px; bottom:24px; width:54px; z-index:62; pointer-events:none; opacity:0; animation:patea 1.2s cubic-bezier(.3,.15,.55,1) .5s both}
+  .pelota svg{display:block; width:100%; filter:drop-shadow(0 4px 3px rgba(0,0,0,.5))}
+  @keyframes patea{0%{opacity:1; transform:translate(0,0) rotate(0) scale(1.2)}55%{opacity:1; transform:translate(28vw,-34vh) rotate(380deg) scale(.95)}100%{opacity:1; transform:translate(calc(50vw + 70px),-150px) rotate(760deg) scale(.55)}}
+  .grito{position:fixed; left:50%; top:32%; z-index:90; pointer-events:none; white-space:nowrap; font:900 min(19vw,86px)/1 system-ui,sans-serif; color:#fff; text-shadow:0 0 20px #4aa3df,0 5px 0 #1c5f99,0 0 3px #000; transform:translate(-50%,-50%) scale(0); animation:grito 2.2s ease-out forwards}
+  @keyframes grito{0%{transform:translate(-50%,-50%) scale(0) rotate(-6deg)}18%{transform:translate(-50%,-50%) scale(1.25) rotate(-3deg)}32%{transform:translate(-50%,-50%) scale(1) rotate(2deg)}80%{opacity:1}100%{opacity:0; transform:translate(-50%,-70%) scale(1.15)}}
 html[data-nav] body{padding-top:18px}</style>
 </head>
 <body>
@@ -488,9 +513,10 @@ var reyes='<svg viewBox="0 0 330 150" xmlns="http://www.w3.org/2000/svg"><defs><
 var momia='<svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c9484"/><stop offset=".45" stop-color="#f3ecd8"/><stop offset="1" stop-color="#8a8272"/></linearGradient></defs><ellipse cx="60" cy="164" rx="34" ry="5" fill="#000" opacity=".35"/><g fill="url(#vd)" stroke="#6b6354" stroke-width="1"><rect x="38" y="84" width="44" height="64" rx="14"/><rect x="40" y="140" width="16" height="22" rx="6"/><rect x="64" y="140" width="16" height="22" rx="6"/><rect x="20" y="84" width="20" height="14" rx="7" transform="rotate(-8 30 90)"/><rect x="80" y="84" width="20" height="14" rx="7" transform="rotate(8 90 90)"/><circle cx="60" cy="52" r="30"/></g><g stroke="#8a8272" stroke-width="2" opacity=".8" fill="none"><path d="M32 44 L88 36M31 56 L89 50M36 70 L84 66M40 92 L80 88M40 106 L80 102M40 120 L80 116M40 134 L80 130"/></g><rect x="36" y="42" width="48" height="14" rx="6" fill="#1a1308"/><circle cx="48" cy="49" r="5" fill="#fff"/><circle cx="72" cy="49" r="5" fill="#fff"/><circle cx="49" cy="50" r="2.4" fill="#d4141c"/><circle cx="71" cy="50" r="2.4" fill="#d4141c"/></svg>';
 return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#8d1117','gr'),gift:gift}})();
 
-    ART.regaloAbre = function(){
+    ART.regaloAbre = function(pal){
+    pal = pal || ['#ff6a58','#b3121a','#5b070c','#ff8a78','#e0242c','#fff3b0','#c98a14'];
     var G = function(n, a, b){ return '<linearGradient id="' + n + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>'; };
-    var defs = '<defs>' + G('rl', '#ff6a58', '#b3121a') + G('rr', '#b3121a', '#5b070c') + G('rt', '#ff8a78', '#e0242c') + G('ro', '#fff3b0', '#c98a14') + G('ri', '#2a0a04', '#120300') +
+    var defs = '<defs>' + G('rl', pal[0], pal[1]) + G('rr', pal[1], pal[2]) + G('rt', pal[3], pal[4]) + G('ro', pal[5], pal[6]) + G('ri', '#2a0a04', '#120300') +
       '<radialGradient id="rz" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c0"/><stop offset=".5" stop-color="#ffd34a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb000" stop-opacity="0"/></radialGradient></defs>';
     var base = '<g class="cuerpo"><polygon points="12,50 50,66 50,104 12,88" fill="url(#rl)"/><polygon points="50,66 88,50 88,88 50,104" fill="url(#rr)"/>' +
       '<polygon points="50,34 88,50 50,66 12,50" fill="url(#ri)"/><ellipse class="luzin" cx="50" cy="50" rx="30" ry="9" fill="url(#rz)"/>' +
@@ -508,28 +534,107 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
     '<path d="M42 7C30 24 26 42 30 58M80 4v54M118 7c12 17 16 35 12 51" stroke="#fff" stroke-opacity=".85" stroke-width="7" fill="none"/>' +
     '<path d="M18 22Q40 8 70 8" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>' +
     '<g stroke="#ece2c6" stroke-width="1.4"><path d="M8 58L74 108M34 58L74 108M80 58V108M126 58L86 108M152 58L86 108"/></g></svg>';
-  var TEMAS = {navidad: {pj: '🎅', carro: ART.trineo, caen: ['❄️', '❄️', '⭐'], nom: 'Papá Noel', msg: '¡Pasó Papá Noel y te dejó un regalito!', abajo: false},
-               reyes: {pj: '👑', carro: ART.reyes, caen: ['✨', '⭐', '✨'], nom: 'los Reyes Magos', msg: '¡Pasaron los Reyes Magos y te dejaron un regalito!', abajo: false},
-               halloween: {pj: '🧟', carro: ART.momia, caen: ['🦇', '🎃', '🦇'], nom: 'la momia', msg: '¡La momia pasó y te dejó un regalito!', abajo: true}};
+  var PAL = {gen: ['#9bd655','#4f8a1a','#244a0a','#b8e87a','#76b82a','#fff3b0','#c98a14'], navidad: ['#ff6a58','#b3121a','#5b070c','#ff8a78','#e0242c','#fff3b0','#c98a14'],
+    reyes: ['#a66bd8','#6a2fa3','#33135a','#c08df0','#8b3fd6','#fff3b0','#c98a14'], anio: ['#4a4a4a','#1a1a1a','#000000','#666666','#2a2a2a','#fff3b0','#d4af37'],
+    hall: ['#8a4fd0','#4b1f86','#210a3f','#a66bf0','#5b2a86','#ffc27a','#ff8a1f'], ar: ['#a9cdee','#4a8bc6','#245a8e','#cfe5f7','#75aadb','#ffffff','#ffd54a'],
+    mundial: ['#a9cdee','#4a8bc6','#245a8e','#cfe5f7','#75aadb','#ffffff','#ffd54a'], co: ['#ffe34d','#e0b400','#9a7700','#fff08a','#ffd100','#3a66d8','#1d3f9e'],
+    madre: ['#ff9ac8','#d65a9c','#8a2d63','#ffc2e0','#ff7fb7','#ffffff','#e8c3d6'], padre: ['#5a9bd8','#2f6fb0','#173e66','#8dc0ee','#4688c8','#ffe7b0','#d9a441'],
+    nino: ['#ffb347','#ff7a00','#a34700','#ffd08a','#ff9f1c','#8fd3ff','#2a9df4'], val: ['#ff7aa5','#d81b60','#8a0f3c','#ffa6c4','#f0386f','#ffffff','#ffd1dc'],
+    pas: ['#8fe0c5','#3aa88f','#1d6b5a','#b8f0de','#58c9ac','#fff3b0','#f5c542'], bf: ['#4a4a4a','#1a1a1a','#000000','#666666','#2a2a2a','#ffe55c','#ffd400']};
+  var CONF = {ar: ['#75aadb','#ffffff','#f6b40e'], mundial: ['#75aadb','#ffffff','#ffd54a'], co: ['#ffd100','#1d3f9e','#d1142a'], madre: ['#ff7fb7','#ffc2e0','#fff','#ffd34a'], hall: ['#8b3fd6','#ff8a1f','#7cff4d'], anio: ['#d4af37','#fff3b0','#fff'], val: ['#ff4d7d','#ffa6c4','#fff']};
+  // paracaídas del color de cada época
+  ART.paracaDe = function(a, b, dark, raya){ return ART.paraca.split('#ff6a58').join(a).split('#b3121a').join(b).split('#6b080d').join(dark).split('stroke="#fff" stroke-opacity=".85"').join('stroke="' + raya + '" stroke-opacity=".85"'); };
+  ART.flor = function(cx, cy, r, col, cen){ var o = '<g transform="translate(' + cx + ' ' + cy + ')">'; for (var k = 0; k < 5; k++) { var a = k * 72 * Math.PI / 180; o += '<circle cx="' + (Math.sin(a) * r * .62).toFixed(1) + '" cy="' + (-Math.cos(a) * r * .62).toFixed(1) + '" r="' + (r * .5).toFixed(1) + '" fill="' + col + '" stroke="rgba(0,0,0,.25)" stroke-width=".7"/>'; } return o + '<circle r="' + (r * .3).toFixed(1) + '" fill="' + (cen || '#ffd34a') + '"/></g>'; };
+  var FC = ['#ff5d9e', '#ffd34a', '#ff8ad8', '#ffffff', '#ff7a45'];
+  // copa de flores (Día de la Madre): un ramo que baja llevando el regalo
+  ART.ramoCopa = (function(){ var o = '<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><g stroke="#e9d5e0" stroke-width="1.3"><path d="M40 60L78 108M80 62V108M120 60L82 108"/></g><g fill="#3f9a3f" stroke="#216321" stroke-width=".8"><ellipse cx="32" cy="58" rx="16" ry="6" transform="rotate(-25 32 58)"/><ellipse cx="128" cy="58" rx="16" ry="6" transform="rotate(25 128 58)"/><ellipse cx="80" cy="64" rx="18" ry="6"/></g>';
+    [[80,20,17],[52,30,15],[108,30,15],[30,46,13],[130,46,13],[66,48,14],[94,48,14],[80,40,13],[46,50,11],[114,50,11]].forEach(function(f, i){ o += ART.flor(f[0], f[1], f[2], FC[i % FC.length]); });
+    return o + '</svg>'; })();
+  // copa de globos (Día del Niño)
+  ART.globos = (function(){ var cs = ['#ff4d6d','#ffd54a','#2a9df4','#5ad06a','#ff9f1c','#b36bff'], pos = [[30,36],[58,22],[86,16],[114,24],[134,44],[80,48]], o = '<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><g stroke="#ece2c6" stroke-width="1.2">';
+    pos.forEach(function(q){ o += '<path d="M' + q[0] + ' ' + (q[1] + 26) + 'L80 108"/>'; }); o += '</g>';
+    pos.forEach(function(q, i){ o += '<ellipse cx="' + q[0] + '" cy="' + q[1] + '" rx="19" ry="25" fill="' + cs[i] + '" stroke="rgba(0,0,0,.3)" stroke-width="1.2"/><ellipse cx="' + (q[0] - 6) + '" cy="' + (q[1] - 9) + '" rx="4.5" ry="8" fill="#fff" fill-opacity=".5" transform="rotate(20 ' + (q[0] - 6) + ' ' + (q[1] - 9) + ')"/><path d="M' + (q[0] - 3) + ' ' + (q[1] + 25) + 'h6l-3 5z" fill="' + cs[i] + '"/>'; });
+    return o + '</svg>'; })();
+  // tres ramos de flores que cruzan (Día de la Madre)
+  ART.ramos = (function(){ var o = '<svg viewBox="0 0 330 150" xmlns="http://www.w3.org/2000/svg">';
+    [0, 110, 220].forEach(function(x, k){ o += '<g transform="translate(' + x + ' 0)"><path d="M55 148L22 78Q55 58 88 78Z" fill="#ffd9ec" stroke="#d65a9c" stroke-width="2"/><path d="M55 148L38 84M55 148L55 72M55 148L72 84" stroke="#d65a9c" stroke-width="1.4" opacity=".6"/>';
+      o += '<g fill="#3f9a3f" stroke="#216321" stroke-width=".8"><ellipse cx="30" cy="70" rx="14" ry="5" transform="rotate(-30 30 70)"/><ellipse cx="80" cy="70" rx="14" ry="5" transform="rotate(30 80 70)"/></g>';
+      [[55,38,17],[32,52,14],[78,52,14],[44,68,12],[67,68,12],[55,58,11]].forEach(function(f, i){ o += ART.flor(f[0], f[1], f[2], FC[(i + k) % FC.length]); });
+      o += '<path d="M55 84l-14-8q-8 4 0 12zM55 84l14-8q8 4 0 12z" fill="#ff5d9e" stroke="#a02060" stroke-width="1"/><circle cx="55" cy="84" r="4.5" fill="#ff5d9e" stroke="#a02060" stroke-width="1"/></g>'; });
+    return o + '</svg>'; })();
+  // casa embrujada (Halloween): la puerta se abre sola y sale el regalo
+  ART.casa = '<svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="hlu"><stop offset="0" stop-color="#fff7c2"/><stop offset="1" stop-color="#f2d35a"/></radialGradient><linearGradient id="hpa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2352"/><stop offset="1" stop-color="#150a22"/></linearGradient><radialGradient id="hde"><stop offset="0" stop-color="#e4ff8a"/><stop offset="1" stop-color="#3fae1c"/></radialGradient></defs>' +
+    '<circle cx="214" cy="40" r="24" fill="url(#hlu)"/><g class="hc"><polygon points="50,150 50,70 82,32 114,70 114,150" fill="#241338" stroke="#0a0412" stroke-width="2"/><polygon points="26,152 26,300 234,300 234,152 130,92" fill="url(#hpa)" stroke="#0a0412" stroke-width="2"/><polyline points="20,156 130,86 240,156" stroke="#5b3a7e" stroke-width="7" fill="none" stroke-linejoin="round"/>' +
+    '<rect x="68" y="86" width="28" height="34" rx="14" fill="#ffd34a" class="vnt"/><path d="M82 86v34M68 103h28" stroke="#3a2352" stroke-width="2"/><rect x="40" y="176" width="34" height="44" fill="#ffb02e" class="vnt"/><path d="M57 176v44M40 198h34" stroke="#3a2352" stroke-width="2.4"/><rect x="186" y="176" width="34" height="44" fill="#ffb02e" class="vnt"/><path d="M203 176v44M186 198h34" stroke="#3a2352" stroke-width="2.4"/>' +
+    '<path d="M104 300V242a26 26 0 0 1 52 0V300z" fill="url(#hde)" class="dentro"/><g class="pto"><path d="M104 300V242a26 26 0 0 1 52 0V300z" fill="#6b3f1d" stroke="#2a1608" stroke-width="2"/><path d="M130 216V300M108 262h44M107 284h46" stroke="#2a1608" stroke-width="2" opacity=".7"/><circle cx="146" cy="270" r="3.2" fill="#f2c14e"/></g></g>' +
+    '<rect x="203" y="276" width="7" height="24" fill="#4b2d14"/><g transform="rotate(-4 210 252)"><rect x="168" y="232" width="86" height="46" rx="5" fill="#8b5a2b" stroke="#3b2210" stroke-width="2"/><text x="211" y="251" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#ffe9b0">¡ENTRÁ SI</text><text x="211" y="268" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#ffe9b0">TE ANIMÁS!</text></g>' +
+    '<text x="22" y="298" font-size="26">🎃</text><text x="232" y="298" font-size="22">🦇</text></svg>';
+  // arco de fútbol con red (Mundial / partidos importantes)
+  ART.arco = '<svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="redg" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 0H13M0 0V13" stroke="#fff" stroke-opacity=".6" stroke-width="1"/></pattern></defs><ellipse cx="130" cy="146" rx="128" ry="5" fill="#000" opacity=".35"/><g class="red"><rect x="14" y="14" width="232" height="130" fill="url(#redg)"/></g><path d="M10 146V12H250V146" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  ART.pelota = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" fill="#fff" stroke="#222" stroke-width="1"/><polygon points="12,7 16,10 14.5,15 9.5,15 8,10" fill="#222"/><path d="M12 7V1.5M16 10l5-1.6M14.5 15l3.3 4M9.5 15l-3.3 4M8 10L3 8.4" stroke="#222" stroke-width="1.1" fill="none"/></svg>';
+
+  var TEMAS = {navidad: {pj: '🎅', carro: ART.trineo, caen: ['❄️', '❄️', '⭐'], nom: 'Papá Noel', msg: '¡Pasó Papá Noel y te dejó un regalito!', abajo: false, cls: 1},
+               reyes: {pj: '👑', carro: ART.reyes, caen: ['✨', '⭐', '✨'], nom: 'los Reyes Magos', msg: '¡Pasaron los Reyes Magos y te dejaron un regalito!', abajo: false, cls: 1},
+               hall: {pj: '🧟', caen: ['🦇', '🎃', '🦇'], nom: 'la casa embrujada', msg: '¡De la casa embrujada salió un regalito para vos!', modo: 'casa', cls: 1},
+               anio: {pj: '🎆', caen: ['✨', '🎊', '⭐'], nom: 'el Año Nuevo', msg: '¡Feliz Año Nuevo! Te dejamos un regalito', modo: 'fuegos'},
+               ar: {pj: '🇦🇷', caen: ['⭐', '☀️', '⭐'], nom: 'la patria', msg: '¡Viva la patria! Te dejamos un regalito', modo: 'serp', cols: ['#75aadb', '#ffffff', '#f6b40e', '#75aadb', '#ffffff']},
+               co: {pj: '🇨🇴', caen: ['⭐', '🌺', '⭐'], nom: 'Colombia', msg: '¡Viva Colombia! Te dejamos un regalito', modo: 'serp', cols: ['#ffd100', '#1d3f9e', '#d1142a', '#ffd100']},
+               mundial: {pj: '⚽', caen: ['⚽', '⭐', '⚽'], nom: 'el Mundial', msg: '¡GOOOL! Con el Mundial te dejamos un regalito', modo: 'gol'},
+               madre: {pj: '💐', carro: ART.ramos, caen: ['🌷', '🌸', '💐'], nom: 'el Día de la Madre', msg: '¡Feliz Día de la Madre! Te dejamos un regalito', abajo: false, copa: 'ramo'},
+               padre: {pj: '👔', caen: ['⭐', '🏆', '⭐'], nom: 'el Día del Padre', msg: '¡Feliz Día del Padre! Te dejamos un regalito'},
+               nino: {pj: '🎈', caen: ['🎈', '🎉', '⭐'], nom: 'el Día del Niño', msg: '¡Feliz Día del Niño! Te dejamos un regalito', copa: 'globos'},
+               val: {pj: '💘', caen: ['💖', '💘', '💖'], nom: 'San Valentín', msg: '¡Feliz San Valentín! Te dejamos un regalito'},
+               pas: {pj: '🐰', caen: ['🥚', '🌷', '🥚'], nom: 'las Pascuas', msg: '¡Felices Pascuas! Te dejamos un regalito'},
+               bf: {pj: '🏷️', caen: ['🏷️', '💥', '⭐'], nom: 'el Black Friday', msg: '¡Black Friday en el club! Te dejamos un regalito'}};
+  // qué época es: la del color de la página (ya calculada por fecha); si no hay, la del servidor
+  function kitId(data){ var nav = document.documentElement.getAttribute('data-nav'); if (nav && TEMAS[nav]) return nav; var sv = data && data.tema && data.tema.id; if (sv === 'halloween') return 'hall'; return TEMAS[sv] ? sv : ''; }
   function aplicarTema(data){
-    var id = data && data.tema && data.tema.id, T = TEMAS[id]; if (!T || document.body.getAttribute('data-tema')) return;
-    document.body.setAttribute('data-tema', id); document.body.classList.add('tema-' + id);
+    var id = kitId(data), T = TEMAS[id]; if (!T || document.body.getAttribute('data-tema')) return;
+    document.body.setAttribute('data-tema', id); if (T.cls) document.body.classList.add('tema-' + (id === 'hall' ? 'halloween' : id));
     var fx = document.createElement('div'); fx.className = 'fx';
     for (var i = 0; i < 14; i++) { var sp = document.createElement('span'); sp.textContent = T.caen[i % T.caen.length]; sp.style.left = (i * 7.3 + 2) + '%'; sp.style.animationDuration = (7 + (i % 5) * 2) + 's'; sp.style.animationDelay = (-i * 1.3) + 's'; sp.style.fontSize = (12 + (i % 4) * 5) + 'px'; fx.appendChild(sp); }
     document.body.appendChild(fx);
   }
   function abierto(id){ if (DEMO) return false; try { return localStorage.getItem('bakano_abierto_' + id) === '1'; } catch (e) { return false; } }
   function pasaElPersonaje(id, hayRegalo, ids){
-    var T = TEMAS[id];
-    if (!T) { if (hayRegalo && ids && ids.length) soltarRegalo(ids, null); return; }
+    var T = TEMAS[id], dar = function(r, ms, op){ if (hayRegalo && ids && ids.length) setTimeout(function(){ soltarRegalo(ids, r, id, op); }, ms); };
+    if (!T) { dar(null, 0); return; }
+    if (T.modo === 'casa') { casaEmbrujada(ids, hayRegalo, id); return; }
+    if (T.modo === 'gol') { golazo(ids, hayRegalo, id); return; }
+    if (T.modo === 'serp') { serpentinas(T.cols); dar(null, 1500); return; }
+    if (T.modo === 'fuegos') { [[.25, .3], [.7, .22], [.5, .4], [.15, .5], [.85, .45]].forEach(function(q, i){ setTimeout(function(){ fuegos(innerWidth * q[0], innerHeight * q[1]); }, 300 + i * 420); }); dar(null, 2300); return; }
+    if (!T.carro) { dar(null, 600); return; }
     var p = document.createElement('div'); p.className = 'pasa' + (T.abajo ? ' abajo' : ''); p.innerHTML = T.carro; document.body.appendChild(p);
     setTimeout(function(){ p.remove(); }, 7200);
     if (!hayRegalo || !ids || !ids.length) return;
-    setTimeout(function(){ soltarRegalo(ids, p.getBoundingClientRect()); }, 3300);   // a mitad de camino se le cae el regalo
+    setTimeout(function(){ soltarRegalo(ids, p.getBoundingClientRect(), id); }, 3300);   // a mitad de camino se le cae el regalo
+  }
+  function serpentinas(cols){
+    var w = document.createElement('div'); w.className = 'serp'; document.body.appendChild(w);
+    for (var i = 0; i < 46; i++) {
+      var c = cols[i % cols.length], d = 2.6 + Math.random() * 2.2, r = Math.random() * .9, x = Math.random() * 100;
+      w.insertAdjacentHTML('beforeend', '<svg style="left:' + x + '%;--d:' + d.toFixed(2) + 's;--r:' + r.toFixed(2) + 's;--rot:' + ((Math.random() * 120 - 60) | 0) + 'deg" viewBox="0 0 16 200"><path d="M8 0q12 16 0 32t0 32t0 32t0 32t0 32t0 32" fill="none" stroke="' + c + '" stroke-width="5" stroke-linecap="round"' + (c === '#ffffff' ? ' stroke-opacity=".95"' : '') + '/></svg>');
+    }
+    sonido('fuego'); setTimeout(function(){ w.remove(); }, 6500);
+  }
+  function casaEmbrujada(ids, hay, id){
+    var c = document.createElement('div'); c.className = 'casa'; c.innerHTML = ART.casa; document.body.appendChild(c);
+    setTimeout(function(){ c.classList.add('sube'); }, 60);
+    setTimeout(function(){ c.classList.add('abre'); sonido('regalo'); for (var i = 0; i < 7; i++) { (function(i){ setTimeout(function(){ var b = document.createElement('span'), r = c.querySelector('.dentro').getBoundingClientRect(); b.className = 'murci'; b.textContent = '🦇'; b.style.left = (r.left + r.width / 2) + 'px'; b.style.top = (r.top + 10) + 'px'; b.style.setProperty('--dx', ((i - 3) * 55) + 'px'); document.body.appendChild(b); setTimeout(function(){ b.remove(); }, 2600); }, i * 140); })(i); } }, 1700);
+    if (hay && ids && ids.length) setTimeout(function(){ var r = c.querySelector('.dentro').getBoundingClientRect(); soltarRegalo(ids, {left: r.left + r.width / 2 - 65 + 40 - 40, top: r.top - 20}, id, {sinCopa: true, directo: true}); }, 2700);
+    setTimeout(function(){ c.classList.add('baja'); }, hay ? 7200 : 5000); setTimeout(function(){ c.remove(); }, 8400);
+  }
+  function golazo(ids, hay, id){
+    var g = document.createElement('div'); g.className = 'gol'; g.innerHTML = ART.arco; document.body.appendChild(g);
+    var b = document.createElement('span'); b.className = 'pelota'; b.innerHTML = ART.pelota; document.body.appendChild(b);
+    setTimeout(function(){ g.classList.add('on'); }, 40);
+    setTimeout(function(){ g.classList.add('golazo'); sonido('fuego'); var r = g.getBoundingClientRect(); fuegos(r.left + r.width / 2, r.top + r.height / 2); var t = document.createElement('b'); t.className = 'grito'; t.textContent = '¡GOOOL!'; document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2400); }, 1750);
+    if (hay && ids && ids.length) setTimeout(function(){ var r = g.getBoundingClientRect(); soltarRegalo(ids, {left: r.left + r.width / 2 - 65, top: r.top + 30}, id, {sinCopa: true, directo: true}); }, 2700);
+    setTimeout(function(){ g.classList.remove('on'); b.remove(); }, hay ? 7200 : 4800); setTimeout(function(){ g.remove(); }, 8200);
   }
   // el regalo cae de Papá Noel (o de quien pase), queda rebotando y al tocarlo se abre
-  function confeti(x, y){
-    var cols = ['#ff4d4d', '#ffd34a', '#5ad0ff', '#7cff4d', '#ff8ad8', '#fff'];
+  function confeti(x, y, cs){
+    var cols = cs || ['#ff4d4d', '#ffd34a', '#5ad0ff', '#7cff4d', '#ff8ad8', '#fff'];
     for (var i = 0; i < 46; i++) {
       var c = document.createElement('i'), ang = -Math.PI * (.15 + Math.random() * .7), v = 120 + Math.random() * 240, dx = Math.cos(ang) * v, dy = Math.sin(ang) * v;
       c.style.cssText = 'position:fixed;z-index:90;pointer-events:none;left:' + x + 'px;top:' + y + 'px;width:' + (5 + Math.random() * 6) + 'px;height:' + (8 + Math.random() * 8) + 'px;background:' + cols[i % cols.length] + ';border-radius:1px;opacity:1;transform:rotate(' + (Math.random() * 360) + 'deg);transition:transform 1.5s cubic-bezier(.15,.7,.35,1),opacity 1.5s ease-in;box-shadow:0 0 6px rgba(255,255,255,.4)';
@@ -538,11 +643,13 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
     }
   }
   // el regalo baja con paracaídas desde donde pasó Papá Noel, aterriza (rebota, el paracaídas se pliega) y al tocarlo se abre la tapa
-  function soltarRegalo(ids, r){
+  function soltarRegalo(ids, r, id, op){
+    op = op || {}; var T = TEMAS[id] || {}, pal = PAL[id] || (id ? PAL.navidad : PAL.gen);
+    var copa = op.sinCopa ? '' : '<span class="paraca">' + (T.copa === 'ramo' ? ART.ramoCopa : T.copa === 'globos' ? ART.globos : ART.paracaDe(pal[0], pal[1], pal[2], pal[5])) + '</span>';
     if (document.getElementById('caido')) return;
     var g = document.createElement('button'); g.type = 'button'; g.id = 'caido'; g.className = 'caido';
-    g.innerHTML = '<span class="sombra"></span><span class="paraca">' + ART.paraca + '</span><span class="luz"></span><span class="cj">' + ART.regaloAbre() + '</span><span class="tx">¡Tocá para abrir!</span>';
-    g.style.left = r ? (r.left + 40) + 'px' : '50%'; g.style.top = r ? (r.top + 30) + 'px' : '-160px';
+    g.innerHTML = '<span class="sombra"></span>' + copa + '<span class="luz"></span><span class="cj">' + ART.regaloAbre(pal) + '</span><span class="tx">¡Tocá para abrir!</span>';
+    g.style.left = r ? (r.left + (op.directo ? 65 : 40)) + 'px' : '50%'; g.style.top = r ? (r.top + 30) + 'px' : '-160px';
     document.body.appendChild(g); sonido('regalo');
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ g.style.left = '50%'; g.style.top = '56%'; g.classList.add('baja'); }); });
     setTimeout(function(){ g.classList.remove('baja'); g.classList.add('posado'); try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} }, 3000);
@@ -550,7 +657,7 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
       if (g.classList.contains('abre') || !g.classList.contains('posado')) return;
       var rc = g.querySelector('.cj').getBoundingClientRect(); g.classList.add('abre');
       sonido('regalo'); try { navigator.vibrate && navigator.vibrate([30, 40, 60]); } catch (e) {}
-      setTimeout(function(){ confeti(rc.left + rc.width / 2, rc.top + rc.height * .35); fuegos(rc.left + rc.width / 2, rc.top + rc.height / 3); }, 280);
+      setTimeout(function(){ confeti(rc.left + rc.width / 2, rc.top + rc.height * .35, CONF[id]); fuegos(rc.left + rc.width / 2, rc.top + rc.height / 3); }, 280);
       setTimeout(function(){ g.remove();
         ids.forEach(function(id){ try { if (!DEMO) localStorage.setItem('bakano_abierto_' + id, '1'); } catch (e) {} });
         var primero = null;
@@ -815,7 +922,7 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
     var pct = socio && s.desde && s.hasta ? Math.min(100, Math.max(0, 100 * dias(s.desde, hoy) / Math.max(1, dias(s.desde, s.hasta)))) : 0;
     var html = '<p class="mensaje">' + msg + '</p>';
     if (socio) {
-      var rg = s.rg || [], TM = TEMAS[(data.tema && data.tema.id) || ''] || {pj: '🎁', nom: 'el club', msg: '¡Tenés un regalito del club!'};
+      var rg = s.rg || [], TM = TEMAS[kitId(data)] || {pj: '🎁', nom: 'el club', msg: '¡Tenés un regalito del club!'};
       html += '<div class="regalo-fila"><div class="moneda' + (rg.length ? '' : ' vacia') + '" id="moneda"><div class="giro"><div class="cara">' + rg.length + '</div><div class="cara atras">🎁</div></div></div>' +
               '<div class="t">' + (rg.length ? '<b>' + (rg.length === 1 ? 'Tenés 1 regalito' : 'Tenés ' + rg.length + ' regalitos') + '</b> para canjear:<br>' + rg.map(function(g){ return '• ' + txtRegalo(g); }).join('<br>') + '<br>' + esc(TM.msg)
                                              : '<b>Sin regalitos por ahora.</b><br>Cuando cumplís un mes en el club (con tus estrellas), te llega un regalito: cuanto más comprás, más lindo. ' + (TM.nom !== 'el club' ? 'pasa ' + TM.nom + ' a dejártelo. ' : '') + 'Dura 24 horas.') + '</div></div>';
@@ -829,7 +936,7 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
       });
       try {
         var vk = 'bakano_regalos_vistos', vistos = JSON.parse(localStorage.getItem(vk) || '[]'), nuevos = rg.filter(function(g){ return DEMO || vistos.indexOf(g.id) < 0; });
-        if (!verificar) { setTimeout(function(){ pasaElPersonaje((data.tema && data.tema.id) || '', nuevos.length > 0 || cerrados.length > 0, cerrados); }, 900); if (!DEMO) localStorage.setItem(vk, JSON.stringify(rg.map(function(g){ return g.id; }).concat(vistos).slice(0, 30))); }
+        if (!verificar) { setTimeout(function(){ pasaElPersonaje(kitId(data), nuevos.length > 0 || cerrados.length > 0, cerrados); }, 900); if (!DEMO) localStorage.setItem(vk, JSON.stringify(rg.map(function(g){ return g.id; }).concat(vistos).slice(0, 30))); }
       } catch (e) {}
     }
     if (socio) {
@@ -936,7 +1043,7 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
     var rec = 0; try { rec = +(localStorage.getItem('bakano_record') || 0); } catch (e) {}
     return '<section class="caja" id="juego"><h2>🎮 Minijuego</h2>' +
       '<p class="mini" style="margin-top:0">Atrapá los regalos 🎁 y las estrellas ⭐. ¡Esquivá las bombas 💣! Movelo con el dedo. <b>Tu récord: <span id="jg-rec">' + rec + '</span></b></p>' +
-      '<p class="mini">🏆 <b>El mejor del mes gana un descuento de plata en su próxima compra</b>: el 10 % de lo que gastó ese mes (hasta $ 30.000), para usar en lo que quiera. Hace falta llegar a 20 puntos y haber comprado en el mes.</p>' +
+      '<p class="mini">🏆 <b>El mejor del mes gana voucher de compra.</b></p>' +
       '<div id="jg-rank" class="mini"></div>' +
       '<div id="jg-caja"><button type="button" class="cta" id="jg-btn">▶ JUGAR</button></div></section>';
   }
@@ -1086,10 +1193,18 @@ tag:'<path d="M3 12.2V4a1 1 0 0 1 1-1h8.2a1 1 0 0 1 .7.3l8 8a1 1 0 0 1 0 1.4l-7.
 function sv(n,s){return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" aria-hidden="true">'+(F[n]||F.star)+'</svg>'}
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(!document.getElementById('nvx')){var d=document.createElement('div');d.id='nvx';d.setAttribute('aria-hidden','true');var s='';for(var i=0;i<16;i++){var sz=12+Math.random()*16;s+='<i style="left:'+(Math.random()*100)+'%;animation-duration:'+(10+Math.random()*10)+'s;animation-delay:-'+(Math.random()*16)+'s;opacity:'+(.35+Math.random()*.5)+'">'+sv(T.deco[i%T.deco.length],sz.toFixed(0))+'</i>'}d.innerHTML=s;if(!rm)document.body.appendChild(d)}
-/* guirnalda de luces */
-var W=Math.max(320,window.innerWidth),seg=Math.max(70,W/Math.round(W/92)),n=Math.round(W/seg),cols=[g1,'#ff5a5a',g2,'#5ad0ff','#fff'],p='M0 4',b='';
-for(var k=0;k<n;k++){var x0=k*seg,x1=x0+seg,cx=(x0+x1)/2;p+=' Q'+cx+' 26 '+x1+' 4';for(var j=1;j<=2;j++){var t=j/3,x=x0*(1-t)*(1-t)+2*(1-t)*t*cx+x1*t*t,y=4*(1-t)*(1-t)+2*(1-t)*t*26+4*t*t,c=cols[(k*2+j)%cols.length];b+='<g style="animation-delay:-'+(((k*2+j)%5)*.45).toFixed(2)+'s" class="lz"><rect x="'+(x-2)+'" y="'+(y-1)+'" width="4" height="4" fill="#222"/><path d="M'+(x-3.6)+' '+(y+3)+'h7.2l-1.4 8a2.2 2.2 0 0 1-4.4 0z" fill="'+c+'"/><circle cx="'+(x-1.1)+'" cy="'+(y+6.2)+'" r="1" fill="#fff" fill-opacity=".7"/></g>'}}
-var gl=document.createElement('div');gl.id='guir';gl.setAttribute('aria-hidden','true');gl.innerHTML='<svg width="'+W+'" height="46" viewBox="0 0 '+W+' 46"><path d="'+p+'" fill="none" stroke="#1b1b1b" stroke-width="2"/>'+b+'</svg>';document.body.appendChild(gl);
+/* guirnalda de cada época: luces (Navidad), banderines, corazones, flores, murciélagos... */
+F.ball='<circle cx="12" cy="12" r="10" fill="#fff" stroke="#222" stroke-width="1.2"/><polygon points="12,7 16,10 14.5,15 9.5,15 8,10" fill="#222"/><path d="M12 7V2.5M16 10l4.5-1.5M14.5 15l3 3.5M9.5 15l-3 3.5M8 10L3.5 8.5" stroke="#222" stroke-width="1.2" fill="none"/>';
+var ID=T.id,EST={navidad:{t:'luz'},reyes:{t:'ico',i:['star','sun']},anio:{t:'ico',i:['star','balloon','confetti']},val:{t:'ico',i:['heart']},madre:{t:'ico',i:['flower']},hall:{t:'ico',i:['bat','pumpkin']},pas:{t:'ico',i:['egg','flower']},
+nino:{t:'ban',c:['#ff9f1c','#2a9df4','#ff4d6d','#ffd54a','#5ad06a']},ar:{t:'ban',c:['#75aadb','#ffffff','#f6b40e','#75aadb','#ffffff']},mundial:{t:'ban',c:['#75aadb','#ffffff','#ffd54a','#75aadb','#ffffff']},
+co:{t:'ban',c:['#ffd100','#1d3f9e','#d1142a']},padre:{t:'ban',c:['#2f6fb0','#ffd27a','#173e66','#ffffff']},bf:{t:'ban',c:['#ffd400','#2a2a2a','#ffd400','#555555']}},E=EST[ID]||EST.navidad;
+var W=Math.max(320,window.innerWidth),seg=Math.max(70,W/Math.round(W/92)),n=Math.round(W/seg),cols=[g1,'#ff5a5a',g2,'#5ad0ff','#fff'],p='M0 4',b='',por=E.t==='ban'?3:2;
+for(var k=0;k<n;k++){var x0=k*seg,x1=x0+seg,cx=(x0+x1)/2;p+=' Q'+cx+' 26 '+x1+' 4';for(var j=1;j<=por;j++){var t=j/(por+1),x=x0*(1-t)*(1-t)+2*(1-t)*t*cx+x1*t*t,y=4*(1-t)*(1-t)+2*(1-t)*t*26+4*t*t,q=(k*por+j);
+if(E.t==='luz'){var c=cols[q%cols.length];b+='<g style="animation-delay:-'+((q%5)*.45).toFixed(2)+'s" class="lz"><rect x="'+(x-2)+'" y="'+(y-1)+'" width="4" height="4" fill="#222"/><path d="M'+(x-3.6)+' '+(y+3)+'h7.2l-1.4 8a2.2 2.2 0 0 1-4.4 0z" fill="'+c+'"/><circle cx="'+(x-1.1)+'" cy="'+(y+6.2)+'" r="1" fill="#fff" fill-opacity=".7"/></g>'}
+else if(E.t==='ban'){var c=E.c[q%E.c.length];b+='<path d="M'+(x-9)+' '+(y-1)+'L'+(x+9)+' '+(y-1)+'L'+x+' '+(y+20)+'Z" fill="'+c+'" stroke="rgba(0,0,0,.4)" stroke-width=".9" stroke-linejoin="round"/>'}
+else{var ic=E.i[q%E.i.length];b+='<g class="lz" style="animation-delay:-'+((q%5)*.45).toFixed(2)+'s"><path d="M'+x+' '+(y-1)+'v3" stroke="rgba(255,255,255,.5)" stroke-width="1"/><g transform="translate('+(x-8)+' '+(y+2)+') scale(.67)">'+(F[ic]||F.star)+'</g></g>'}}}
+var CUERDA=E.t==='luz'?'#1b1b1b':'rgba(255,255,255,.45)';
+var gl=document.createElement('div');gl.id='guir';gl.setAttribute('aria-hidden','true');gl.innerHTML='<svg width="'+W+'" height="46" viewBox="0 0 '+W+' 46"><path d="'+p+'" fill="none" stroke="'+CUERDA+'" stroke-width="2"/>'+b+'</svg>';document.body.appendChild(gl);
 window.__NAVSV=sv})();</script>
 </body>
 </html>
