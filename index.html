@@ -1567,7 +1567,7 @@ window.__NAVSV=sv})();</script>
     {f: '2027-04-04', t: 'partido', kicker: 'Superclásico · Torneo Apertura', a: 'BOCA', b: 'RIVER', h: '17:00', conf: false}
   ];
   // hasta qué hora está abierto el local ese día de la semana (0 = domingo); los días que no figuran no dicen nada del cierre
-  var CIERRE = {0: '02:00', 6: '04:00'};
+  var CIERRE = {0: '02:00', 1: '02:00', 2: '02:00', 3: '02:00', 4: '02:00', 5: '04:00', 6: '04:00'};
   var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'], MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var q = (location.search.match(/[?&]anuncio=(\w+)/) || [])[1], hoy = new Date(), iso = hoy.getFullYear() + '-' + ('0' + (hoy.getMonth() + 1)).slice(-2) + '-' + ('0' + hoy.getDate()).slice(-2);
   // los partidos y peleas importantes los carga solo el bot (los mismos que avisa al grupo): vienen en tarjetas.json → "eventos"
