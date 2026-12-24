@@ -408,7 +408,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   setInterval(function(){ try { cargarRankJuego(); } catch (e) {} }, 1500);
   // fechas especiales: 4 cartas dadas vuelta, el socio elige una (las 4 valen parecido)
   var PS = {}, ES_BLACK = false;
-  function pagoRedondo(pr, pc){ var st = pr >= 10000 ? 500 : 100; return Math.min(Math.max(Math.round(pr * (100 - pc) / 100 / st) * st, st), pr); }
+  function pagoRedondo(pr, pc){ var st = 100; return Math.min(Math.max(Math.round(pr * (100 - pc) / 100 / st) * st, st), pr); }
   // detalle del precio con el regalo: lista → descuento del club (si está activo) → descuento del regalo → total (misma cuenta que usa la caja)
   function detalle(nombre, lista, pctReg, gratis){
     lista = +lista || 0; if (lista <= 0) return '';
