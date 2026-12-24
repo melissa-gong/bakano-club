@@ -386,6 +386,54 @@ var mx=function(c,k,b){var r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),1
   @keyframes pegaD{0%{transform:translateX(0) rotate(-14deg) scale(.8)}75%{transform:translateX(-64vw) rotate(-6deg) scale(1.7)}100%{transform:translateX(-56vw) rotate(-6deg) scale(1.45); opacity:0}}
   @keyframes pegaI{0%{transform:scaleX(-1) translateX(0) rotate(-14deg) scale(.8)}75%{transform:scaleX(-1) translateX(-64vw) rotate(-6deg) scale(1.7)}100%{transform:scaleX(-1) translateX(-56vw) rotate(-6deg) scale(1.45); opacity:0}}
   .grito.ko{color:#fff; text-shadow:0 0 22px #ff2a2a,0 5px 0 #8a0f18,0 0 3px #000}
+  /* ---------- escenas interactivas por época ---------- */
+  .esc-fondo{position:fixed; inset:0; z-index:70; background:radial-gradient(circle at 50% 50%,var(--efc,rgba(20,10,40,.6)),rgba(0,0,0,.93) 78%); opacity:0; transition:opacity .7s}
+  .esc-fondo.on{opacity:1}
+  .esc{position:fixed; left:50%; top:50%; z-index:78; width:min(86vw,340px); transform:translate(-50%,-50%); text-align:center; opacity:0; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; cursor:pointer}
+  .esc.sube{animation:escSube .8s cubic-bezier(.2,1.15,.4,1) forwards} @keyframes escSube{from{opacity:0; transform:translate(-50%,-30%) scale(.6)}to{opacity:1; transform:translate(-50%,-50%) scale(1)}}
+  .esc.fuera{animation:escFuera .6s ease-in forwards} @keyframes escFuera{from{opacity:1; transform:translate(-50%,-50%)}to{opacity:0; transform:translate(-50%,-50%) scale(.85)}}
+  .esc-art{position:relative; width:100%}
+  .esc-art svg{display:block; width:100%; overflow:visible}
+  .esc-tx{display:inline-block; margin-top:14px; font:700 15px/1.35 monospace; color:var(--neon,#b6ff4a); background:#0a0f05; border:2px solid var(--neon,#b6ff4a); border-radius:10px; padding:6px 12px; box-shadow:0 3px 0 rgba(0,0,0,.5); animation:latido 1.6s ease-in-out infinite; transition:opacity .3s}
+  .grito.chico{font-size:min(11vw,52px)}
+  /* pad + guante */
+  .pdw{width:80%; margin:0 auto; filter:drop-shadow(0 12px 10px rgba(0,0,0,.55))}
+  .glv{position:absolute; left:-6%; top:26%; width:48%; opacity:0; pointer-events:none; filter:drop-shadow(0 0 14px rgba(255,60,60,.7))}
+  .pafx{position:fixed; z-index:92; pointer-events:none; font:900 46px/1 system-ui,sans-serif; color:#fff; text-shadow:0 0 14px #ff2a2a,0 4px 0 #8a0f18,0 0 3px #000; transform:translate(-50%,-50%)}
+  /* arco, portero y pelota */
+  .gl-arco{position:relative; filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))} .gl-arco .red{transform-box:fill-box; transform-origin:50% 0}
+  .portero{position:absolute; left:41%; bottom:5%; width:18%; transform-origin:50% 100%}
+  .bola{display:block; width:20%; margin:14% auto 0; padding:0; border:0; background:none; cursor:pointer; animation:botea .9s ease-in-out infinite; filter:drop-shadow(0 6px 4px rgba(0,0,0,.55))}
+  @keyframes botea{50%{transform:translateY(-14px)}}
+  /* maracas de Navidad */
+  .maracas{position:fixed; left:0; right:0; bottom:9%; z-index:41; display:flex; justify-content:space-between; padding:0 9vw; pointer-events:none; transition:opacity .7s}
+  .maracas.off{opacity:0}
+  .maracas svg{width:74px; transform-origin:50% 90%; animation:mara .34s ease-in-out infinite alternate; filter:drop-shadow(0 6px 5px rgba(0,0,0,.5))}
+  .maracas svg+svg{animation-delay:-.17s}
+  @keyframes mara{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+  .maracas i{position:absolute; bottom:70px; left:50%; font-style:normal; font-size:26px; animation:nota 2.2s ease-out infinite; opacity:0}
+  .maracas i:nth-of-type(2){animation-delay:.7s; margin-left:-40px} .maracas i:nth-of-type(3){animation-delay:1.4s; margin-left:40px}
+  @keyframes nota{0%{opacity:0; transform:translateY(0)}20%{opacity:1}100%{opacity:0; transform:translateY(-90px) rotate(18deg)}}
+  /* cohete */
+  .ck{width:44%; margin:0 auto; filter:drop-shadow(0 10px 8px rgba(0,0,0,.5))} .ck .tip{animation:late 1s ease-in-out infinite}
+  .ck .rk{transform-box:fill-box}
+  /* huevo */
+  .hv{width:66%; margin:0 auto; transform-origin:50% 100%; filter:drop-shadow(0 10px 8px rgba(0,0,0,.5))} .hv .hv-t,.hv .hv-b{transform-box:fill-box}
+  /* ramo y regadera */
+  .rg-ramo{width:80%; margin:36% auto 0}
+  .rg-can{position:absolute; right:-4%; top:0; width:52%; transform-origin:70% 65%; pointer-events:none; filter:drop-shadow(0 8px 6px rgba(0,0,0,.5))}
+  .rg-ramo .fl{transform-box:fill-box; transform-origin:50% 85%; transform:scale(var(--s,.5)) translateY(var(--ty,14px)); filter:saturate(var(--sa,.3)) brightness(var(--br,.8)); transition:transform 1s cubic-bezier(.3,1.5,.5,1),filter 1s}
+  .gota{position:fixed; z-index:92; width:7px; height:12px; margin:-6px 0 0 -3px; border-radius:50% 50% 50% 50%/65% 65% 35% 35%; background:#7fc4ff; box-shadow:0 0 6px #bfe3ff; pointer-events:none}
+  /* trofeo */
+  .tr-box{position:relative; width:70%; margin:0 auto; aspect-ratio:200/260; filter:drop-shadow(0 10px 8px rgba(0,0,0,.5))}
+  .tr-box>svg,.tr-box>canvas{position:absolute; left:0; top:0; width:100%; height:100%}
+  .tr-box>canvas{touch-action:none}
+  /* globos */
+  .nn-box{position:relative; width:100%; height:min(62vh,400px)}
+  .nn-gift{position:absolute; left:30%; bottom:2%; width:40%} .nn-gift svg{display:block; width:100%; overflow:visible; filter:drop-shadow(0 10px 8px rgba(0,0,0,.55))}
+  .gb{position:absolute; width:23%; padding:0; border:0; background:none; cursor:pointer; animation:flotaG 2.6s ease-in-out infinite; filter:drop-shadow(0 6px 5px rgba(0,0,0,.4))}
+  .gb:nth-child(2n){animation-duration:3.1s; animation-delay:-.8s} .gb:nth-child(3n){animation-duration:2.2s; animation-delay:-1.4s}
+  @keyframes flotaG{50%{transform:translateY(-12px) rotate(3deg)}}
 html[data-nav] body{padding-top:18px}</style>
 </head>
 <body>
@@ -418,7 +466,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     g.gain.setValueAtTime(0.0001, a.currentTime + t0); g.gain.exponentialRampToValueAtTime(vol || 0.12, a.currentTime + t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + t0 + dur);
     o.connect(g); g.connect(a.destination); o.start(a.currentTime + t0); o.stop(a.currentTime + t0 + dur + 0.02);
   }
+  function ruido(a, t0, dur, vol, freq, tipo){
+    var n = a.createBufferSource(), b = a.createBuffer(1, Math.max(1, Math.floor(a.sampleRate * dur)), a.sampleRate), d = b.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 1.5);
+    n.buffer = b; var f = a.createBiquadFilter(); f.type = tipo || 'highpass'; f.frequency.value = freq || 4000; var g = a.createGain(); g.gain.value = vol || .3; n.connect(f); f.connect(g); g.connect(a.destination); n.start(a.currentTime + t0);
+  }
   var SND = {
+    golpe: function(a){ var o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(170, a.currentTime); o.frequency.exponentialRampToValueAtTime(40, a.currentTime + 0.18); g.gain.setValueAtTime(0.7, a.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + 0.22); o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + 0.25); ruido(a, 0, 0.09, 0.3, 900, 'lowpass'); },
+    pop: function(a){ ruido(a, 0, 0.06, 0.5, 1800, 'highpass'); nota(a, 520, 0, 0.06, 'triangle', 0.14); },
+    crack: function(a){ ruido(a, 0, 0.05, 0.45, 2500, 'highpass'); ruido(a, 0.07, 0.04, 0.35, 3200, 'highpass'); nota(a, 180, 0, 0.08, 'square', 0.08); },
+    mecha: function(a){ ruido(a, 0, 1.5, 0.16, 5000, 'highpass'); for (var i = 0; i < 14; i++) ruido(a, i * 0.1, 0.03, 0.25, 3500, 'highpass'); },
+    regar: function(a){ ruido(a, 0.25, 1.1, 0.14, 2600, 'highpass'); },
+    pulir: function(a){ nota(a, 1900 + Math.random() * 600, 0, 0.05, 'sine', 0.05); },
+    maracas: function(a){   // cha-ca-chá con cascabeles, ~6 segundos
+      var B = 0.34, ms = [2093, 2349, 2637, 2349];
+      for (var i = 0; i < 18; i++) { var t = i * B; ruido(a, t, 0.07, i % 4 === 0 ? 0.42 : 0.3, 5500, 'highpass'); ruido(a, t + B * 0.5, 0.05, 0.2, 6000, 'highpass'); ruido(a, t + B * 0.75, 0.05, 0.28, 6000, 'highpass'); nota(a, ms[i % 4], t, 0.16, 'sine', 0.05); }
+    },
     blip: function(a){ nota(a, 660, 0, 0.07); },
     moneda: function(a){ nota(a, 988, 0, 0.08); nota(a, 1319, 0.08, 0.28); },
     estrella: function(a){   // tum, tum, tum… ¡ting!
@@ -608,21 +670,38 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
   // arco de fútbol con red (Mundial / partidos importantes)
   ART.arco = '<svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="redg" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 0H13M0 0V13" stroke="#fff" stroke-opacity=".6" stroke-width="1"/></pattern></defs><ellipse cx="130" cy="146" rx="128" ry="5" fill="#000" opacity=".35"/><g class="red"><rect x="14" y="14" width="232" height="130" fill="url(#redg)"/></g><path d="M10 146V12H250V146" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   ART.pelota = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" fill="#fff" stroke="#222" stroke-width="1"/><polygon points="12,7 16,10 14.5,15 9.5,15 8,10" fill="#222"/><path d="M12 7V1.5M16 10l5-1.6M14.5 15l3.3 4M9.5 15l-3.3 4M8 10L3 8.4" stroke="#222" stroke-width="1.1" fill="none"/></svg>';
+  // ---------- dibujos de las escenas interactivas ----------
+  ART.pad = '<svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="padg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4a"/><stop offset="1" stop-color="#a81218"/></linearGradient></defs><ellipse cx="100" cy="212" rx="70" ry="6" fill="#000" opacity=".4"/><rect x="30" y="20" width="140" height="180" rx="38" fill="url(#padg)" stroke="#4a0509" stroke-width="5"/><rect x="44" y="34" width="112" height="152" rx="28" fill="none" stroke="#ffd7d0" stroke-width="2.5" stroke-dasharray="7 6" opacity=".8"/><circle cx="100" cy="108" r="44" fill="#fff" stroke="#4a0509" stroke-width="4"/><circle cx="100" cy="108" r="30" fill="#ff3b30"/><circle cx="100" cy="108" r="15" fill="#fff"/><circle cx="100" cy="108" r="6" fill="#ff3b30"/><path d="M30 70h-10v80h10M170 70h10v80h-10" fill="none" stroke="#4a0509" stroke-width="5"/></svg>';
+  ART.guante = '<svg viewBox="0 0 170 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gug" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4a"/><stop offset="1" stop-color="#b3121a"/></linearGradient></defs><rect x="2" y="38" width="38" height="62" rx="7" fill="#f4f4f4" stroke="#222" stroke-width="3"/><path d="M34 36 Q34 8 70 8 H118 Q164 8 164 48 Q164 88 120 90 H66 Q58 90 56 100 H34 Z" fill="url(#gug)" stroke="#4a0509" stroke-width="4" stroke-linejoin="round"/><path d="M82 72 Q76 106 112 104 Q134 102 130 84 Z" fill="#c7141d" stroke="#4a0509" stroke-width="3.5" stroke-linejoin="round"/><path d="M96 24 Q130 20 150 34" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/></svg>';
+  ART.portero = '<svg viewBox="0 0 60 110" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="14" r="11" fill="#f1c9a0" stroke="#222" stroke-width="2"/><path d="M12 28H48L52 70H8Z" fill="#ff8a1f" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 30L2 6M48 30L58 6" stroke="#ff8a1f" stroke-width="9" stroke-linecap="round"/><circle cx="2" cy="5" r="7" fill="#7cff4d" stroke="#222" stroke-width="2"/><circle cx="58" cy="5" r="7" fill="#7cff4d" stroke="#222" stroke-width="2"/><rect x="10" y="70" width="40" height="14" fill="#222"/><path d="M16 84V104M44 84V104" stroke="#f1c9a0" stroke-width="9" stroke-linecap="round"/><path d="M12 106H24M36 106H48" stroke="#222" stroke-width="6" stroke-linecap="round"/></svg>';
+  ART.maraca = '<svg viewBox="0 0 60 120" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="mrg" cx=".35" cy=".3"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#ff5a4a"/><stop offset="1" stop-color="#a81218"/></radialGradient></defs><rect x="26" y="62" width="8" height="52" rx="4" fill="#c58a4a" stroke="#5a3510" stroke-width="2"/><ellipse cx="30" cy="34" rx="22" ry="30" fill="url(#mrg)" stroke="#4a0509" stroke-width="3"/><path d="M14 22Q30 34 46 22M12 40Q30 52 48 40" fill="none" stroke="#ffe27a" stroke-width="3.5" stroke-linecap="round"/><circle cx="22" cy="14" r="3" fill="#5ad06a"/><circle cx="38" cy="50" r="3" fill="#5ad0ff"/><circle cx="40" cy="14" r="3" fill="#fff"/></svg>';
+  ART.cohete = '<svg viewBox="0 0 150 320" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ckg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b3121a"/><stop offset=".45" stop-color="#ff5a4a"/><stop offset="1" stop-color="#8a0f18"/></linearGradient></defs><g class="rk"><rect x="66" y="170" width="8" height="140" fill="#c79a5a" stroke="#5a3510" stroke-width="2"/><path d="M40 150L16 196L42 188Z M100 150L124 196L98 188Z" fill="#ffd34a" stroke="#6b4a00" stroke-width="2.5" stroke-linejoin="round"/><rect x="40" y="70" width="60" height="112" rx="6" fill="url(#ckg)" stroke="#4a0509" stroke-width="3"/><rect x="40" y="96" width="60" height="9" fill="#ffd34a"/><rect x="40" y="146" width="60" height="9" fill="#ffd34a"/><path d="M40 70Q70 -14 100 70Z" fill="#ffd34a" stroke="#6b4a00" stroke-width="3" stroke-linejoin="round"/><circle cx="70" cy="126" r="9" fill="#fff6c0" stroke="#4a0509" stroke-width="2"/></g><path class="fz" d="M98 176C132 178 112 218 128 246" fill="none" stroke="#e8d9a8" stroke-width="5" stroke-linecap="round"/><path class="fq" d="M128 246C112 218 132 178 98 176" fill="none" stroke="#2a2a2a" stroke-width="5" stroke-linecap="round"/><circle class="tip" cx="128" cy="246" r="6" fill="#ff9f1c"/><g class="chi" style="display:none"><circle r="13" fill="#ffd34a" opacity=".35"/><circle r="6" fill="#fff6c0"/></g></svg>';
+  ART.huevo = '<svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2e4"/><stop offset="1" stop-color="#b79bff"/></linearGradient></defs><ellipse cx="100" cy="252" rx="70" ry="6" fill="#000" opacity=".4"/><g class="hv-b"><path d="M20 140L40 122L60 142L80 122L100 142L120 122L140 142L160 122L180 140C180 205 145 250 100 250C55 250 20 205 20 140Z" fill="url(#hvg)" stroke="#5a2a6a" stroke-width="4" stroke-linejoin="round"/><path d="M40 178Q70 164 100 178T160 178M48 210Q74 198 100 210T152 210" fill="none" stroke="#ffe27a" stroke-width="8" stroke-linecap="round"/></g><g class="hv-t"><path d="M20 140C20 60 60 10 100 10C140 10 180 60 180 140L160 122L140 142L120 122L100 142L80 122L60 142L40 122Z" fill="url(#hvg)" stroke="#5a2a6a" stroke-width="4" stroke-linejoin="round"/><circle cx="70" cy="62" r="7" fill="#ffe27a"/><circle cx="130" cy="72" r="7" fill="#7ee0a8"/><circle cx="100" cy="98" r="7" fill="#fff"/><circle cx="56" cy="104" r="6" fill="#7ee0a8"/><circle cx="146" cy="108" r="6" fill="#ffe27a"/></g><g fill="none" stroke="#3b1b4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path class="c1" style="opacity:0" d="M100 12L90 38L108 58L94 84L104 110"/><path class="c2" style="opacity:0" d="M178 128L152 112L146 88L126 78"/><path class="c3" style="opacity:0" d="M22 128L46 114L50 90L70 80"/></g></svg>';
+  ART.ramoR = (function(){
+    var f = function(x, y, r, c, ce){ return '<g class="fl">' + ART.flor(x, y, r, c, ce) + '</g>'; };
+    return '<svg viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg"><g stroke="#2f8f3a" stroke-width="5" stroke-linecap="round" fill="none"><path d="M110 200L62 78M110 200L110 52M110 200L158 78M110 200L82 122M110 200L138 122"/></g><g fill="#3f9a3f" stroke="#216321" stroke-width="1"><ellipse cx="84" cy="150" rx="16" ry="6" transform="rotate(-35 84 150)"/><ellipse cx="136" cy="150" rx="16" ry="6" transform="rotate(35 136 150)"/></g>' +
+      f(62, 72, 22, '#ff6fa5') + f(110, 46, 26, '#ffd34a', '#e8590c') + f(158, 72, 22, '#ff7a45') + f(80, 118, 20, '#c86bff') + f(140, 118, 20, '#ff4d6d') +
+      '<path d="M58 150L162 150L126 232L94 232Z" fill="#ffd1e8" stroke="#c2578f" stroke-width="3" stroke-linejoin="round"/><path d="M80 150L104 232M110 150V232M140 150L116 232" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><path d="M94 200H126L123 214H97Z" fill="#e63b7a"/></svg>';
+  })();
+  ART.regadera = '<svg viewBox="-12 0 152 100" xmlns="http://www.w3.org/2000/svg"><path d="M96 42Q134 36 128 72Q124 88 98 82" fill="none" stroke="#1d6fb8" stroke-width="8" stroke-linecap="round"/><path d="M30 54L2 22" stroke="#2a8de0" stroke-width="9" stroke-linecap="round"/><path d="M-8 12L10 4L18 24L0 32Z" fill="#7fc4ff" stroke="#1d6fb8" stroke-width="3" stroke-linejoin="round"/><path d="M28 30H94L100 86Q100 94 92 94H36Q28 94 28 86Z" fill="#2a8de0" stroke="#1d5fa0" stroke-width="3.5" stroke-linejoin="round"/><path d="M38 40V84" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/></svg>';
+  var TRO_P = 'M50 30H150C150 95 130 130 100 140C70 130 50 95 50 30ZM50 45C15 45 15 100 62 105L60 92C35 90 33 62 50 60ZM150 45C185 45 185 100 138 105L140 92C165 90 167 62 150 60ZM90 140H110V185H90ZM65 185H135L142 205H58ZM45 205H155V240H45Z';
+  ART.trofeo = '<svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="tog" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8860b"/><stop offset=".35" stop-color="#ffe27a"/><stop offset=".6" stop-color="#f2b705"/><stop offset="1" stop-color="#9a6b00"/></linearGradient></defs><ellipse cx="100" cy="252" rx="70" ry="6" fill="#000" opacity=".4"/><path d="' + TRO_P + '" fill="url(#tog)" stroke="#6b4a00" stroke-width="3" stroke-linejoin="round"/><rect x="52" y="212" width="96" height="20" rx="3" fill="#3b2a08"/><text x="100" y="227" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="12" fill="#ffe27a">MEJOR PAPÁ</text><path d="M66 36Q68 90 90 118" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/><path d="M100 52l5 10 11 1.6-8 7.7 2 11-10-5.3-10 5.3 2-11-8-7.7 11-1.6z" fill="#fff6c0" opacity=".9"/></svg>';
+  ART.globo = function(c){ return '<svg viewBox="0 0 70 110" xmlns="http://www.w3.org/2000/svg"><path d="M35 100Q28 80 35 62" fill="none" stroke="#ece2c6" stroke-width="1.6"/><ellipse cx="35" cy="34" rx="26" ry="31" fill="' + c + '" stroke="rgba(0,0,0,.35)" stroke-width="2"/><path d="M31 63L35 70L39 63Z" fill="' + c + '" stroke="rgba(0,0,0,.35)" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="25" cy="20" rx="6" ry="10" fill="#fff" opacity=".45" transform="rotate(25 25 20)"/></svg>'; };
 
   var TEMAS = {navidad: {pj: '🎅', carro: ART.trineo, caen: ['❄️', '❄️', '⭐'], nom: 'Papá Noel', msg: '¡Pasó Papá Noel y te dejó un regalito!', abajo: false, cls: 1},
                reyes: {pj: '👑', carro: ART.reyes, caen: ['✨', '⭐', '✨'], nom: 'los Reyes Magos', msg: '¡Pasaron los Reyes Magos y te dejaron un regalito!', abajo: false, cls: 1},
                hall: {pj: '🧟', caen: ['🦇', '🎃', '🦇'], nom: 'la puerta embrujada', msg: '¡La puerta embrujada se abrió y te dejó un regalito!', modo: 'puerta', cls: 1},
-               anio: {pj: '🎆', caen: ['✨', '🎊', '⭐'], nom: 'el Año Nuevo', msg: '¡Feliz Año Nuevo! Te dejamos un regalito', modo: 'fuegos'},
+               anio: {pj: '🎆', caen: ['✨', '🎊', '⭐'], nom: 'el Año Nuevo', msg: '¡Feliz Año Nuevo! Te dejamos un regalito', modo: 'mecha'},
                ar: {pj: '🇦🇷', caen: ['⭐', '☀️', '⭐'], nom: 'la patria', msg: '¡Viva la patria! Te dejamos un regalito', modo: 'serp', cols: ['#75aadb', '#ffffff', '#f6b40e', '#75aadb', '#ffffff']},
                co: {pj: '🇨🇴', caen: ['⭐', '🌺', '⭐'], nom: 'Colombia', msg: '¡Viva Colombia! Te dejamos un regalito', modo: 'serp', cols: ['#ffd100', '#1d3f9e', '#d1142a', '#ffd100']},
                mundial: {pj: '⚽', caen: ['⚽', '⭐', '⚽'], nom: 'el Mundial', msg: '¡GOOOL! Con el Mundial te dejamos un regalito', modo: 'gol'},
                partido: {pj: '⚽', caen: ['⚽', '⭐', '⚽'], nom: 'el partido', msg: '¡Día de partido grande! Te dejamos un regalito', modo: 'gol'},
-               pelea: {pj: '🥊', caen: ['🥊', '💥', '⭐'], nom: 'la pelea', msg: '¡Noche de pelea! Te dejamos un regalito', modo: 'ko'},
-               madre: {pj: '💐', carro: ART.ramos, caen: ['🌷', '🌸', '💐'], nom: 'el Día de la Madre', msg: '¡Feliz Día de la Madre! Te dejamos un regalito', abajo: false, copa: 'ramo'},
-               padre: {pj: '👔', caen: ['⭐', '🏆', '⭐'], nom: 'el Día del Padre', msg: '¡Feliz Día del Padre! Te dejamos un regalito'},
-               nino: {pj: '🎈', caen: ['🎈', '🎉', '⭐'], nom: 'el Día del Niño', msg: '¡Feliz Día del Niño! Te dejamos un regalito', copa: 'globos'},
+               pelea: {pj: '🥊', caen: ['🥊', '💥', '⭐'], nom: 'la pelea', msg: '¡Noche de pelea! Te dejamos un regalito', modo: 'pad'},
+               madre: {pj: '💐', carro: ART.ramos, caen: ['🌷', '🌸', '💐'], nom: 'el Día de la Madre', msg: '¡Feliz Día de la Madre! Te dejamos un regalito', copa: 'ramo', modo: 'riego'},
+               padre: {pj: '👔', caen: ['⭐', '🏆', '⭐'], nom: 'el Día del Padre', msg: '¡Feliz Día del Padre! Te dejamos un regalito', modo: 'trofeo'},
+               nino: {pj: '🎈', caen: ['🎈', '🎉', '⭐'], nom: 'el Día del Niño', msg: '¡Feliz Día del Niño! Te dejamos un regalito', copa: 'globos', modo: 'globos'},
                val: {pj: '💘', caen: ['💖', '💘', '💖'], nom: 'San Valentín', msg: '¡Feliz San Valentín! Te dejamos un regalito'},
-               pas: {pj: '🐰', caen: ['🥚', '🌷', '🥚'], nom: 'las Pascuas', msg: '¡Felices Pascuas! Te dejamos un regalito'},
+               pas: {pj: '🐰', caen: ['🥚', '🌷', '🥚'], nom: 'las Pascuas', msg: '¡Felices Pascuas! Te dejamos un regalito', modo: 'huevo'},
                bf: {pj: '🏷️', caen: ['🏷️', '💥', '⭐'], nom: 'el Black Friday', msg: '¡Black Friday en el club! Te dejamos un regalito'}};
   // qué época es: la del color de la página (ya calculada por fecha); si no hay, la del servidor
   function kitId(data){ var nav = document.documentElement.getAttribute('data-nav'); if (nav && TEMAS[nav]) return nav; var sv = data && data.tema && data.tema.id; if (sv === 'halloween') return 'hall'; return TEMAS[sv] ? sv : ''; }
@@ -638,13 +717,13 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
     var T = TEMAS[id], dar = function(r, ms, op){ if (hayRegalo && ids && ids.length) setTimeout(function(){ soltarRegalo(ids, r, id, op); }, ms); };
     if (!T) { dar(null, 0); return; }
     if (T.modo === 'puerta') { puertaEmbrujada(ids, hayRegalo, id); return; }
-    if (T.modo === 'ko') { golpe(ids, hayRegalo, id); return; }
-    if (T.modo === 'gol') { golazo(ids, hayRegalo, id); return; }
+    var ESC = {pad: escenaPad, gol: escenaGol, mecha: escenaMecha, huevo: escenaHuevo, riego: escenaRiego, trofeo: escenaTrofeo, globos: escenaGlobos};
+    if (ESC[T.modo]) { ESC[T.modo](ids, hayRegalo, id); return; }
     if (T.modo === 'serp') { serpentinas(T.cols); dar(null, 1500); return; }
     if (T.modo === 'fuegos') { [[.25, .3], [.7, .22], [.5, .4], [.15, .5], [.85, .45]].forEach(function(q, i){ setTimeout(function(){ fuegos(innerWidth * q[0], innerHeight * q[1]); }, 300 + i * 420); }); dar(null, 2300); return; }
     if (!T.carro) { dar(null, 600); return; }
     var p = document.createElement('div'); p.className = 'pasa' + (T.abajo ? ' abajo' : ''); p.innerHTML = T.carro; document.body.appendChild(p);
-    setTimeout(function(){ p.remove(); }, 7200);
+    setTimeout(function(){ p.remove(); }, 7200); if (id === 'navidad') maracas();
     if (!hayRegalo || !ids || !ids.length) return;
     setTimeout(function(){ soltarRegalo(ids, p.getBoundingClientRect(), id); }, 3300);   // a mitad de camino se le cae el regalo
   }
@@ -687,21 +766,183 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
       setTimeout(function(){ g.remove(); ov.remove(); revelar(ids); }, 3900);
     });
   }
-  // peleas importantes: dos guantes te pegan, ¡K.O.!, suena la campana y cae el regalo
-  function golpe(ids, hay, id){
-    var lado = function(c, ms){ setTimeout(function(){ var gu = document.createElement('span'); gu.className = 'guante ' + c; gu.textContent = '🥊'; document.body.appendChild(gu); sonido('blip'); setTimeout(function(){ gu.remove(); temblor(); sonido('fuego'); try { navigator.vibrate && navigator.vibrate(90); } catch (e) {} }, 480); setTimeout(function(){ gu.remove(); }, 700); }, ms); };
-    lado('d', 300); lado('i', 1100);
-    setTimeout(function(){ destello(); temblor(); var t = document.createElement('b'); t.className = 'grito ko'; t.textContent = '¡K.O.!'; document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2400); fuegos(innerWidth / 2, innerHeight * .35); sonido('regalo'); }, 1900);
-    if (hay && ids && ids.length) setTimeout(function(){ soltarRegalo(ids, null, id); }, 2900);
+  // ---------- escenas interactivas: el socio hace algo y recién ahí llega el regalo ----------
+  function _vo(ms){ try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
+  function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function grito(txt, cls){ var t = el('b', 'grito ' + (cls || ''), txt); document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2400); }
+  function escena(id, ids, hay, fondo, build){
+    if (!hay || !ids || !ids.length || document.getElementById('escena') || document.getElementById('caido')) return;
+    var ov = el('div', 'esc-fondo'); if (fondo) ov.style.setProperty('--efc', fondo);
+    var st = el('div', 'esc'), art = el('div', 'esc-art'), tx = el('div', 'esc-tx'); st.id = 'escena'; st.appendChild(art); st.appendChild(tx);
+    document.body.appendChild(ov); document.body.appendChild(st);
+    var hecho = false;
+    var api = {st: st, art: art, say: function(t){ tx.innerHTML = t; },
+      fin: function(o){   // o: elemento o {x, y} de donde sale el regalo
+        if (hecho) return; hecho = true;
+        var r = o && o.getBoundingClientRect ? o.getBoundingClientRect() : null, cx = r ? r.left + r.width / 2 : o.x, cy = r ? r.top + r.height / 2 : o.y;
+        if (r) o.style.visibility = 'hidden';
+        tx.style.opacity = 0; ov.classList.remove('on'); setTimeout(function(){ st.classList.add('fuera'); }, 500); setTimeout(function(){ st.remove(); ov.remove(); }, 1300);
+        soltarRegalo(ids, {left: cx - 65, top: cy - 87}, id, {sinCopa: true, directo: true});
+      }};
+    build(api);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ ov.classList.add('on'); st.classList.add('sube'); }); });
   }
-  function golazo(ids, hay, id){
-    var g = document.createElement('div'); g.className = 'gol'; g.innerHTML = ART.arco; document.body.appendChild(g);
-    var b = document.createElement('span'); b.className = 'pelota'; b.innerHTML = ART.pelota; document.body.appendChild(b);
-    setTimeout(function(){ g.classList.add('on'); }, 40);
-    setTimeout(function(){ g.classList.add('golazo'); sonido('fuego'); var r = g.getBoundingClientRect(); fuegos(r.left + r.width / 2, r.top + r.height / 2); var t = document.createElement('b'); t.className = 'grito'; t.textContent = '¡GOOOL!'; document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2400); }, 1750);
-    if (hay && ids && ids.length) setTimeout(function(){ var r = g.getBoundingClientRect(); soltarRegalo(ids, {left: r.left + r.width / 2 - 65, top: r.top + 30}, id, {sinCopa: true, directo: true}); }, 2700);
-    setTimeout(function(){ g.classList.remove('on'); b.remove(); }, hay ? 7200 : 4800); setTimeout(function(){ g.remove(); }, 8200);
+  // peleas: un pad de boxeo y el guante que le pega (3 golpes, el último es K.O.)
+  function escenaPad(ids, hay, id){ escena(id, ids, hay, 'rgba(60,8,14,.7)', function(a){
+    var n = 0, N = 3, busy = false;
+    a.art.innerHTML = '<div class="pdw">' + ART.pad + '</div><span class="glv">' + ART.guante + '</span>';
+    var pdw = a.art.querySelector('.pdw'), glv = a.art.querySelector('.glv'); a.say('¡Pegale al pad! Tocá para golpear<br><b>0/' + N + '</b>');
+    a.st.addEventListener('click', function(){
+      if (busy) return; busy = true; var ult = n === N - 1, dur = ult ? 760 : 520;
+      glv.animate([{transform: 'translateX(-130%) scale(.8)', opacity: 0}, {transform: 'translateX(-70%) scale(.95)', opacity: 1, offset: .2}, {transform: 'translateX(' + (ult ? 48 : 34) + '%) scale(' + (ult ? 1.7 : 1.3) + ')', opacity: 1, offset: .6}, {transform: 'translateX(-10%) scale(1)', opacity: 0}], {duration: dur, easing: 'ease-out'});
+      sonido('blip');
+      setTimeout(function(){
+        n++; var r = pdw.getBoundingClientRect(); sonido('golpe'); _vo(ult ? [90, 40, 140] : 70); temblor();
+        pdw.animate([{transform: 'none'}, {transform: 'translateX(' + (ult ? 40 : 22) + 'px) rotate(' + (ult ? 12 : 7) + 'deg) scale(.92,1.05)'}, {transform: 'none'}], {duration: 380, easing: 'ease-out'});
+        var p = el('b', 'pafx', ult ? '¡K.O.!' : (n === 1 ? '¡PAF!' : '¡POW!')); p.style.left = (r.left + r.width / 2) + 'px'; p.style.top = (r.top + r.height * .3) + 'px'; document.body.appendChild(p);
+        p.animate([{opacity: 0, transform: 'translate(-50%,-30%) scale(.3)'}, {opacity: 1, transform: 'translate(-50%,-70%) scale(1.3)', offset: .3}, {opacity: 0, transform: 'translate(-50%,-150%) scale(1)'}], {duration: 800}).onfinish = function(){ p.remove(); };
+        if (!ult) { a.say('¡Otra! Tocá para golpear<br><b>' + n + '/' + N + '</b>'); busy = false; return; }
+        destello(); grito('¡K.O.!', 'ko'); fuegos(innerWidth / 2, innerHeight * .35); sonido('regalo'); a.say('');
+        setTimeout(function(){ a.fin({x: r.left + r.width / 2, y: r.top + r.height / 2}); pdw.animate([{transform: 'none', opacity: 1}, {transform: 'translate(120px,-60px) rotate(40deg) scale(.6)', opacity: 0}], {duration: 700, fill: 'forwards'}); }, 500);
+      }, dur * .6);
+    });
+  }); }
+  // partidos: el arco con portero y la pelota; tocás y pateás, y con el gol llega el regalo
+  function escenaGol(ids, hay, id){ escena(id, ids, hay, 'rgba(6,40,16,.72)', function(a){
+    a.art.innerHTML = '<div class="gl-arco">' + ART.arco + '<span class="portero">' + ART.portero + '</span></div><button type="button" class="bola" aria-label="Patear">' + ART.pelota + '</button>';
+    var arco = a.art.querySelector('.gl-arco'), kp = a.art.querySelector('.portero'), bola = a.art.querySelector('.bola'), pateo = false;
+    var kan = kp.animate([{transform: 'translateX(-230%)'}, {transform: 'translateX(130%)'}], {duration: 1000, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out'});
+    a.say('¡Tocá la pelota y pateá! ⚽');
+    a.st.addEventListener('click', function(){
+      if (pateo) return; pateo = true; a.say('');
+      var ab = arco.getBoundingClientRect(), kb = kp.getBoundingClientRect(), bb = bola.getBoundingClientRect(), dir = kb.left + kb.width / 2 < ab.left + ab.width / 2 ? 1 : -1;
+      var tx = ab.left + ab.width / 2 + dir * ab.width * .27, ty = ab.top + ab.height * .42, dx = tx - (bb.left + bb.width / 2), dy = ty - (bb.top + bb.height / 2);
+      var mt = getComputedStyle(kp).transform; kan.pause(); kp.animate([{transform: mt}, {transform: mt + ' translateX(' + (-dir * 60) + '%) rotate(' + (-dir * 70) + 'deg)'}], {duration: 500, fill: 'forwards', easing: 'ease-out'});
+      bola.style.animation = 'none'; sonido('golpe'); _vo(50);
+      bola.animate([{transform: 'none'}, {transform: 'translate(' + dx * .55 + 'px,' + (dy * .65 - 30) + 'px) rotate(360deg) scale(.85)', offset: .55}, {transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(720deg) scale(.5)'}], {duration: 720, fill: 'forwards', easing: 'cubic-bezier(.3,.1,.5,1)'});
+      setTimeout(function(){
+        var red = arco.querySelector('.red'); red.animate([{transform: 'scale(1)'}, {transform: 'scale(1.07,1.22)', offset: .3}, {transform: 'scale(.98,.96)', offset: .6}, {transform: 'scale(1)'}], {duration: 700});
+        sonido('fuego'); _vo([60, 40, 100]); grito('¡GOOOL!'); confeti(innerWidth / 2, ab.top + ab.height * .4, CONF[id]); fuegos(ab.left + ab.width / 2, ab.top + ab.height / 2);
+        setTimeout(function(){ a.fin({x: ab.left + ab.width / 2, y: ab.top + ab.height * .45}); }, 900);
+      }, 720);
+    });
+  }); }
+  // Navidad: mientras pasa el trineo suenan unas maracas
+  function maracas(){
+    var w = el('div', 'maracas', ART.maraca + ART.maraca + '<i>🎶</i><i>🎵</i><i>🎶</i>'); document.body.appendChild(w);
+    setTimeout(function(){ w.classList.add('off'); }, 6200); setTimeout(function(){ w.remove(); }, 7000); sonido('maracas');
   }
+  // Año Nuevo: hay que prender la mecha del cohete; la chispa corre, despega y explota
+  function escenaMecha(ids, hay, id){ escena(id, ids, hay, 'rgba(10,14,50,.7)', function(a){
+    a.art.innerHTML = '<div class="ck">' + ART.cohete + '</div>'; var ck = a.art.querySelector('.ck'), fq = ck.querySelector('.fq'), chi = ck.querySelector('.chi'), tip = ck.querySelector('.tip'), L = fq.getTotalLength(), ya = false;
+    fq.style.strokeDasharray = L; fq.style.strokeDashoffset = L; a.say('¡Tocá la mecha para prenderla! 🔥');
+    a.st.addEventListener('click', function(){
+      if (ya) return; ya = true; a.say('🔥'); tip.style.display = 'none'; chi.style.display = ''; sonido('mecha'); _vo([30, 30, 30, 30, 30, 30, 30]);
+      var t0 = performance.now(), D = 1500;
+      (function paso(t){
+        var p = Math.min(1, (t - t0) / D), pt = fq.getPointAtLength(L * p); fq.style.strokeDashoffset = L * (1 - p); chi.setAttribute('transform', 'translate(' + pt.x + ',' + pt.y + ')');
+        chi.firstChild.setAttribute('r', 11 + Math.random() * 5);
+        if (p < 1) { requestAnimationFrame(paso); return; }
+        chi.style.display = 'none'; a.say('');
+        ck.animate([{transform: 'none'}, {transform: 'translateX(-4px)'}, {transform: 'translateX(4px)'}, {transform: 'translateX(-4px)'}, {transform: 'none'}], {duration: 380});
+        setTimeout(function(){
+          sonido('fuego'); ck.animate([{transform: 'translateY(0)'}, {transform: 'translateY(-' + (ck.getBoundingClientRect().bottom + 40) + 'px)'}], {duration: 1000, easing: 'cubic-bezier(.5,0,1,.7)', fill: 'forwards'});
+          setTimeout(function(){
+            [[.5, .28], [.25, .2], [.75, .22], [.4, .4], [.65, .38]].forEach(function(q, i){ setTimeout(function(){ fuegos(innerWidth * q[0], innerHeight * q[1]); }, i * 260); });
+            sonido('regalo'); _vo([60, 40, 90]); grito('¡Feliz Año Nuevo!', 'chico'); setTimeout(function(){ a.fin({x: innerWidth / 2, y: innerHeight * .3}); }, 1100);
+          }, 950);
+        }, 420);
+      })(t0);
+    });
+  }); }
+  // Pascuas: tocás el huevo tres veces hasta que se rompe y sale el regalo
+  function escenaHuevo(ids, hay, id){ escena(id, ids, hay, 'rgba(48,20,70,.62)', function(a){
+    a.art.innerHTML = '<div class="hv">' + ART.huevo + '</div>'; var hv = a.art.querySelector('.hv'), n = 0, busy = false; a.say('¡Tocá el huevo para abrirlo! 🥚');
+    a.st.addEventListener('click', function(){
+      if (busy) return; busy = true; n++; var c = hv.querySelector('.c' + n); if (c) c.style.opacity = 1;
+      var s = 6 + n * 3; hv.animate([{transform: 'none'}, {transform: 'rotate(-' + s + 'deg) translateX(-6px)'}, {transform: 'rotate(' + s + 'deg) translateX(6px)'}, {transform: 'rotate(-' + s / 2 + 'deg)'}, {transform: 'none'}], {duration: 450});
+      sonido('crack'); _vo(50);
+      if (n < 3) { a.say(n === 1 ? '¡Sigue! 🥚' : '¡Una más! 🐣'); setTimeout(function(){ busy = false; }, 480); return; }
+      a.say(''); var r = hv.getBoundingClientRect();
+      setTimeout(function(){
+        sonido('regalo'); _vo([40, 40, 90]); confeti(r.left + r.width / 2, r.top + r.height * .5, ['#ffc2e4', '#b79bff', '#ffe27a', '#7ee0a8', '#fff']);
+        hv.querySelector('.hv-t').animate([{transform: 'none', opacity: 1}, {transform: 'translate(-60px,-170px) rotate(-45deg)', opacity: 0}], {duration: 900, fill: 'forwards', easing: 'ease-out'});
+        hv.querySelector('.hv-b').animate([{transform: 'none'}, {transform: 'translateY(14px) scaleY(.96)'}], {duration: 400, fill: 'forwards'});
+        a.fin({x: r.left + r.width / 2, y: r.top + r.height * .45});
+      }, 450);
+    });
+  }); }
+  // Día de la Madre: regás el ramo y las flores se abren; del centro sale el regalo
+  function escenaRiego(ids, hay, id){ escena(id, ids, hay, 'rgba(70,16,48,.62)', function(a){
+    a.art.innerHTML = '<div class="rg-ramo">' + ART.ramoR + '</div><span class="rg-can">' + ART.regadera + '</span>';
+    var ramo = a.art.querySelector('.rg-ramo'), can = a.art.querySelector('.rg-can'), n = 0, busy = false, NV = [[.5, 14, .3, .8], [.72, 8, .6, .9], [.92, 3, .95, 1], [1.12, 0, 1.3, 1.05]];
+    var nivel = function(){ var v = NV[n]; ramo.style.setProperty('--s', v[0]); ramo.style.setProperty('--ty', v[1] + 'px'); ramo.style.setProperty('--sa', v[2]); ramo.style.setProperty('--br', v[3]); };
+    nivel(); a.say('¡Tocá para regar el ramo! 💧<br><b>0/3</b>');
+    a.st.addEventListener('click', function(){
+      if (busy) return; busy = true; n++;
+      can.animate([{transform: 'rotate(0)'}, {transform: 'rotate(-26deg)', offset: .2}, {transform: 'rotate(-26deg)', offset: .8}, {transform: 'rotate(0)'}], {duration: 1400, easing: 'ease-in-out'});
+      sonido('regar'); _vo(40);
+      for (var i = 0; i < 9; i++) (function(i){ setTimeout(function(){
+        var cb = can.getBoundingClientRect(), rb = ramo.getBoundingClientRect(), g = el('i', 'gota'); g.style.left = (cb.left + cb.width * .08 + Math.random() * 14) + 'px'; g.style.top = (cb.top + cb.height * .5) + 'px'; document.body.appendChild(g);
+        g.animate([{transform: 'translateY(0)', opacity: 1}, {transform: 'translateY(' + (rb.top + rb.height * .12 - cb.top - cb.height * .5 + Math.random() * 50) + 'px)', opacity: .9, offset: .85}, {transform: 'translateY(' + (rb.top + rb.height * .2 - cb.top - cb.height * .5 + 50) + 'px)', opacity: 0}], {duration: 650, easing: 'ease-in'}).onfinish = function(){ g.remove(); };
+      }, 300 + i * 100); })(i);
+      setTimeout(function(){
+        nivel(); sonido('blip');
+        if (n < 3) { a.say('¡Mirá cómo crece! 🌱<br><b>' + n + '/3</b>'); busy = false; return; }
+        a.say(''); var r = ramo.getBoundingClientRect(); sonido('regalo'); _vo([40, 40, 90]); confeti(r.left + r.width / 2, r.top + r.height * .3, ['#ff6fa5', '#ffd34a', '#ff7a45', '#c86bff', '#ff4d6d', '#fff']);
+        for (var k = 0; k < 6; k++) (function(k){ setTimeout(function(){ var s = el('i', 'gota', ''); s.style.cssText = 'position:fixed;z-index:92;pointer-events:none;font-style:normal;font-size:24px;left:' + (r.left + r.width * (.2 + Math.random() * .6)) + 'px;top:' + (r.top + r.height * (.1 + Math.random() * .4)) + 'px;background:none;box-shadow:none;width:auto;height:auto'; s.textContent = '✨'; document.body.appendChild(s); s.animate([{opacity: 0, transform: 'scale(.3)'}, {opacity: 1, transform: 'scale(1.3)', offset: .4}, {opacity: 0, transform: 'translateY(-30px) scale(.6)'}], {duration: 900}).onfinish = function(){ s.remove(); }; }, k * 110); })(k);
+        setTimeout(function(){ a.fin({x: r.left + r.width / 2, y: r.top + r.height * .28}); }, 800);
+      }, 1100);
+    });
+  }); }
+  // Día del Padre: el trofeo está empañado; lo pulís con el dedo hasta que brilla
+  function escenaTrofeo(ids, hay, id){ escena(id, ids, hay, 'rgba(60,44,6,.62)', function(a){
+    a.art.innerHTML = '<div class="tr-box">' + ART.trofeo + '<canvas></canvas></div>';
+    var box = a.art.querySelector('.tr-box'), cv = box.querySelector('canvas'), W = Math.round(box.offsetWidth || 220), H = Math.round(W * 1.3), dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr; var c = cv.getContext('2d'), sx = W * dpr / 200, sy = H * dpr / 260, P = new Path2D(TRO_P);
+    c.save(); c.scale(sx, sy); c.clip(P); c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = 'rgba(92,80,60,.95)'; c.fillRect(0, 0, cv.width, cv.height);
+    for (var i = 0; i < 160; i++) { c.fillStyle = 'rgba(' + (i % 2 ? '60,50,36' : '130,118,96') + ',' + (.18 + Math.random() * .3) + ')'; c.beginPath(); c.arc(Math.random() * cv.width, Math.random() * cv.height, (4 + Math.random() * 16) * dpr, 0, 7); c.fill(); }
+    c.restore();
+    var G = 14, Rw = 18, cel = [], ok = {}, tot = 0, vis = 0, prev = null, listo = false;
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+    for (var gy = 0; gy < Rw; gy++) for (var gx = 0; gx < G; gx++) { var vx = (gx + .5) * 200 / G, vy = (gy + .5) * 260 / Rw; if (c.isPointInPath(P, vx, vy)) { cel.push([vx * sx, vy * sy, gx + gy * G]); tot++; } }
+    c.restore();
+    a.say('Pulilo con el dedo 🧽<br>Brilla: <b>0%</b>');
+    var punto = function(ev){ var b = cv.getBoundingClientRect(); return [(ev.clientX - b.left) * cv.width / b.width, (ev.clientY - b.top) * cv.height / b.height]; };
+    var frota = function(p){
+      var r = 26 * dpr; c.globalCompositeOperation = 'destination-out'; c.lineCap = 'round'; c.lineWidth = r * 2; c.beginPath(); c.moveTo((prev || p)[0], (prev || p)[1]); c.lineTo(p[0], p[1]); c.stroke(); c.beginPath(); c.arc(p[0], p[1], r, 0, 7); c.fill(); prev = p;
+      cel.forEach(function(q){ if (!ok[q[2]] && Math.hypot(q[0] - p[0], q[1] - p[1]) < r * .85) { ok[q[2]] = 1; vis++; } });
+      var pc = Math.min(100, Math.round(vis / tot * 100 / .85)); a.say('Pulilo con el dedo 🧽<br>Brilla: <b>' + pc + '%</b>');
+      if (Math.random() < .12) sonido('pulir');
+      if (pc >= 100 && !listo) { listo = true; brilla(); }
+    };
+    cv.addEventListener('pointerdown', function(ev){ ev.preventDefault(); try { cv.setPointerCapture(ev.pointerId); } catch (e) {} prev = null; frota(punto(ev)); });
+    cv.addEventListener('pointermove', function(ev){ if (ev.buttons || ev.pointerType === 'touch') frota(punto(ev)); });
+    cv.addEventListener('pointerup', function(){ prev = null; });
+    function brilla(){
+      a.say(''); cv.style.transition = 'opacity .5s'; cv.style.opacity = 0; sonido('regalo'); _vo([40, 40, 90]);
+      box.animate([{transform: 'scale(1)'}, {transform: 'scale(1.1)', offset: .4}, {transform: 'scale(1)'}], {duration: 800});
+      var r = box.getBoundingClientRect(); confeti(r.left + r.width / 2, r.top + r.height * .25, ['#ffe27a', '#f2b705', '#fff6c0', '#fff']);
+      for (var k = 0; k < 8; k++) (function(k){ setTimeout(function(){ var s = el('i', 'gota'); s.style.cssText = 'position:fixed;z-index:92;pointer-events:none;font-style:normal;font-size:26px;background:none;box-shadow:none;width:auto;height:auto;left:' + (r.left + r.width * (.2 + Math.random() * .6)) + 'px;top:' + (r.top + r.height * (.1 + Math.random() * .6)) + 'px'; s.textContent = '✨'; document.body.appendChild(s); s.animate([{opacity: 0, transform: 'scale(.3)'}, {opacity: 1, transform: 'scale(1.4)', offset: .4}, {opacity: 0, transform: 'scale(.6)'}], {duration: 900}).onfinish = function(){ s.remove(); }; }, k * 100); })(k);
+      setTimeout(function(){ a.fin({x: r.left + r.width / 2, y: r.top + r.height * .22}); }, 900);
+    }
+  }); }
+  // Día del Niño: explotás los globos y atrás aparece el regalo
+  function escenaGlobos(ids, hay, id){ escena(id, ids, hay, 'rgba(8,36,70,.6)', function(a){
+    var pal = PAL[id] || PAL.navidad, cs = ['#ff4d6d', '#ffd54a', '#2a9df4', '#5ad06a', '#ff9f1c', '#b36bff', '#ff6fd8', '#3ddcc8'], pos = [[4, 46], [26, 28], [50, 40], [72, 28], [74, 56], [10, 12], [48, 12], [30, 56]];
+    var o = '<div class="nn-box"><span class="nn-gift">' + ART.regaloAbre(pal) + '</span>'; pos.forEach(function(p, i){ o += '<button type="button" class="gb" style="left:' + p[0] + '%;top:' + p[1] + '%">' + ART.globo(cs[i]) + '</button>'; }); o += '</div>';
+    a.art.innerHTML = o; var gift = a.art.querySelector('.nn-gift'), left = pos.length; a.say('¡Explotá todos los globos! 🎈<br>Quedan <b>' + left + '</b>');
+    [].forEach.call(a.art.querySelectorAll('.gb'), function(b, i){
+      b.addEventListener('click', function(ev){
+        ev.stopPropagation(); if (b.getAttribute('data-p')) return; b.setAttribute('data-p', 1); var r = b.getBoundingClientRect();
+        sonido('pop'); _vo(30); confeti(r.left + r.width / 2, r.top + r.height / 3, [cs[i], '#fff']);
+        b.animate([{transform: 'scale(1)', opacity: 1}, {transform: 'scale(1.35)', opacity: 1, offset: .25}, {transform: 'scale(1.6)', opacity: 0}], {duration: 260, fill: 'forwards'}); left--;
+        a.say(left ? '¡Explotá todos los globos! 🎈<br>Quedan <b>' + left + '</b>' : '¡Sorpresa! 🎁');
+        if (!left) setTimeout(function(){ sonido('regalo'); a.fin(gift); }, 450);
+      });
+    });
+  }); }
   // el regalo cae de Papá Noel (o de quien pase), queda rebotando y al tocarlo se abre
   function confeti(x, y, cs){
     var cols = cs || ['#ff4d4d', '#ffd34a', '#5ad0ff', '#7cff4d', '#ff8ad8', '#fff'];
