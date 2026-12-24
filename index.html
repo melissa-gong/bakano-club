@@ -1569,7 +1569,9 @@ window.__NAVSV=sv})();</script>
   var CIERRE = {0: '02:00', 6: '04:00'};
   var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'], MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var q = (location.search.match(/[?&]anuncio=(\w+)/) || [])[1], hoy = new Date(), iso = hoy.getFullYear() + '-' + ('0' + (hoy.getMonth() + 1)).slice(-2) + '-' + ('0' + hoy.getDate()).slice(-2);
-  var e = null; EVENTOS.forEach(function(x){ if (q ? x.t === q : x.f === iso) e = e || x; });
+  // los partidos y peleas importantes los carga solo el bot (los mismos que avisa al grupo): vienen en tarjetas.json → "eventos"
+  function buscar(lista, demo){ var e = null; (lista || []).forEach(function(x){ if (q ? x.t === q : x.f === iso) e = e || x; }); return e || (q && demo ? demo.filter(function(x){ return x.t === q; })[0] : null); }
+  function mostrar(e){
   if (!e) return;
   var key = 'bk_anuncio_' + e.f; if (!q) { try { if (localStorage.getItem(key)) return; } catch (er) {} }
   var d = new Date(e.f + 'T12:00:00'), dia = DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()], futbol = e.t === 'partido';
@@ -1587,6 +1589,8 @@ window.__NAVSV=sv})();</script>
   f.addEventListener('click', function(ev){ if (ev.target === f || (ev.target.closest && ev.target.closest('.anx-x'))) cerrar(); });
   document.addEventListener('keydown', tecla);
   setTimeout(function(){ document.body.appendChild(f); requestAnimationFrame(function(){ requestAnimationFrame(function(){ f.classList.add('on'); }); }); try { navigator.vibrate && navigator.vibrate([40, 40, 80]); } catch (er) {} }, 1200);
+  }
+  fetch('tarjetas.json?v=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.json(); }).catch(function(){ return {}; }).then(function(d){ mostrar(buscar(d && d.eventos, EVENTOS)); });
 })();
 </script>
 </body>
