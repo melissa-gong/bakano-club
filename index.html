@@ -1529,6 +1529,7 @@ window.__NAVSV=sv})();</script>
 .anx-h{margin:4px 12px 0;font:700 18px/1.3 system-ui}
 .anx-h b{font-size:30px;display:block;margin-top:2px;color:var(--ac);text-shadow:0 2px 0 rgba(0,0,0,.45)}
 .anx-t{margin:14px 14px 18px;padding:12px 12px;border-radius:12px;background:rgba(0,0,0,.42);border:2px dashed rgba(255,255,255,.6);font:800 18px/1.3 system-ui}
+.anx-mas{margin:6px 14px 0;font:600 11px/1.35 system-ui;opacity:.8;text-align:center}
 .anx-t small{display:block;margin-top:4px;font:600 13px/1.3 system-ui;opacity:.92}
 .anx-conf{margin:-8px 0 10px;font:600 11px system-ui;opacity:.7}
 /* fútbol */
@@ -1570,7 +1571,14 @@ window.__NAVSV=sv})();</script>
   var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'], MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var q = (location.search.match(/[?&]anuncio=(\w+)/) || [])[1], hoy = new Date(), iso = hoy.getFullYear() + '-' + ('0' + (hoy.getMonth() + 1)).slice(-2) + '-' + ('0' + hoy.getDate()).slice(-2);
   // los partidos y peleas importantes los carga solo el bot (los mismos que avisa al grupo): vienen en tarjetas.json → "eventos"
-  function buscar(lista, demo){ var e = null; (lista || []).forEach(function(x){ if (q ? x.t === q : x.f === iso) e = e || x; }); return e || (q && demo ? demo.filter(function(x){ return x.t === q; })[0] : null); }
+  function buscar(lista, demo){
+    var del = (lista || []).filter(function(x){ return q ? x.t === q : x.f === iso; });
+    del.sort(function(a, b){ return (a.p || 0) - (b.p || 0) || (a.h < b.h ? -1 : 1); });   // primero el más importante (selecciones, Boca, River, finales, copas), después por hora
+    var e = del[0] || (q && demo ? demo.filter(function(x){ return x.t === q; })[0] : null);
+    if (e && del.length > 1) e = Object.assign({}, e, {otros: del.slice(1, 4).filter(function(x){ return x.t === e.t; })});
+    return e;
+  }
+  function tam(n){ var l = (n || '').length; return l > 8 ? 'font-size:' + Math.max(13, Math.floor(130 / l)) + 'px;display:block;overflow-wrap:anywhere' : ''; }
   function mostrar(e){
   if (!e) return;
   var key = 'bk_anuncio_' + e.f; if (!q) { try { if (localStorage.getItem(key)) return; } catch (er) {} }
@@ -1579,10 +1587,10 @@ window.__NAVSV=sv})();</script>
   var conf = '', n = 0; for (n = 0; n < 16; n++) conf += '<i class="anx-conf-i" style="left:' + (n * 6.4 + 1) + '%;background:' + ['#ffd100', '#0a3a8c', '#e1001a', '#fff'][n % 4] + ';animation-duration:' + (3 + n % 4) + 's;animation-delay:-' + (n * .5) + 's"></i>';
   var BOLA = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff" stroke="#222" stroke-width="1"/><polygon points="12,7 16,10 14.5,15 9.5,15 8,10" fill="#222"/><path d="M12 7V1.5M16 10l5-1.6M14.5 15l3.3 4M9.5 15l-3.3 4M8 10L3 8.4" stroke="#222" stroke-width="1.1" fill="none"/></svg>';
   var h = futbol
-    ? '<div class="anx anx-partido">' + conf + '<button type="button" class="anx-x" aria-label="Cerrar">✕</button><div class="anx-ban">⚽ <em>Hoy</em> · Partidazo</div><div class="anx-vs"><div class="eq a"><b>' + e.a + '</b></div><span class="vs">VS</span><div class="eq b"><b>' + e.b + '</b></div></div><span class="anx-bola">' + BOLA + '</span>'
-    : '<div class="anx anx-pelea"><button type="button" class="anx-x" aria-label="Cerrar">✕</button><div class="anx-ban">🥊 <em>Hoy</em> · Noche de pelea</div><div class="anx-vs"><div class="eq a"><b>' + e.a + '</b><i>ESQUINA ROJA</i></div><span class="vs">VS</span><div class="eq b"><b>' + e.b + '</b><i>ESQUINA AZUL</i></div></div>';
+    ? '<div class="anx anx-partido">' + conf + '<button type="button" class="anx-x" aria-label="Cerrar">✕</button><div class="anx-ban">⚽ <em>Hoy</em> · Partidazo</div><div class="anx-vs"><div class="eq a"><b style="' + tam(e.a) + '">' + e.a + '</b></div><span class="vs">VS</span><div class="eq b"><b style="' + tam(e.b) + '">' + e.b + '</b></div></div><span class="anx-bola">' + BOLA + '</span>'
+    : '<div class="anx anx-pelea"><button type="button" class="anx-x" aria-label="Cerrar">✕</button><div class="anx-ban">🥊 <em>Hoy</em> · Noche de pelea</div><div class="anx-vs"><div class="eq a"><b style="' + tam(e.a) + '">' + e.a + '</b><i>ESQUINA ROJA</i></div><span class="vs">VS</span><div class="eq b"><b style="' + tam(e.b) + '">' + e.b + '</b><i>ESQUINA AZUL</i></div></div>';
   h += '<p class="anx-k">' + (futbol ? '' : '<span class="anx-gu l">🥊</span>') + e.kicker + (futbol ? '' : '<span class="anx-gu r">🥊</span>') + '</p><p class="anx-h">' + dia + '<b>' + e.h + ' h</b></p>' +
-       '<p class="anx-t">¡Vení hoy ' + (futbol ? 'a verlo' : 'a verla') + ' al Bakano!' + (futbol ? ' 🍕🥤' : ' 🍿🥤') + (hasta ? '<small>' + hasta + '</small>' : '') + '</p>' + (q && !e.conf ? '<p class="anx-conf">Muestra · horario a confirmar</p>' : '') + (futbol ? '' : '<div class="anx-cuerdas"></div>') + '</div>';
+       '<p class="anx-t">¡Vení hoy ' + (futbol ? 'a verlo' : 'a verla') + ' al Bakano!' + (futbol ? ' 🍕🥤' : ' 🍿🥤') + (hasta ? '<small>' + hasta + '</small>' : '') + '</p>' + ((e.otros || []).length ? '<p class="anx-mas">También hoy: ' + e.otros.map(function(o){ return o.a + (o.b ? ' vs ' + o.b : '') + ' · ' + o.h; }).join(' · ') + '</p>' : '') + (q && !e.conf ? '<p class="anx-conf">Muestra · horario a confirmar</p>' : '') + (futbol ? '' : '<div class="anx-cuerdas"></div>') + '</div>';
   var f = document.createElement('div'); f.className = 'anx-fondo'; f.innerHTML = h; f.setAttribute('role', 'dialog'); f.setAttribute('aria-label', 'Anuncio del día');
   function cerrar(){ f.classList.remove('on'); if (!q) { try { localStorage.setItem(key, '1'); } catch (er) {} } setTimeout(function(){ f.remove(); document.removeEventListener('keydown', tecla); }, 450); }
   function tecla(ev){ if (ev.key === 'Escape') cerrar(); }
