@@ -64,6 +64,7 @@ var mx=function(c,k,b){var r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),1
   .estrellas .vacia path{fill:rgba(0,0,0,.15); stroke:rgba(255,255,255,.4)}
   .estrellas .nueva{animation:pop .6s ease-out both}
   @keyframes pop{0%{transform:scale(.3); opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1); opacity:1}}
+  .reloj{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--neon,#b6ff4a)} .reloj.vencio{color:#ff8a8a}
   .vence{font-size:2.5cqw; color:rgba(255,255,255,.75); margin-top:1.8cqw; letter-spacing:.03em}
   .der{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.4cqw}
   .qr{background:#fff; border-radius:2.4cqw; padding:1.6cqw; width:33cqw; aspect-ratio:1; display:grid; place-items:center; box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -416,7 +417,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     g.o.forEach(function(o, ix){
       h += '<button type="button" class="carta' + (sel === ix ? ' abierta' : sel !== null ? ' otra' : '') + '" data-carta="' + ix + '" data-id="' + esc(g.id) + '"><div class="in"><div class="f">❓</div><div class="b"><span style="font-size:20px">' + (o.g ? '🎁' : o.m ? '💵' : '🏷️') + '</span>' + esc(premioTxt(o)) + '</div></div></button>';
     });
-    return h + '</div><div class="v">⏳ ' + esc(restan(g.v)) + ' · no se suma a otras promos</div></div>';
+    return h + '</div><div class="v">⏳ ' + reloj(g.v) + ' · no se suma a otras promos</div></div>';
   }
   document.addEventListener('click', function(ev){
     var c = ev.target.closest && ev.target.closest('.carta'); if (!c || c.classList.contains('abierta') || c.classList.contains('otra')) return;
@@ -541,8 +542,12 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
       }, 1500);
     });
   }
-  function restan(v){ var ms = new Date(v).getTime() - Date.now(); if (ms <= 0) return 'venció'; var h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000);
-    return h >= 24 ? 'vence en ' + Math.floor(h / 24) + ' día' + (h >= 48 ? 's' : '') + ' ' + (h % 24) + ' h' : 'vence en ' + h + ' h ' + m + ' min'; }
+  function dos(n){ return (n < 10 ? '0' : '') + n; }
+  function relojTxt(v){ var ms = new Date(v).getTime() - Date.now(); if (ms <= 0) return 'venció'; var sg = Math.floor(ms / 1000), h = Math.floor(sg / 3600), m = Math.floor(sg % 3600 / 60), x = sg % 60;
+    return (h >= 48 ? Math.floor(h / 24) + ' d ' + dos(h % 24) : dos(h)) + ':' + dos(m) + ':' + dos(x); }
+  // relojito en vivo: se actualiza cada segundo hasta que vence el regalito
+  function reloj(v){ return '<b class="reloj" data-v="' + esc(v) + '">⏱ ' + relojTxt(v) + '</b>'; }
+  setInterval(function(){ var l = document.querySelectorAll('.reloj'); for (var i = 0; i < l.length; i++) { var t = relojTxt(l[i].getAttribute('data-v')); l[i].textContent = t === 'venció' ? '⌛ venció' : '⏱ ' + t; if (t === 'venció') l[i].classList.add('vencio'); } }, 1000);
   var app = document.getElementById('app'), extra = document.getElementById('extra'), act = document.getElementById('act'), verifBox = document.getElementById('verif');
   function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function cap(t){ t = String(t || ''); return t.charAt(0).toUpperCase() + t.slice(1); }
@@ -738,7 +743,7 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
       'Tarjeta Black: se obtiene con compras por más de ' + p(R.umbral_black || 300000) + ' dentro del período de ' + (R.dias || 30) + ' días, y dura ese período y el siguiente. Si en el siguiente vuelve a superar ese monto, se renueva; si no, la tarjeta vuelve a Green.',
       'Ranking mensual: cada $ 100 en compras pagadas con la tarjeta suman 1 XP durante el mes calendario. Los 3 socios con más XP al cierre del mes reciben el premio publicado en la tarjeta, que se retira presentándola dentro de los 7 días siguientes y se consume en el local. Para ganar hay que llegar al mínimo de XP publicado en la tarjeta; si nadie llega, el premio queda vacante. Los premios con alcohol son solo para mayores de 18 años y se entregan con DNI: si el ganador es menor, lo retira un adulto. No cuentan compras anuladas, devueltas ni fiadas. En el ranking se muestra solo tu usuario de Instagram, que aceptás al crear la cuenta. En caso de empate, gana quien llegó primero a esos XP.',
       'Premios y beneficios: no son canjeables por dinero, no se pueden transferir ni cambiar por otros productos, y solo se usan en Bakano Minimarket, según disponibilidad. Cada socio tiene una sola cuenta personal; la tarjeta se accede con usuario y contraseña, y cada socio es responsable de cuidarla. Bakano puede dar de baja cuentas con uso indebido o datos falsos y anular los beneficios obtenidos de forma irregular.',
-      'Regalito del mes: al terminar cada mes en el club (habiendo juntado las estrellas y siguiendo como socio), cada socio recibe un regalito, que puede ser un descuento en productos seleccionados o un producto de regalo, según lo comprado. Se puede usar durante 24 horas desde que llega, una sola vez, no es acumulable con otras promociones ni canjeable por dinero, y está sujeto a stock.',
+      'Regalito del mes: al terminar cada mes en el club (habiendo juntado las estrellas y siguiendo como socio), cada socio recibe un regalito, que puede ser un descuento en productos seleccionados o un producto de regalo, según lo comprado. Se puede usar durante 48 horas desde que llega, una sola vez, no es acumulable con otras promociones ni canjeable por dinero, y está sujeto a stock.',
       'Mensajes: al registrarte aceptás recibir mensajes de Bakano Minimarket por WhatsApp al celular que cargaste. Podés pedir que dejemos de escribirte en el local.',
       'Regalo de cumpleaños: se entrega presentando la tarjeta el día del cumpleaños o dentro de los 7 días siguientes, según disponibilidad.',
       'Los beneficios no son acumulables con otras promociones salvo indicación en contrario. Bakano Minimarket puede modificar o dar por terminado el programa, sus beneficios y estas condiciones, publicándolo en esta página.',
@@ -800,8 +805,8 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
       rg.forEach(function(g){
         var cerr = !abierto(g.id); if (cerr) cerrados.push(g.id);
         var cont = g.s ? cartas(g)
-          : g.g ? '<div class="reg">🎁 <b>Regalo: ' + esc(g.i[0]) + ' gratis</b> (1 unidad)<div class="v">⏳ ' + esc(restan(g.v)) + ' · pedilo en caja mostrando tu tarjeta</div></div>'
-                : '<div class="reg">🎁 <b>' + esc(g.p) + '% de descuento</b> en: ' + g.i.map(esc).join(', ') + ' <span class="v">(1 unidad de cada uno)</span><div class="v">⏳ ' + esc(restan(g.v)) + ' · mostrá tu tarjeta al pagar · no se suma a otras promos</div></div>';
+          : g.g ? '<div class="reg">🎁 <b>Regalo: ' + esc(g.i[0]) + ' gratis</b> (1 unidad)<div class="v">⏳ ' + reloj(g.v) + ' · pedilo en caja mostrando tu tarjeta</div></div>'
+                : '<div class="reg">🎁 <b>' + esc(g.p) + '% de descuento</b> en: ' + g.i.map(esc).join(', ') + ' <span class="v">(1 unidad de cada uno)</span><div class="v">⏳ ' + reloj(g.v) + ' · mostrá tu tarjeta al pagar · no se suma a otras promos</div></div>';
         html += '<div class="rgw" data-gid="' + esc(g.id) + '"' + (cerr ? ' hidden' : '') + '>' + cont + '</div>';
       });
       try {
