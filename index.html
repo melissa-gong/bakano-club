@@ -617,17 +617,18 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
   if (!token) { formulario(); pestanasSinTarjeta(abrirRk ? 'rk' : 'form'); return; }
   if (!verificar && crudo !== token) { try { history.replaceState(null, '', '#' + token); } catch (e) {} }
   if (/^demo/i.test(crudo)) {   // MUESTRA: tarjeta de ejemplo con $195.000 comprados y un regalito de Navidad (no toca datos reales)
-    token = 'demo'; DEMO = true;
-    fetch('tarjetas.json?v=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.json(); }).catch(function(){ return {}; }).then(function(d){
+    var DEMO_REAL = null; token = 'demo'; DEMO = true;
+    fetch('demo_regalitos.json?v=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.json(); }).catch(function(){ return null; }).then(function(real){ DEMO_REAL = real;
+    return fetch('tarjetas.json?v=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.json(); }).catch(function(){ return {}; }); }).then(function(d){
       d = d || {}; d.reglas = d.reglas || {}; d.reglas.precio_socio = {activo: true, green: 10, black: 15};
       d.tema = {id: 'navidad'}; d.ranking = d.ranking || {}; d.ranking.pos = d.ranking.pos || {}; d.ranking.pos.demo = [1, 1950];
       var hoy = hoyAR(), d0 = new Date(Date.now() - 3 * 3600 * 1000 - 29 * 86400000).toISOString().slice(0, 10), d1 = new Date(Date.now() - 3 * 3600 * 1000 + 1 * 86400000).toISOString().slice(0, 10);
       var s = {ok: 'socio', n: 'Melissa Gongora', tipo: 'green', e: 5, desde: d0, hasta: d1, g: 195000, 'as': 19500, ahm: 19500,
-               rg: [{id: 'demo1', s: 1, p: 0, i: [], v: new Date(Date.now() + 23 * 3600000).toISOString(), o: [
+               rg: [{id: 'demo1', s: 1, p: 0, i: [], v: new Date(Date.now() + 23 * 3600000).toISOString(), o: (DEMO_REAL && DEMO_REAL.o && DEMO_REAL.o.length ? DEMO_REAL.o : [
                  {g: 0, p: 20, m: 0, i: ['Servilleta Elite 200 un.'], ip: [7100]}, {g: 1, p: 0, m: 0, i: ['Lays Queso y Cebolla 77 g'], ip: [4800]}, {g: 0, p: 0, m: 7000, i: []}, {g: 0, p: 20, m: 0, i: ['Cepita Naranja 1,5 L'], ip: [5800]},
-                 {g: 1, p: 0, m: 0, i: ['Lays Clásicas 134 g'], ip: [7400]}, {g: 0, p: 20, m: 0, i: ['Rex 225 g'], ip: [5200]}, {g: 0, p: 0, m: 11500, i: []}, {g: 0, p: 20, m: 0, i: ['Shampoo Sedal Ceramidas 190 ml'], ip: [3900]}, {g: 0, p: 20, m: 0, i: ['Yerba Playadito 500 g'], ip: [3700]}]}]};
+                 {g: 1, p: 0, m: 0, i: ['Lays Clásicas 134 g'], ip: [7400]}, {g: 0, p: 20, m: 0, i: ['Rex 225 g'], ip: [5200]}, {g: 0, p: 0, m: 11500, i: []}, {g: 0, p: 20, m: 0, i: ['Shampoo Sedal Ceramidas 190 ml'], ip: [3900]}, {g: 0, p: 20, m: 0, i: ['Yerba Playadito 500 g'], ip: [3700]}])}]};
       mostrar(d, s, 'demo');
-      var b = document.createElement('div'); b.className = 'mensaje'; b.style.cssText = 'text-align:center;color:#ffe27a'; b.textContent = '👀 MUESTRA: así se ve con $195.000 comprados en el mes. Los datos no son reales.'; app.parentNode.insertBefore(b, app);
+      var b = document.createElement('div'); b.className = 'mensaje'; b.style.cssText = 'text-align:center;color:#ffe27a'; b.textContent = '👀 MUESTRA: así se ve con $195.000 comprados en el mes. Las cartas salen del mismo código que las reales, con productos del POS; el socio es de muestra.'; app.parentNode.insertBefore(b, app);
     });
     return;
   }
