@@ -621,7 +621,7 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
     fetch('demo_regalitos.json?v=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.json(); }).catch(function(){ return null; }).then(function(real){ DEMO_REAL = real;
     return fetch('tarjetas.json?v=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.json(); }).catch(function(){ return {}; }); }).then(function(d){
       d = d || {}; d.reglas = d.reglas || {}; d.reglas.precio_socio = {activo: true, green: 10, black: 15};
-      d.tema = {id: 'navidad'}; d.ranking = d.ranking || {}; d.ranking.pos = d.ranking.pos || {}; d.ranking.pos.demo = [1, 1950];
+      var qt = (location.search.match(/[?&]tema=(\w+)/) || [])[1]; d.tema = {id: {hall: 'halloween', reyes: 'reyes', navidad: 'navidad'}[qt || 'navidad'] || 'general'}; d.ranking = d.ranking || {}; d.ranking.pos = d.ranking.pos || {}; d.ranking.pos.demo = [1, 1950];
       var hoy = hoyAR(), d0 = new Date(Date.now() - 3 * 3600 * 1000 - 29 * 86400000).toISOString().slice(0, 10), d1 = new Date(Date.now() - 3 * 3600 * 1000 + 1 * 86400000).toISOString().slice(0, 10);
       var s = {ok: 'socio', n: 'Melissa Gongora', tipo: 'green', e: 5, desde: d0, hasta: d1, g: 195000, 'as': 19500, ahm: 19500,
                rg: [{id: 'demo1', s: 1, p: 0, i: [], v: new Date(Date.now() + 23 * 3600000).toISOString(), o: (DEMO_REAL && DEMO_REAL.o && DEMO_REAL.o.length ? DEMO_REAL.o : [
