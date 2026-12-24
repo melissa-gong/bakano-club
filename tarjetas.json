@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T14:52-03:00",
+ "actualizado": "2026-12-24T18:04-03:00",
  "ranking": {
   "mes": "2026-12",
   "cierra": "2026-12-31",
@@ -22,6 +22,7 @@
   "pj": "🎅",
   "txt": "¡Pasó Papá Noel y te dejó un regalito!"
  },
+ "eventos": [],
  "reglas": {
   "estrellas": 5,
   "dias": 30,
