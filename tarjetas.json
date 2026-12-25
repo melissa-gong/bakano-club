@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T09:00-03:00",
+ "actualizado": "2026-12-25T17:31-03:00",
  "ranking": {
   "mes": "2026-12",
   "cierra": "2026-12-31",
@@ -35,11 +35,13 @@
   "regalo_cumple": "un regalo",
   "beneficios": [
    "10% de descuento en el precio de lista (precio Socio Green)",
+   "Regalo cada mes al completar las 5 estrellas (vale 48 h)",
    "Regalo de cumple",
    "Promos exclusivas en la historia de Mejores amigos"
   ],
   "beneficios_black": [
    "15% de descuento en el precio de lista (precio Socio Black)",
+   "Regalo cada mes al completar las 5 estrellas (vale 48 h)",
    "Regalo de cumple",
    "Promos exclusivas en la historia de Mejores amigos"
   ],
