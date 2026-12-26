@@ -1170,7 +1170,7 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
       'El Club Bakano es un programa de beneficios gratuito de Bakano Minimarket (Belgrano 1264, Apóstoles). Para participar hay que anotarse en esta página y activar la tarjeta en una compra en el local.',
       'Precio Socio: los socios Green tienen un ' + ((R.precio_socio && R.precio_socio.green) || 10) + '% y los Black un ' + ((R.precio_socio && R.precio_socio.black) || 15) + '% de descuento sobre el precio de lista, que se aplica en la caja al mostrar la tarjeta, redondeado a múltiplos de $ 100 ($ 500 en precios altos). No aplica a cigarrillos y tabaco. Los precios del catálogo pueden cambiar.',
       'Para que una compra cuente hay que mostrar la tarjeta (código QR) al pagar. Las compras no registradas en el momento no se cargan después.',
-      'Estrellas: se suma 1 estrella por día con compras desde ' + p(R.minimo_estrella || 10000) + '. Para seguir en el club hay que juntar ' + (R.estrellas || 5) + ' estrellas en cada período de ' + (R.dias || 30) + ' días desde el alta; quien no las junta sale del club y puede volver a anotarse. Los socios Black siguen en el club aunque no junten las estrellas.',
+      'Estrellas: se suma 1 estrella por día con compras desde ' + p(R.minimo_estrella || 10000) + '. Hasta el 31/1/2027, la primera compra con la tarjeta suma estrella con cualquier monto. Para seguir en el club hay que juntar ' + (R.estrellas || 5) + ' estrellas en cada período de ' + (R.dias || 30) + ' días desde el alta; quien no las junta sale del club y puede volver a anotarse. Los socios Black siguen en el club aunque no junten las estrellas.',
       'Tarjeta Black: se obtiene con compras por más de ' + p(R.umbral_black || 300000) + ' dentro del período de ' + (R.dias || 30) + ' días, y dura ese período y el siguiente. Si en el siguiente vuelve a superar ese monto, se renueva; si no, la tarjeta vuelve a Green.',
       'Ranking mensual: cada $ 100 en compras pagadas con la tarjeta suman 1 XP durante el mes calendario. Los 3 socios con más XP al cierre del mes reciben el premio publicado en la tarjeta, que se retira presentándola dentro de los 7 días siguientes y se consume en el local. Para ganar hay que llegar al mínimo de XP publicado en la tarjeta; si nadie llega, el premio queda vacante. Los premios con alcohol son solo para mayores de 18 años y se entregan con DNI: si el ganador es menor, lo retira un adulto. No cuentan compras anuladas, devueltas ni fiadas. En el ranking se muestra solo tu usuario de Instagram, que aceptás al crear la cuenta. En caso de empate, gana quien llegó primero a esos XP.',
       'Premios y beneficios: no son canjeables por dinero, no se pueden transferir ni cambiar por otros productos, y solo se usan en Bakano Minimarket, según disponibilidad. Cada socio tiene una sola cuenta personal; la tarjeta se accede con usuario y contraseña, y cada socio es responsable de cuidarla. Bakano puede dar de baja cuentas con uso indebido o datos falsos y anular los beneficios obtenidos de forma irregular.',
@@ -1297,6 +1297,7 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
       '<section class="caja"><h2>¿Cómo sumo estrellas?</h2><ul>' +
       '<li><span>📷</span><span>Al pagar, <b>mostrá el QR</b> de tu tarjeta: el cajero lo escanea y anota la compra con tu código.</span></li>' +
       '<li><span class="pt">' + STAR + '</span><span>Cada día que comprás' + (R.minimo_estrella ? ' desde <b>' + plata(R.minimo_estrella) + '</b>' : '') + ' sumás <b>1 estrella</b>.</span></li>' +
+      (libre() ? '<li><span>🎁</span><span>Hasta el <b>31/1</b>, tu <b>primera compra</b> con la tarjeta suma estrella <b>sea cual sea el monto</b>.</span></li>' : '') +
       '<li><span>📅</span><span>Juntá <b>' + meta + ' estrellas en ' + (R.dias || 30) + ' días</b> y seguís en el club otro mes.</span></li>' +
       '<li><span>📲</span><span>Guardá esta página en tu inicio para tenerla a mano.</span></li>' +
       '</ul></section>';
@@ -1304,6 +1305,8 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
     else montarPestanas(html, rkHtml);
     if (socio) setTimeout(function(){ var b = document.getElementById('barra'); if (b) b.style.width = pct + '%'; }, 60);
   }
+
+  function libre(){ return new Date().toLocaleDateString('sv') <= '2027-01-31'; }
 
   function ranking(K, s, hk, publico){
     var top = K.top || [], pos = (K.pos && K.pos[hk]) || null, xp = pos ? pos[1] : 0, premios = K.premios || [];
@@ -1463,7 +1466,7 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
       '<li><span>📲</span><span><b>Guardá esta página</b> en tu inicio (menú del navegador → «Agregar a pantalla de inicio») para tenerla a mano.</span></li>' +
       '</ul></section>' +
       '<section class="caja"><h2>💰 Llevás ahorrado</h2><div class="ahorro"><div class="grande">' + plata(0) + '</div><span>con tu precio de socio</span></div>' +
-      '<p class="mini">Arranca a sumar desde tu primera compra con la tarjeta activada.</p></section>' +
+      '<p class="mini">Arranca a sumar desde tu primera compra con la tarjeta activada.' + (libre() ? ' Hasta el 31/1 esa primera compra puede ser de cualquier monto.' : '') + '</p></section>' +
       juegoHtml() +
       '<section class="caja"><h2>Beneficios del club</h2><ul>' +
       beneficios(R).map(function(b){ return '<li><span class="pt">' + STAR + '</span><span>' + esc(cap(b)) + '</span></li>'; }).join('') + '</ul></section>' +
