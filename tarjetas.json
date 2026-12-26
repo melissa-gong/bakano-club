@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-26T00:02-03:00",
+ "actualizado": "2026-12-26T01:36-03:00",
  "ranking": {
   "mes": "2026-12",
   "cierra": "2026-12-31",
@@ -30,6 +30,7 @@
   "reintegro_black": 0,
   "umbral_black": 200000,
   "minimo_estrella": 5000,
+  "entrada_libre_hasta": "2027-01-31",
   "premio_cada": 0,
   "premio": "una gaseosa",
   "regalo_cumple": "un regalo",
