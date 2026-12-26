@@ -1289,6 +1289,7 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
               '<p class="mini">Con la Black: <b>' + esc((R.precio_socio && R.precio_socio.black) || 15) + '% de descuento</b> en todo el catálogo y regalo de cumple.</p></section>';
       setTimeout(function(){ var b2 = document.getElementById('barra2'); if (b2) b2.style.width = pg + '%'; }, 60);
     }
+    if (socio && R.precio_socio && R.precio_socio.activo) html += '<a class="cta" style="display:block;text-align:center;text-decoration:none;margin:10px 0" href="https://bakano.lejitaagr.workers.dev/catalogo#t=' + encodeURIComponent(token) + '">🛒 Hacer un pedido con mis precios</a>';
     html += juegoHtml();
     var rkHtml = socio ? ranking(data.ranking || {}, s, hk) : ranking(data.ranking || {}, null, null, true);
     html += '<section class="caja"><h2>Beneficios de tu tarjeta ' + (black ? 'Black' : 'Green') + '</h2><ul>' +
