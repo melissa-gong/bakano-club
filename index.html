@@ -1151,7 +1151,7 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
   function beneficios(R, black){
     var L = black ? R.beneficios_black : R.beneficios;
     if (Array.isArray(L) && L.length) {   // por si el bot todavía publica textos viejos: sin Bakanos y el regalo de cumple sin detalle
-      L = L.filter(function(x){ return !/bakanos?\b/i.test(x) && !/alfajor/i.test(x); }).map(function(x){ return /^regalo de cumple/i.test(x) ? 'Regalo de cumple' : x; });
+      L = L.filter(function(x){ return !/bakanos?\b/i.test(x) && !/alfajor/i.test(x); }).map(function(x){ return /^regalo de cumple/i.test(x) ? 'Regalo de cumple' : x.replace(/^regalo cada mes al completar las (\d+) estrellas/i, 'Regalo al cumplir cada mes, si tenés las $1 estrellas'); });
       if (L.length) return L;
     }
     var b = [];
