@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T17:31-03:00",
+ "actualizado": "2026-12-26T00:02-03:00",
  "ranking": {
   "mes": "2026-12",
   "cierra": "2026-12-31",
@@ -17,10 +17,10 @@
   "min": 300
  },
  "tema": {
-  "id": "navidad",
-  "n": "Navidad",
-  "pj": "🎅",
-  "txt": "¡Pasó Papá Noel y te dejó un regalito!"
+  "id": "anio",
+  "n": "Año Nuevo",
+  "pj": "🎆",
+  "txt": "¡Feliz Año Nuevo! Te dejamos un regalito"
  },
  "eventos": [],
  "reglas": {
@@ -93,8 +93,8 @@
    "ahm": 0,
    "sd": 5960,
    "bk": 30,
-   "desde": "2026-12-13",
-   "hasta": "2027-01-12"
+   "desde": "2026-12-14",
+   "hasta": "2027-01-13"
   },
   "511e5ba091e5273190b2": {
    "n": "Tarjeta Black de muestra",
@@ -107,9 +107,9 @@
    "ahm": 12480,
    "sd": 12480,
    "bk": 340,
-   "desde": "2026-12-13",
-   "hasta": "2027-01-12",
-   "bh": "2027-02-11"
+   "desde": "2026-12-14",
+   "hasta": "2027-01-13",
+   "bh": "2027-02-12"
   }
  }
 }
