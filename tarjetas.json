@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T10:19-03:00",
+ "actualizado": "2026-12-30T20:04-03:00",
  "ranking": {
   "mes": "2026-12",
   "cierra": "2026-12-31",
@@ -64,7 +64,7 @@
    "activo": false,
    "green": 10,
    "black": 15,
-   "desde": "2027-01-01"
+   "desde": "2027-01-01T10:00"
   },
   "ranking_premios": [
    "Combo de fernet",
