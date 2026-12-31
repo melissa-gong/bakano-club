@@ -442,19 +442,21 @@ html[data-suave] body{padding-top:30px} html[data-suave] #guir{height:30px;opaci
 .desde-f{margin:14px 0 12px;padding:10px 12px;border-radius:8px;border:1px solid #ffd84a;color:#ffd84a;font-size:14px;font-weight:700;text-align:center}</style>
 <script>window.DESDE=Date.now()<Date.parse('2027-01-01T10:00:00-03:00')?'Podés usarla desde el 1 de enero a las 10 h':'';</script>
 <style id="plano">
-/* Página del Club, propuesta 2 elegida por Melissa (31/12): logo plano arriba, saldo primero y bloques de a dos. La tarjeta (#app) no se toca. */
+/* Página del Club, propuesta 1 elegida por Melissa (31/12, con su captura): logo plano centrado arriba y cada dato en una lista limpia. La tarjeta (#app, con su QR) no se toca. */
 html body{background:#000!important;font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
 #nvx,#guir{display:none!important}
 html[data-suave] body{padding-top:0!important}
-html body .marca{display:flex;justify-content:space-between;align-items:center;margin:4px 0 16px;font:400 14px Archivo,system-ui,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;color:#9a9a9a}
-html body .marca img{height:36px;width:auto;display:block}
+html body .marca{display:flex;justify-content:center;align-items:center;margin:4px 0 18px;padding:6px 0 16px;border-bottom:1px solid #222;font:400 14px Archivo,system-ui,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;color:#9a9a9a}
+html body .marca>span:not(.feliz){display:none}
+html body .marca img{height:54px;width:auto;display:block}
 html body .marca .feliz{display:none!important}
 html body #extra .nav button,html body #extra .nav a{background:transparent!important;border:1px solid #333!important;border-radius:999px!important;color:#e6e6e6!important;font:800 14px Archivo,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important;min-height:44px}
 html body #extra .nav button.on,html body #extra .nav a.on{background:#fff!important;color:#000!important;border-color:#fff!important}
-html body #extra .caja,html body #extra .como,html body #extra .mensaje,html body #extra .rk-premios,html body #extra .regalo,html body #extra .canjes{background:#141414!important;border:0!important;border-radius:12px!important;box-shadow:none!important;background-image:none!important}
+html body #extra .caja{background:transparent!important;border:0!important;border-bottom:1px solid #222!important;border-radius:0!important;box-shadow:none!important;background-image:none!important;padding:16px 0!important;margin:0!important}
+html body #extra .como,html body #extra .mensaje,html body #extra .rk-premios,html body #extra .regalo,html body #extra .canjes{background:#141414!important;border:0!important;border-radius:12px!important;box-shadow:none!important;background-image:none!important}
 html body #extra .caja h2{font:800 18px Archivo,system-ui,sans-serif!important;font-stretch:78%!important;letter-spacing:0!important;text-transform:none!important;text-shadow:none!important;color:#fff!important}
 html body #extra .ahorro .grande{font-family:Archivo,system-ui,sans-serif!important;font-stretch:75%;font-weight:800;text-shadow:none!important;color:#fff}
-html body #extra .caja.saldo .ahorro .grande{font-size:44px;color:#74b62e}
+html body #extra .caja.saldo .ahorro .grande{font-size:40px;color:#fff}
 html body #extra .mini{color:#a3a3a3}
 html body #extra .cta{background:#74b62e!important;color:#000!important;border:0!important;border-radius:12px!important;font:800 15px Archivo,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important}
 html body #extra .rk-nivel{border:1px solid #2a2a2a;background:#1b1b1b}
@@ -462,7 +464,7 @@ html body #extra .rk-nivel b,html body #extra .rk-pod .nom{font-family:Archivo,s
 html body #extra .rk-pod .bloque{background:#74b62e!important;box-shadow:none!important;border:0!important;font-family:Archivo,system-ui,sans-serif}
 html body #extra .rk-lista li{background:#1b1b1b!important;box-shadow:none!important}
 html body #extra .rk-lista li.yo{background:#1b2a10!important;color:#fff!important;border:1px solid #74b62e!important}
-#p-tar{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}#p-tar>*{flex:1 1 100%;min-width:0;margin-top:0!important}#p-tar>.caja.dos{flex:1 1 calc(50% - 6px)}
+#p-tar>.caja:last-child{border-bottom:0!important}
 html body #extra{margin-top:16px}
 html body .pie{color:#8a8a8a}
 </style>
@@ -1642,7 +1644,7 @@ window.__NAVSV=sv})();</script>
 })();
 </script>
 <script>
-/* Propuesta 2 (31/12): títulos sin emoji y saldo/ahorro en bloques de a dos. Solo visual: no cambia la información. */
+/* Propuesta 1 (31/12): títulos sin emoji. Solo visual: no cambia la información. */
 (function(){var ex=document.getElementById('extra');if(!ex||!window.MutationObserver)return;
 var sin=function(s){return s.replace(/^[^0-9A-Za-zÁÉÍÓÚáéíóúÑñ¿¡$]+/,'')};
 var arr=function(){[].forEach.call(ex.querySelectorAll('.caja>h2,.nav button'),function(h){if(h.dataset.pl)return;h.dataset.pl=1;var n=h.firstChild;if(n&&n.nodeType===3)n.nodeValue=sin(n.nodeValue)});
