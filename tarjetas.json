@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01T01:03-03:00",
+ "actualizado": "2027-01-01T13:26-03:00",
  "ranking": {
   "mes": "2027-01",
   "cierra": "2027-01-31",
@@ -61,7 +61,7 @@
   "canjes": [],
   "alcohol_caro": 20000,
   "precio_socio": {
-   "activo": false,
+   "activo": true,
    "green": 10,
    "black": 15,
    "desde": "2027-01-01T10:00"
