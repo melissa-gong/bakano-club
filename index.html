@@ -442,33 +442,43 @@ html[data-suave] body{padding-top:30px} html[data-suave] #guir{height:30px;opaci
 .desde-f{margin:14px 0 12px;padding:10px 12px;border-radius:8px;border:1px solid #ffd84a;color:#ffd84a;font-size:14px;font-weight:700;text-align:center}</style>
 <script>window.DESDE=Date.now()<Date.parse('2027-01-01T10:00:00-03:00')?'Podés usarla desde el 1 de enero a las 10 h':'';</script>
 <style id="plano">
-/* Página del Club, propuesta 1 elegida por Melissa (31/12, con su captura): logo plano centrado arriba y cada dato en una lista limpia. La tarjeta (#app, con su QR) no se toca. */
-html body{background:#000!important;font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+/* Página del Club: diseño premium (Melissa 01/01/2027, aprobado sobre la página de muestra). La tarjeta (#app, con su QR) no se toca: solo cambia lo de alrededor. */
+html body{background:#050505!important;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif!important;color:#fff}
+html body main{position:relative}
+html body main::before{content:"";position:absolute;left:-120px;right:-120px;top:-40px;height:560px;background:radial-gradient(50% 55% at 50% 45%,rgba(116,182,46,.3),transparent 70%);filter:blur(12px);pointer-events:none;z-index:0;animation:bkResp 6s ease-in-out infinite}
+@keyframes bkResp{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+html body main>*{position:relative;z-index:1}
 #nvx,#guir{display:none!important}
 html[data-suave] body{padding-top:0!important}
-html body .marca{display:flex;justify-content:center;align-items:center;margin:4px 0 18px;padding:6px 0 16px;border-bottom:1px solid #222;font:400 14px Archivo,system-ui,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;color:#9a9a9a}
+html body .marca{display:flex;justify-content:center;align-items:center;margin:8px 0 6px;padding:8px 0;border:0;font:400 14px Manrope,system-ui,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;color:#9a9a9a}
 html body .marca>span:not(.feliz){display:none}
-html body .marca img{height:54px;width:auto;display:block}
+html body .marca img{height:46px;width:auto;display:block}
 html body .marca .feliz{display:none!important}
-html body #extra .nav button,html body #extra .nav a{background:transparent!important;border:1px solid #333!important;border-radius:999px!important;color:#e6e6e6!important;font:800 14px Archivo,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important;min-height:44px}
-html body #extra .nav button.on,html body #extra .nav a.on{background:#fff!important;color:#000!important;border-color:#fff!important}
-html body #extra .caja{background:transparent!important;border:0!important;border-bottom:1px solid #222!important;border-radius:0!important;box-shadow:none!important;background-image:none!important;padding:16px 0!important;margin:0!important}
-html body #extra .como,html body #extra .mensaje,html body #extra .rk-premios,html body #extra .regalo,html body #extra .canjes{background:#141414!important;border:0!important;border-radius:12px!important;box-shadow:none!important;background-image:none!important}
-html body #extra .caja h2{font:800 18px Archivo,system-ui,sans-serif!important;font-stretch:78%!important;letter-spacing:0!important;text-transform:none!important;text-shadow:none!important;color:#fff!important}
-html body #extra .ahorro .grande{font-family:Archivo,system-ui,sans-serif!important;font-stretch:75%;font-weight:800;text-shadow:none!important;color:#fff}
-html body #extra .caja.saldo .ahorro .grande{font-size:40px;color:#fff}
+html body .hola{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(56px,16vw,84px);line-height:.93;text-transform:uppercase;margin:18px 0 20px;color:#fff}
+html body .hola .li{display:block;overflow:hidden}
+html body .hola .li span{display:block;transform:translateY(105%);animation:bkSube 1s cubic-bezier(.2,.7,.2,1) forwards}
+html body .hola em{font-style:normal;color:#74b62e}
+@keyframes bkSube{to{transform:none}}
+html body #nav button,html body #nav a,html body #extra .nav button,html body #extra .nav a{background:transparent!important;border:1px solid #333!important;border-radius:999px!important;color:#e6e6e6!important;font:700 14px Manrope,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important;min-height:44px}
+html body #nav button.on,html body #nav a.on,html body #extra .nav button.on,html body #extra .nav a.on{background:#fff!important;color:#050505!important;border-color:#fff!important}
+html body #extra .caja{background:#0e0e0e!important;border:1px solid #1f1f1f!important;border-radius:24px!important;box-shadow:none!important;background-image:none!important;padding:22px!important;margin:0 0 14px!important;opacity:0;transform:translateY(28px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+html body #extra .caja.bk-on{opacity:1;transform:none}
+html body #extra .caja h2{font-family:Anton,Impact,sans-serif!important;font-weight:400!important;font-size:28px!important;line-height:1!important;letter-spacing:.01em!important;text-transform:uppercase!important;text-shadow:none!important;color:#fff!important;margin:0 0 12px!important}
+html body #extra .como,html body #extra .mensaje,html body #extra .rk-premios,html body #extra .regalo,html body #extra .canjes{background:#151515!important;border:1px solid #222!important;border-radius:18px!important;box-shadow:none!important;background-image:none!important}
+html body #extra .ahorro .grande{font-family:Anton,Impact,sans-serif!important;font-weight:400!important;font-size:64px!important;line-height:1!important;text-shadow:none!important;color:#fff!important}
+html body #extra .caja.saldo .ahorro .grande{font-size:64px;color:#fff}
 html body #extra .mini{color:#a3a3a3}
-html body #extra .cta{background:#74b62e!important;color:#000!important;border:0!important;border-radius:12px!important;font:800 15px Archivo,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important}
-html body #extra .rk-nivel{border:1px solid #2a2a2a;background:#1b1b1b}
-html body #extra .rk-nivel b,html body #extra .rk-pod .nom{font-family:Archivo,system-ui,sans-serif;text-shadow:none;text-transform:none;letter-spacing:0}
-html body #extra .rk-pod .bloque{background:#74b62e!important;box-shadow:none!important;border:0!important;font-family:Archivo,system-ui,sans-serif}
-html body #extra .rk-lista li{background:#1b1b1b!important;box-shadow:none!important}
-html body #extra .rk-lista li.yo{background:#1b2a10!important;color:#fff!important;border:1px solid #74b62e!important}
-#p-tar>.caja:last-child{border-bottom:0!important}
-html body #extra{margin-top:16px}
-html body .pie{color:#8a8a8a}
+html body #extra .cta{background:#74b62e!important;color:#050505!important;border:0!important;border-radius:999px!important;font:700 16px Manrope,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important;min-height:50px}
+html body #extra .rk-nivel{border:1px solid #262626;background:#151515;border-radius:16px}
+html body #extra .rk-nivel b,html body #extra .rk-pod .nom{font-family:Manrope,system-ui,sans-serif;text-shadow:none;text-transform:none;letter-spacing:0}
+html body #extra .rk-pod .bloque{background:#74b62e!important;box-shadow:none!important;border:0!important;font-family:Anton,Impact,sans-serif;color:#050505}
+html body #extra .rk-lista li{background:#151515!important;box-shadow:none!important;border-radius:14px!important}
+html body #extra .rk-lista li.yo{background:#15210c!important;color:#fff!important;border:1px solid #74b62e!important}
+html body #extra{margin-top:18px}
+html body .pie{color:#777}
+@media (prefers-reduced-motion:reduce){html body main::before,html body .hola .li span{animation:none;transform:none}html body #extra .caja{opacity:1;transform:none;transition:none}}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,800&family=Anton&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <main>
@@ -1654,5 +1664,12 @@ var arr=function(){[].forEach.call(ex.querySelectorAll('.caja>h2,.nav button'),f
 var pt=document.getElementById('p-tar');if(!pt)return;[].forEach.call(pt.querySelectorAll(':scope>.caja'),function(c){var h=c.querySelector('h2');if(!h)return;var x=h.textContent;if(/saldo a favor/i.test(x))c.classList.add('saldo');if(/saldo a favor|ahorrado|ahorro con la black/i.test(x))c.classList.add('dos')});var d=pt.querySelectorAll(':scope>.caja.dos');if(d.length===1)d[0].classList.remove('dos')};
 var ok=function(){try{arr()}catch(e){}};new MutationObserver(ok).observe(ex,{childList:true,subtree:true});ok()})();
 </script>
+<script>/* Diseño premium del Club (01/01/2027): saludo con el nombre de la tarjeta y bloques que aparecen al deslizar. Solo visual. */
+(function(){var app=document.getElementById('app');if(!app)return;var red=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function hola(){var n=app.querySelector('.nombre'),h=document.getElementById('bkhola');if(!n||!n.textContent.trim()){if(h)h.remove();return}var p=n.textContent.trim().split(/\s+/)[0];if(h&&h.getAttribute('data-n')===p)return;if(!h){h=document.createElement('h2');h.id='bkhola';h.className='hola';app.parentNode.insertBefore(h,app)}h.setAttribute('data-n',p);h.innerHTML='<span class="li"><span>Hola,</span></span><span class="li"><span style="animation-delay:.12s"><em>'+esc(p)+'</em></span></span>'}
+var io='IntersectionObserver' in window&&!red?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('bk-on');io.unobserve(e.target)}})},{threshold:.12}):null;
+function cajas(){[].forEach.call(document.querySelectorAll('#extra .caja:not([data-bk])'),function(c){c.setAttribute('data-bk','1');if(io)io.observe(c);else c.classList.add('bk-on')})}
+hola();cajas();new MutationObserver(hola).observe(app,{childList:true,subtree:true,characterData:true});var ex=document.getElementById('extra');if(ex)new MutationObserver(cajas).observe(ex,{childList:true,subtree:true})})();</script>
 </body>
 </html>
