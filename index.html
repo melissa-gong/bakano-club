@@ -1445,7 +1445,7 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
       window.__ultima = {seed: seed, xs: xs.slice(), pts: pts};
       sonido(nuevo ? 'nivel' : 'error');
       var r = document.getElementById('jg-rec'); if (r) r.textContent = rec;
-      var linea = sid ? '<div class="mini" id="jg-res">Contando tu partida…</div>' : '';
+      var linea = sid ? '<div class="mini" id="jg-res">Contando tu partida…</div>' : '<div class="mini" id="jg-res">🎮 Partida de práctica: no entra al ranking del mes.</div>';
       caja.innerHTML = '<div style="text-align:center;padding:14px 0"><div style="font-size:30px">' + (nuevo ? '🏆' : '🎮') + '</div><b style="color:var(--neon);font-family:monospace">' + (nuevo ? '¡NUEVO RÉCORD!' : 'FIN DEL JUEGO') + '</b><div class="mini">Hiciste <b>' + pts + '</b> puntos' + (nuevo ? '' : ' · récord ' + rec) + '</div>' + linea +
         '<button type="button" class="cta" id="jg-btn" style="margin-top:10px">▶ OTRA VEZ</button></div>';
       if (sid) enviar().then(function(j){
