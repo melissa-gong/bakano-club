@@ -1409,7 +1409,7 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
     var el = document.getElementById('jg-rank'); if (!el || el.getAttribute('data-ok')) return; el.setAttribute('data-ok', '1');
     fetch(API_JUEGO + '/club/juego/ranking').then(function(r){ return r.json(); }).then(function(j){
       if (!j || !j.top) return;
-      el.innerHTML = j.top.length ? '<b>Mejores del mes:</b> ' + j.top.slice(0, 5).map(function(x, i){ return ['🥇', '🥈', '🥉', '4.º', '5.º'][i] + ' ' + esc(x.n) + ' · ' + x.pts; }).join(' &nbsp; ') : 'Todavía nadie jugó este mes: ¡sé el primero!';
+      el.innerHTML = j.top.length ? '<b>Mejores del mes:</b> ' + j.top.slice(0, 5).map(function(x, i){ return ['🥇', '🥈', '🥉', '4.º', '5.º'][i] + ' ' + esc(x.n) + ' · ' + x.pts + (typeof x.e === 'number' ? ' · ' + x.e + '/' + (j.meta || 5) + '⭐' : ''); }).join(' &nbsp; ') : 'Todavía nadie jugó este mes: ¡sé el primero!';
     }).catch(function(){});
   }
   // la partida es determinista (60 pasos por segundo, todo sale de una semilla que da el servidor): el celular manda solo dónde tuvo el dedo y el
