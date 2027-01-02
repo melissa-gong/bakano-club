@@ -1,20 +1,40 @@
 {
- "actualizado": "2027-01-01T22:48-03:00",
+ "actualizado": "2027-01-01T22:56-03:00",
  "ranking": {
   "mes": "2027-01",
   "cierra": "2027-01-31",
   "top": [
    {
+    "k": "4639ff3e2a958bcfc2b2",
+    "n": "@alan_avellaneda__",
+    "xp": 106,
+    "t": "green"
+   },
+   {
     "k": "7cc937fdbc51daa64853",
     "n": "@williamgimenez",
     "xp": 104,
     "t": "green"
+   },
+   {
+    "k": "28fb0f33ba7a4e77835f",
+    "n": "@Alexandervelasquez_._",
+    "xp": 53,
+    "t": "green"
    }
   ],
   "pos": {
-   "7cc937fdbc51daa64853": [
+   "4639ff3e2a958bcfc2b2": [
     1,
+    106
+   ],
+   "7cc937fdbc51daa64853": [
+    2,
     104
+   ],
+   "28fb0f33ba7a4e77835f": [
+    3,
+    53
    ]
   },
   "prev": {
@@ -149,6 +169,38 @@
    "g": 0,
    "ah": 0,
    "as": 0,
+   "sd": 0,
+   "ahm": 0,
+   "bk": 0,
+   "rg": []
+  },
+  "4639ff3e2a958bcfc2b2": {
+   "n": "Alan A.",
+   "e": 1,
+   "c": 2,
+   "desde": "2027-01-01",
+   "hasta": "2027-01-31",
+   "ok": "socio",
+   "tipo": "green",
+   "g": 10600,
+   "ah": 0,
+   "as": 600,
+   "sd": 0,
+   "ahm": 0,
+   "bk": 0,
+   "rg": []
+  },
+  "28fb0f33ba7a4e77835f": {
+   "n": "Alex",
+   "e": 1,
+   "c": 1,
+   "desde": "2027-01-01",
+   "hasta": "2027-01-31",
+   "ok": "socio",
+   "tipo": "green",
+   "g": 5300,
+   "ah": 0,
+   "as": 600,
    "sd": 0,
    "ahm": 0,
    "bk": 0,
