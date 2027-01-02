@@ -1,18 +1,18 @@
 {
- "actualizado": "2027-01-01T22:58-03:00",
+ "actualizado": "2027-01-01T23:28-03:00",
  "ranking": {
   "mes": "2027-01",
   "cierra": "2027-01-31",
   "top": [
    {
-    "k": "4639ff3e2a958bcfc2b2",
-    "n": "@alan_avellaneda__",
-    "xp": 106,
+    "k": "28fb0f33ba7a4e77835f",
+    "n": "@Alexandervelasquez_._",
+    "xp": 121,
     "t": "green"
    },
    {
-    "k": "28fb0f33ba7a4e77835f",
-    "n": "@Alexandervelasquez_._",
+    "k": "4639ff3e2a958bcfc2b2",
+    "n": "@alan_avellaneda__",
     "xp": 106,
     "t": "green"
    },
@@ -24,11 +24,11 @@
    }
   ],
   "pos": {
-   "4639ff3e2a958bcfc2b2": [
-    1,
-    106
-   ],
    "28fb0f33ba7a4e77835f": [
+    1,
+    121
+   ],
+   "4639ff3e2a958bcfc2b2": [
     2,
     106
    ],
@@ -193,14 +193,14 @@
   "28fb0f33ba7a4e77835f": {
    "n": "Alex",
    "e": 1,
-   "c": 2,
+   "c": 3,
    "desde": "2027-01-01",
    "hasta": "2027-01-31",
    "ok": "socio",
    "tipo": "green",
-   "g": 10600,
+   "g": 12100,
    "ah": 0,
-   "as": 600,
+   "as": 800,
    "sd": 0,
    "ahm": 0,
    "bk": 0,
