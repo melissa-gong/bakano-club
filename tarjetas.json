@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-02T01:39-03:00",
+ "actualizado": "2027-01-02T10:56-03:00",
  "ranking": {
   "mes": "2027-01",
   "cierra": "2027-01-31",
@@ -79,22 +79,12 @@
   "min": 300
  },
  "tema": {
-  "id": "partido",
-  "n": "Partido importante",
-  "pj": "⚽",
-  "txt": "¡Día de partido grande! Te dejamos un regalito"
+  "id": "reyes",
+  "n": "Reyes Magos",
+  "pj": "👑",
+  "txt": "¡Pasaron los Reyes Magos y te dejaron un regalito!"
  },
- "eventos": [
-  {
-   "f": "2027-01-02",
-   "t": "partido",
-   "a": "SAUDI ARABIA",
-   "b": "JORDAN",
-   "h": "12:00",
-   "kicker": "International Friendly",
-   "p": 0
-  }
- ],
+ "eventos": [],
  "reglas": {
   "estrellas": 5,
   "dias": 30,
