@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01T13:26-03:00",
+ "actualizado": "2027-01-01T21:44-03:00",
  "ranking": {
   "mes": "2027-01",
   "cierra": "2027-01-31",
@@ -93,6 +93,22 @@
    "c": 0,
    "ok": "baja",
    "baja": "2026-11-28"
+  },
+  "1176c52f5c6e6cfaa913": {
+   "n": "Ramos F.",
+   "e": 0,
+   "c": 0,
+   "desde": "2027-01-01",
+   "hasta": "2027-01-31",
+   "ok": "socio",
+   "tipo": "green",
+   "g": 0,
+   "ah": 0,
+   "as": 0,
+   "sd": 0,
+   "ahm": 0,
+   "bk": 0,
+   "rg": []
   },
   "2a97516c354b68848cdb": {
    "n": "Tarjeta de muestra",
