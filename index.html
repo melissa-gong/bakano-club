@@ -1484,6 +1484,9 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
   }
 
   function pendiente(R, meta, a, data){
+    if (!DEMO) try {   // le avisa al local que esta tarjeta se creó y falta activarla (una sola vez por celular)
+      if (localStorage.getItem('bakano_avisada') !== token) fetch(API_JUEGO + '/club/juego/alta', {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({p: payloadAlta(token, a)})}).then(function(r){ return r.json(); }).then(function(j){ if (j && j.ok) localStorage.setItem('bakano_avisada', token); }).catch(function(){});
+    } catch (e) {}
     app.className = 'tarjeta green';
     var est = '';
     for (var i = 0; i < meta; i++) est += '<span class="vacia">' + STAR + '</span>';
