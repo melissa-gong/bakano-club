@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01T23:29-03:00",
+ "actualizado": "2027-01-02T00:15-03:00",
  "ranking": {
   "mes": "2027-01",
   "cierra": "2027-01-31",
@@ -7,7 +7,7 @@
    {
     "k": "28fb0f33ba7a4e77835f",
     "n": "@Alexandervelasquez_._",
-    "xp": 136,
+    "xp": 226,
     "t": "green"
    },
    {
@@ -26,7 +26,7 @@
   "pos": {
    "28fb0f33ba7a4e77835f": [
     1,
-    136
+    226
    ],
    "4639ff3e2a958bcfc2b2": [
     2,
@@ -49,10 +49,10 @@
   "min": 300
  },
  "tema": {
-  "id": "anio",
-  "n": "Año Nuevo",
-  "pj": "🎆",
-  "txt": "¡Feliz Año Nuevo! Te dejamos un regalito"
+  "id": "partido",
+  "n": "Partido importante",
+  "pj": "⚽",
+  "txt": "¡Día de partido grande! Te dejamos un regalito"
  },
  "eventos": [
   {
@@ -193,14 +193,14 @@
   "28fb0f33ba7a4e77835f": {
    "n": "Alex",
    "e": 1,
-   "c": 4,
+   "c": 6,
    "desde": "2027-01-01",
    "hasta": "2027-01-31",
    "ok": "socio",
    "tipo": "green",
-   "g": 13600,
+   "g": 22600,
    "ah": 0,
-   "as": 800,
+   "as": 1300,
    "sd": 0,
    "ahm": 0,
    "bk": 0,
@@ -217,8 +217,8 @@
    "ahm": 0,
    "sd": 5960,
    "bk": 30,
-   "desde": "2026-12-20",
-   "hasta": "2027-01-19"
+   "desde": "2026-12-21",
+   "hasta": "2027-01-20"
   },
   "511e5ba091e5273190b2": {
    "n": "Tarjeta Black de muestra",
@@ -231,9 +231,9 @@
    "ahm": 12480,
    "sd": 12480,
    "bk": 340,
-   "desde": "2026-12-20",
-   "hasta": "2027-01-19",
-   "bh": "2027-02-18"
+   "desde": "2026-12-21",
+   "hasta": "2027-01-20",
+   "bh": "2027-02-19"
   }
  }
 }
