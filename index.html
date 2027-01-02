@@ -1322,7 +1322,7 @@ return {trineo:trineo,reyes:reyes,momia:momia,regalo:gift('#ff5d4d','#d4141c','#
               '<p class="mini" style="margin:0">Llevás <b>' + plata(s.g) + '</b> en compras este mes. ' +
               (+s.g >= umbral ? '<b>¡Pasaste a la Black!</b>' : 'Te faltan <b>' + plata(umbral - s.g) + '</b> para pasar a la tarjeta Black.') + '</p>' +
               '<div class="barra"><i id="barra2"></i></div>' +
-              '<p class="mini">Con la Black: <b>' + esc((R.precio_socio && R.precio_socio.black) || 15) + '% de descuento</b> en todo el catálogo y regalo de cumple.</p></section>';
+              '<p class="mini">Con la Black: <b>' + esc((R.precio_socio && R.precio_socio.black) || 15) + '% de descuento</b> en el local, menos en cigarrillos y tabaco, y regalo de cumple.</p></section>';
       setTimeout(function(){ var b2 = document.getElementById('barra2'); if (b2) b2.style.width = pg + '%'; }, 60);
     }
     if (socio && R.precio_socio && R.precio_socio.activo) html += '<a class="cta" style="display:block;text-align:center;text-decoration:none;margin:10px 0" href="https://bakano.lejitaagr.workers.dev/catalogo#t=' + encodeURIComponent(token) + '">🛒 Hacer un pedido' + (window.DESDE ? '' : ' con mis precios') + '</a>';
