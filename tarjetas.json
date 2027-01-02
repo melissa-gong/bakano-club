@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-02T01:12-03:00",
+ "actualizado": "2027-01-02T01:37-03:00",
  "ranking": {
   "mes": "2027-01",
   "cierra": "2027-01-31",
@@ -8,6 +8,12 @@
     "k": "28fb0f33ba7a4e77835f",
     "n": "@Alexandervelasquez_._",
     "xp": 332,
+    "t": "green"
+   },
+   {
+    "k": "1bd8aa073cfedc14c137",
+    "n": "@riosenzo_",
+    "xp": 235,
     "t": "green"
    },
    {
@@ -27,6 +33,12 @@
     "n": "@williamgimenez",
     "xp": 104,
     "t": "green"
+   },
+   {
+    "k": "422703871f3cf9a46a65",
+    "n": "@guada.ganduglia",
+    "xp": 92,
+    "t": "green"
    }
   ],
   "pos": {
@@ -34,17 +46,25 @@
     1,
     332
    ],
-   "1c9cafe3a54a88c2d4c1": [
+   "1bd8aa073cfedc14c137": [
     2,
+    235
+   ],
+   "1c9cafe3a54a88c2d4c1": [
+    3,
     118
    ],
    "4639ff3e2a958bcfc2b2": [
-    3,
+    4,
     106
    ],
    "7cc937fdbc51daa64853": [
-    4,
+    5,
     104
+   ],
+   "422703871f3cf9a46a65": [
+    6,
+    92
    ]
   },
   "prev": {
@@ -243,6 +263,38 @@
    "g": 0,
    "ah": 0,
    "as": 0,
+   "sd": 0,
+   "ahm": 0,
+   "bk": 0,
+   "rg": []
+  },
+  "1bd8aa073cfedc14c137": {
+   "n": "Enzo R.",
+   "e": 1,
+   "c": 3,
+   "desde": "2027-01-02",
+   "hasta": "2027-02-01",
+   "ok": "socio",
+   "tipo": "green",
+   "g": 23500,
+   "ah": 0,
+   "as": 1400,
+   "sd": 0,
+   "ahm": 0,
+   "bk": 0,
+   "rg": []
+  },
+  "422703871f3cf9a46a65": {
+   "n": "Ganduglia",
+   "e": 1,
+   "c": 2,
+   "desde": "2027-01-02",
+   "hasta": "2027-02-01",
+   "ok": "socio",
+   "tipo": "green",
+   "g": 9200,
+   "ah": 0,
+   "as": 500,
    "sd": 0,
    "ahm": 0,
    "bk": 0,
